@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "s01",
+    "seed": 42,
+    "prompt": "A photo of three clocks on the left and one cats on the right",
+    "image_sha256": "49321369af5a646eaab490d2bcb5d31e75b9a1b6d4fc5f9e327e5f46ed871945"
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 2.338,
+  "peak_GiB": 17.327,
+  "reserved_GiB": 18.488
+}

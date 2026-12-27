@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400">
+<rect x="-50" y="-15" width="730" height="455" fill="#d9efff" />
+<rect y="335" width="640" height="65" fill="#72ad62"/>
+<path d="M80 132 q-10 25 0 45" fill="none" stroke="#425676"/>
+<ellipse cx="80" cy="85" rx="38" ry="47" fill="#ea3434"/>
+<path d="M200 132 q-10 25 0 45" fill="none" stroke="#425676"/>
+<ellipse cx="200" cy="85" rx="38" ry="47" fill="#ea3434"/>
+<path d="M320 132 q-10 25 0 45" fill="none" stroke="#425676"/>
+<ellipse cx="320" cy="85" rx="38" ry="47" fill="#ea3434"/>
+<path d="M440 132 q-10 25 0 45" fill="none" stroke="#425676"/>
+<ellipse cx="440" cy="85" rx="38" ry="47" fill="#ea3434"/>
+<path d="M560 132 q-10 25 0 45" fill="none" stroke="#425676"/>
+<ellipse cx="560" cy="85" rx="38" ry="47" fill="#ea3434"/>
+<path d="M140 277 q-10 25 0 45" fill="none" stroke="#425676"/>
+<ellipse cx="140" cy="230" rx="38" ry="47" fill="#1463db"/>
+<path d="M320 277 q-10 25 0 45" fill="none" stroke="#425676"/>
+<ellipse cx="320" cy="230" rx="38" ry="47" fill="#1463db"/>
+<path d="M500 277 q-10 25 0 45" fill="none" stroke="#425676"/>
+<ellipse cx="500" cy="230" rx="38" ry="47" fill="#1463db"/>
+</svg>

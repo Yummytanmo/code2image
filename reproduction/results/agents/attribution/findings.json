@@ -1,0 +1,29 @@
+[
+  {
+    "type": "position/size",
+    "op": "geom",
+    "element": "e8",
+    "line": 10,
+    "tag": "polygon",
+    "snippet": "<polygon points=\"220.0,220.0 292.0,220.0 292.0,292.0 220.0,292.0\" fill=\"#53deb9\"/>",
+    "impact": 2305.9,
+    "bbox": [
+      220,
+      268,
+      292,
+      340
+    ],
+    "edit": "line 10 <polygon>: points 220.0,220.0 292.0,...->220,172 292,172 29...",
+    "diff": "-<g transform=\"translate(0 48)\"><polygon points=\"220.0,220.0 292.0,220.0 292.0,292.0 220.0,292.0\" fill=\"#53deb9\"/></g>\n+<g transform=\"translate(0 48)\"><polygon points=\"220,172 292,172 292,244 220,244\" fill=\"#53deb9\"/></g>",
+    "pairs": [
+      {
+        "old": "<g transform=\"translate(0 48)\"><polygon points=\"220.0,220.0 292.0,220.0 292.0,292.0 220.0,292.0\" fill=\"#53deb9\"/></g>",
+        "new": "<g transform=\"translate(0 48)\"><polygon points=\"220,172 292,172 292,244 220,244\" fill=\"#53deb9\"/></g>"
+      }
+    ],
+    "status": "verified",
+    "d_lpips": -0.04935,
+    "d_l1": -0.016889,
+    "instruction": "set line 10 <polygon>: points 220.0,220.0 292.0,...->220,172 292,172 29..."
+  }
+]

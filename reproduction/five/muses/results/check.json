@@ -1,0 +1,21 @@
+{
+  "prompt": "two cats side by side",
+  "blender": "4.0.0",
+  "device": "CPU",
+  "samples": 8,
+  "mesh": "3d_model_shop/exist_models/0_cat.obj",
+  "mesh_sha256": "0de7714a0f30f7bc735a5419e0ceb5f7d2cb12eabcf017a80d0a9cc797e057de",
+  "condition_size": [
+    1024,
+    1024
+  ],
+  "edge_pixels": [
+    3834,
+    3827
+  ],
+  "metadata": "manual fixture, not model output",
+  "inference": false,
+  "negative_prompt": "sketches, blurry, false, low quality, bad quality",
+  "controlnet_conditioning_scale": 0.7,
+  "num_inference_steps": 20
+}

@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "c01",
+    "seed": 42,
+    "prompt": "A photo of four teddy bears",
+    "image_sha256": "71c87ac4c94f58b5d92d878d70db81a2e9ae63db0a0b82777fa3c125268dbb39"
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 2.324,
+  "peak_GiB": 17.327,
+  "reserved_GiB": 18.488
+}

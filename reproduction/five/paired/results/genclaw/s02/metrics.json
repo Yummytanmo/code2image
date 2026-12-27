@@ -1,0 +1,40 @@
+{
+  "id": "s02",
+  "prompt": "A photo of two tvs on the above and two umbrellas on the below",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "generator": "FLUX.2-klein-4B",
+  "calls": [
+    {
+      "step": "plan_svg",
+      "seconds": 15.984,
+      "n_images": 0
+    },
+    {
+      "step": "review",
+      "seconds": 2.502,
+      "n_images": 1
+    },
+    {
+      "step": "plain",
+      "seconds": 4.563
+    },
+    {
+      "step": "final",
+      "seconds": 5.282
+    }
+  ],
+  "route": "GenClaw plan+SVG, review, optional revision, I2ITool",
+  "direct_prompt": "A photo of two tvs on the above and two umbrellas on the below",
+  "i2i_prompt": "A photo of two tvs on the above and two umbrellas on the below",
+  "seconds": 30.739,
+  "status": "ok",
+  "review": {
+    "passed": true,
+    "verdict": "PASS",
+    "feedback": null,
+    "viewbox_params": null
+  },
+  "revised": false,
+  "draft_ready": true
+}

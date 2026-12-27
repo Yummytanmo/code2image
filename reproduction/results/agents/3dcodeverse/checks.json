@@ -1,0 +1,47 @@
+{
+  "sample": "Hand-authored tea service. No model inference.",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "support": {
+    "trivet": "ground",
+    "saucer": "ground",
+    "teapot": "trivet",
+    "cup": "saucer"
+  },
+  "projection": {
+    "table": {
+      "teapot_xyxy_px": [
+        89,
+        48,
+        648,
+        500
+      ],
+      "cup_xyxy_px": [
+        764,
+        369,
+        1045,
+        572
+      ],
+      "horizontal_gap_px": 116
+    },
+    "above": {
+      "teapot_xyxy_px": [
+        147,
+        110,
+        651,
+        501
+      ],
+      "cup_xyxy_px": [
+        771,
+        222,
+        992,
+        413
+      ],
+      "horizontal_gap_px": 120
+    }
+  },
+  "negative_control": {
+    "cup_lift_m": 0.12,
+    "detected_gap_m": 0.12,
+    "flagged_floating": true
+  }
+}

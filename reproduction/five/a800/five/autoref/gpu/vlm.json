@@ -1,0 +1,52 @@
+[
+  {
+    "images": 2,
+    "answer": "Sunlit kitchen at golden hour, photograph. The orange tabby cat from image 1, sitting upright on a wooden table. The jade green teapot from image 2, resting on the same table. The cat wears its teal collar with bell. The teapot has its woven bamboo handle. One light from the upper left casts soft contact shadows. Every subject on the ground. No text. 118",
+    "elapsed": 7.28
+  },
+  {
+    "images": 2,
+    "answer": "{\"background\": 2, \"style\": 1}",
+    "elapsed": 0.96
+  },
+  {
+    "images": 2,
+    "answer": "Image 1 is the picture: keep its place, viewpoint, medium, brushwork or grain, light and colours exactly. Warm, directional sunlight, matte ceramic. The orange cat from image 2 (fluffy, alert, bell collar) rests on the wooden table beside the jade green teapot, repainted in image 1's medium and lit by image 1's light, with a contact shadow. 118",
+    "elapsed": 6.07
+  },
+  {
+    "images": 3,
+    "answer": "{\n  \"missing\": [],\n  \"extra\": [],\n  \"wrong_background\": false\n}",
+    "elapsed": 1.51
+  },
+  {
+    "images": 3,
+    "answer": "{\n  \"missing\": [],\n  \"extra\": [\"clocks\", \"cup\"],\n  \"wrong_background\": false\n}",
+    "elapsed": 1.88
+  },
+  {
+    "images": 3,
+    "answer": "{\"complaints\": [\"The orange cat from image 1 is present but is incorrectly positioned to the left of the teapot, while the instruction requires the cat to be on the left and the teapot on the right, side by side. The cat is also sitting on the table, not on a shelf as in image 1.\", \"The jade green teapot from image 2 is present but is incorrectly positioned to the left of the cat, while the instruction requires the teapot to be on the right. The teapot is also sitting on a wooden coaster, which is not in image 2.\", \"The cat's collar is teal in image 1, but appears to be a darker green in the draft, which differs from the reference.\", \"The cat's tail is curled upwards in image 1, but appears to be curled downwards in the draft, which differs from the reference.\", \"The cat's eyes are not clearly visible in the draft, while they are clearly visible in image 1.\"]}",
+    "elapsed": 14.24
+  },
+  {
+    "images": 2,
+    "answer": "Sunlit kitchen at golden hour, photograph. The orange tabby cat from image 1, sitting upright on a wooden table, wearing its teal collar with bell, tail curled upwards, eyes clearly visible, positioned left. The jade green teapot from image 2, resting directly on the table, its woven bamboo handle intact, positioned right. No clocks or cups. One light from the upper left casts soft contact shadows. Every subject on the ground. No text. 118",
+    "elapsed": 6.87
+  },
+  {
+    "images": 3,
+    "answer": "{\n  \"missing\": [],\n  \"extra\": [],\n  \"wrong_background\": false\n}",
+    "elapsed": 1.48
+  },
+  {
+    "images": 4,
+    "answer": "{\n  \"differences\": [\n    \"Candidate A places the cat on the left and the teapot on the right, matching the instruction's spatial arrangement. Candidate B places the cat on the left and the teapot on the right, also matching the instruction's spatial arrangement.\",\n    \"Both candidates show only one cat and one teapot, with no clocks or cups, fulfilling the instruction. Neither candidate lacks any required subjects.\",\n    \"Both candidates show the cat with the same orange tabby coat, white paws, and teal collar with a bell, matching Image 1. Both show the teapot with the same jade green glaze, bamboo handle, and lid, matching Image 2.\",\n    \"Both candidates are set in a sunlit kitchen with similar warm lighting and background elements like cabinets and plants, matching the instruction's setting. Neither has a significant lighting or tone mismatch.\",\n    \"Both candidates show the subjects resting naturally on the wooden table with clear ground contact, showing physical realism. Neither appears to be composited or floating.\",\n    \"Candidate A's composition is more balanced and natural. The cat is positioned slightly behind the teapot, and the teapot is on a coaster, which adds a subtle layer of realism. Candidate B's composition is more direct, with the teapot placed to the right of the cat, but the cat's tail is curled up and the teapot is slightly closer to the edge of the table, making the scene feel less integrated. Candidate A's composition looks more like one natural picture.\"\n  ],\n  \"winner\": \"A\",\n  \"margin\": 2\n}",
+    "elapsed": 22.45
+  },
+  {
+    "images": 4,
+    "answer": "{\n  \"differences\": [\n    \"Candidate A shows the cat on the left and the teapot on the right, matching the instruction's placement. Candidate B shows the teapot on the left and the cat on the right, which is the reverse of the instruction.\",\n    \"Candidate A has the teapot sitting directly on the wooden table, while Candidate B has the teapot on its original wooden coaster, which is a detail from Image 2 that is preserved.\",\n    \"Candidate A's cat is sitting with its tail curled to the left, while Candidate B's cat has its tail curled to the right, a subtle but noticeable difference in pose.\",\n    \"Candidate A's background shows a kitchen sink and cabinets, while Candidate B's background includes a hanging plant and shelves, which are elements from Image 1, creating a more blended scene.\",\n    \"Candidate A's lighting is more consistent across the cat and teapot, while Candidate B's lighting on the cat appears slightly different from the teapot, with the cat's fur catching light differently.\",\n    \"Candidate B's composition feels more natural and cohesive, as the cat and teapot are both placed on the table with the background elements from Image 1, whereas Candidate A's background elements are more generic kitchen items.\"\n  ],\n  \"winner\": \"B\",\n  \"margin\": 3\n}",
+    "elapsed": 19.17
+  }
+]

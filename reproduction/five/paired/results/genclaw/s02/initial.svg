@@ -1,0 +1,31 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="1024" height="1024" fill="#f6f4ef" />
+<g>
+<rect x="80" y="120" width="380" height="236" rx="12" fill="#262a2e" />
+<rect x="93" y="133" width="354" height="201" rx="5" fill="#536b7c" />
+<polygon points="99,139 322,139 205,328 99,328" fill="#617b8d" />
+<circle cx="438" cy="345" r="3" fill="#93b7aa" />
+<rect x="254" y="355" width="32" height="38" fill="#363b40" />
+<rect x="193" y="389" width="154" height="13" rx="5" fill="#262a2e" />
+</g>
+<g>
+<rect x="564" y="120" width="380" height="236" rx="12" fill="#262a2e" />
+<rect x="577" y="133" width="354" height="201" rx="5" fill="#536b7c" />
+<polygon points="583,139 806,139 689,328 583,328" fill="#617b8d" />
+<circle cx="922" cy="345" r="3" fill="#93b7aa" />
+<rect x="738" y="355" width="32" height="38" fill="#363b40" />
+<rect x="677" y="389" width="154" height="13" rx="5" fill="#262a2e" />
+</g>
+<g>
+<path d="M 270 583 L 270 902 C 270 938 218 938 218 904" fill="none" stroke="#3d4145" stroke-width="10" stroke-linecap="round" />
+<path d="M 80 757 C 92 671 174 610 270 604 C 366 610 448 671 460 757 Q 414 724 365 757 Q 317 724 270 757 Q 223 724 175 757 Q 126 724 80 757 Z" fill="#c74442" stroke="#852b2a" stroke-width="3" />
+<path d="M 175 757 C 184 676 229 622 270 604 C 311 622 356 676 365 757 Q 317 724 270 757 Q 223 724 175 757 Z" fill="#e36059" stroke="#a73534" stroke-width="3" />
+<path d="M 270 605 Q 261 681 270 755" fill="none" stroke="#a73534" stroke-width="3" />
+</g>
+<g>
+<path d="M 754 583 L 754 902 C 754 938 702 938 702 904" fill="none" stroke="#3d4145" stroke-width="10" stroke-linecap="round" />
+<path d="M 564 757 C 576 671 658 610 754 604 C 850 610 932 671 944 757 Q 898 724 849 757 Q 801 724 754 757 Q 707 724 659 757 Q 610 724 564 757 Z" fill="#228982" stroke="#155c58" stroke-width="3" />
+<path d="M 659 757 C 668 676 713 622 754 604 C 795 622 840 676 849 757 Q 801 724 754 757 Q 707 724 659 757 Z" fill="#43a9a1" stroke="#20736d" stroke-width="3" />
+<path d="M 754 605 Q 745 681 754 755" fill="none" stroke="#20736d" stroke-width="3" />
+</g>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "s03",
+    "seed": 42,
+    "prompt": "A photo of two teddy bears on the left and three laptops on the right",
+    "image_sha256": "662fcd02e2f2ce31d9437b2c67c0daf1c593705f7af38e608a1f31f511560682"
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 2.331,
+  "peak_GiB": 17.327,
+  "reserved_GiB": 18.488
+}

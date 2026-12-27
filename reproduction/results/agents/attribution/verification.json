@@ -1,0 +1,13 @@
+{
+  "mode": "official CPU tools, verified geometry patch",
+  "source": "pixel (256,319): input #000000, render #53deb9\ndrawn by e8 (line 10 <polygon>): <polygon points=\"220.0,220.0 292.0,220.0 292.0,292.0 220.0,292.0\" fill=\"#53deb9\"/>  bbox x 220-292, y 268-340\n    fill=#53deb9 from attribute at line 10",
+  "fit": "e8 (line 10 <polygon>): <polygon points=\"220.0,220.0 292.0,220.0 292.0,292.0 220.0,292.0\" fill=\"#53deb9\"/>\nrendered bbox x 220-292, y 268-340\ngeometry: best fit to the input moves it by (+0, -48) px, scale x 1.000 y 1.000 -> set points 220.0,220.0 292.0,...->220,172 292,172 29... (local error 0.2139 -> 0.0000, fit good)\nfill: code #53deb9, input #53deb9  (matches) (fit residual 0.000 over 5184 px)\nsite: fill=#53deb9 from attribute at line 10",
+  "before": "rendered 512x512 (viewBox forced to 0 0 512 512); mean abs pixel error vs input (L1) 0.0169; saved render.png",
+  "after": "rendered 512x512 (viewBox forced to 0 0 512 512); mean abs pixel error vs input (L1) 0.0001; saved fixed.png",
+  "normalized_mae": [
+    0.016941110448899614,
+    5.232368419372957e-05
+  ],
+  "outside_changed_pixels": 0,
+  "patch_line": 10
+}

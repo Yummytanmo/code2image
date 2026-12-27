@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "r03",
+    "seed": 42,
+    "prompt": "Completely redraw the sketch as a photorealistic camera photograph of exactly six real ceramic vases. Use the sketch only to anchor the count and layout: two evenly spaced rows of three, with terracotta, sage green, and cobalt blue across the top, and mustard yellow, dusty pink, and teal across the bottom, left to right. Keep all six upright, fully visible, and separated against a plain warm off-white studio backdrop. Replace flat fills and outlines with rounded three-dimensional forms, open mouths with visible rim thickness, fine ceramic texture, natural highlights, and soft contact shadows. No additional vases, labels, flowers, or decorative props.",
+    "image_sha256": null
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 1.175,
+  "peak_GiB": 17.324,
+  "reserved_GiB": 19.576
+}

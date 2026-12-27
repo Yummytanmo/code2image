@@ -1,0 +1,22 @@
+{
+  "t2i": {
+    "branches": [
+      "b0",
+      "b1",
+      "b2",
+      "b3"
+    ],
+    "rendered_thumbnails": 11,
+    "errors": []
+  },
+  "ti2i": {
+    "branches": [
+      "b0",
+      "b1",
+      "b2",
+      "b3"
+    ],
+    "rendered_thumbnails": 10,
+    "errors": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "c03",
+    "seed": 42,
+    "prompt": "A photo of six vases",
+    "image_sha256": "8ef102caca5e90b34b41396f3f12d716a95c212b0057c8cb993224e2db7a8e37"
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 2.305,
+  "peak_GiB": 17.327,
+  "reserved_GiB": 18.488
+}

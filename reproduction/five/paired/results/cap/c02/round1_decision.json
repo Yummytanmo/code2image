@@ -1,0 +1,12 @@
+{
+  "action": "EDIT",
+  "code": "from PIL import Image, ImageDraw, ImageFilter\n\ndef edit_image(img):\n    out = img.copy()\n    patch = img.crop((14, 254, 29, 276))\n    mask = Image.new('L', (15, 22), 0)\n    ImageDraw.Draw(mask).rectangle((0, 3, 10, 18), fill=255)\n    mask = mask.filter(ImageFilter.GaussianBlur(1.1))\n    out.paste(patch, (0, 254), mask)\n    return out",
+  "code_plan": "Cover the tiny far-left background animal with adjacent pasture sampled at the same height, feathering the patch without touching the foreground cows.",
+  "diagnosis": "The five foreground cows are distinct, but a tiny black-and-white cow is also visible at the far-left edge of the pasture.",
+  "edit_step": 42,
+  "eps_mode": "fresh",
+  "eta": 0.28,
+  "reentry_step": 31,
+  "sde_region": "mask",
+  "sde_steps": 2
+}

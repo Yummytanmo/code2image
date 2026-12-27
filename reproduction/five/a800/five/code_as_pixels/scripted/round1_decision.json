@@ -1,0 +1,12 @@
+{
+  "action": "EDIT",
+  "diagnosis": "Scripted intervention: recolor a central patch in gold.",
+  "edit_step": 42,
+  "reentry_step": 31,
+  "eps_mode": "reuse",
+  "sde_steps": 0,
+  "eta": 0.0,
+  "sde_region": "mask",
+  "code_plan": "Add a gold dot to the mug, then denoise.",
+  "code": "def edit_image(img):\n    from PIL import ImageDraw\n    out = img.copy()\n    ImageDraw.Draw(out).ellipse((211,207,301,297),fill=(220,159,48))\n    return out"
+}

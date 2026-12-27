@@ -1,0 +1,17 @@
+{
+  "containers": {
+    "0": {"spacing": {"gap_x": 58, "gap_y": 50, "font_size_base": 15}}
+  },
+  "layout": {
+    "tree_growth_direction": "horizontal",
+    "gap_x": 58,
+    "gap_y": 50,
+    "margin": 52,
+    "padding_x": 6,
+    "padding_y": 6,
+    "node_min_width": 60,
+    "node_min_height": 38,
+    "font_size_base": 15,
+    "title_wrap": false
+  }
+}

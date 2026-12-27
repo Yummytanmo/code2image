@@ -1,0 +1,39 @@
+{
+  "task": "t2i",
+  "strategy": "filmstrip",
+  "backbone": "longcat",
+  "steps": 50,
+  "film_steps": [
+    15,
+    25,
+    34,
+    42
+  ],
+  "edits": 0,
+  "history": [
+    {
+      "round": 1,
+      "code_ok": null,
+      "raw_edit_step": 0,
+      "raw_reentry_step": 0,
+      "diagnosis": "The final photo shows exactly two distinct suitcases stacked above exactly three distinct donuts. No specific colors or materials were requested.",
+      "action": "ACCEPT_AND_FINISH",
+      "eps_mode": "fresh",
+      "sde_steps": 0,
+      "eta": 0.0,
+      "sde_region": "mask",
+      "code_plan": "",
+      "code": ""
+    }
+  ],
+  "tel": {
+    "vlm_calls": 1,
+    "vlm_sec": 9.59
+  },
+  "key": "sample_00",
+  "prompt": "A photo of two suitcases on the above and three donuts on the below",
+  "seed": 42,
+  "sample_idx": 0,
+  "nfe": 50,
+  "total_sec": 61.8
+}

@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "r05",
+    "seed": 42,
+    "prompt": "Completely redraw the sketch as a photorealistic camera photograph of real physical subjects. Use the sketch only to anchor the count and layout: exactly three round wall clocks stacked vertically on the left and exactly one seated cat on the right, facing the camera. Keep all four subjects fully visible and separate. Replace every flat fill, outline, and icon with realistic three-dimensional forms, finely textured clock rims and faces, and natural fur. Use a simple neutral setting with plausible depth, soft lighting, and contact shadows where the clocks meet the wall and the cat meets the floor. No extra clocks, cats, labels, or decorative props.",
+    "image_sha256": null
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 1.176,
+  "peak_GiB": 17.324,
+  "reserved_GiB": 19.576
+}

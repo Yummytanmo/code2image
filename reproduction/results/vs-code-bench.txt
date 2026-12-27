@@ -1,0 +1,60 @@
+1373 unique tasks. 1023 media, 350 CV, 349 in paper comparison.
+GPT-6 Astra (high)	image-generation	81.25
+GPT-6 Astra (high)	image-editing	76.20
+GPT-6.1 Sol (high)	image-generation	79.23
+GPT-6.1 Sol (high)	image-editing	74.35
+Claude Opus 5.5 (high)	image-generation	77.81
+Claude Opus 5.5 (high)	image-editing	75.73
+GLM-5.3-Flash (high)	image-generation	72.03
+GLM-5.3-Flash (high)	image-editing	60.14
+DeepSeek-V4.1-Flash (high)	image-generation	74.28
+DeepSeek-V4.1-Flash (high)	image-editing	63.07
+MiMo-V2.6-Pro (high)	image-generation	65.31
+MiMo-V2.6-Pro (high)	image-editing	57.06
+MiniMax-M3.1-Flash (high)	image-generation	62.83
+MiniMax-M3.1-Flash (high)	image-editing	51.56
+ERNIE-Image	image-generation	52.29
+FLUX.2 dev	image-generation	54.39
+FLUX.2 dev	image-editing	21.32
+FLUX.2 klein 4B	image-generation	48.23
+FLUX.2 klein 4B	image-editing	15.76
+FLUX.2 klein 9B	image-generation	49.52
+FLUX.2 klein 9B	image-editing	19.97
+GLM-Image	image-generation	41.56
+GLM-Image	image-editing	11.75
+HiDream-O1 Dev	image-generation	40.52
+HiDream-O1 Dev	image-editing	10.99
+HiDream-O1-Image (Full)	image-generation	44.02
+HiDream-O1-Image (Full)	image-editing	12.40
+HunyuanImage-3.0-Instruct	image-generation	59.84
+HunyuanImage-3.0-Instruct	image-editing	28.06
+LongCat-Image-Edit	image-editing	13.76
+Qwen-Image-2.1	image-generation	50.90
+Qwen-Image-2.1	image-editing	24.16
+Qwen-Image-2.1-Turbo	image-generation	49.62
+Qwen-Image-2.1-Turbo	image-editing	23.07
+Qwen-Image-Edit-2511	image-editing	19.93
+SenseNova-U1.5-8B-MoT	image-generation	57.91
+SenseNova-U1.5-8B-MoT	image-editing	26.44
+Z-Image-Turbo	image-generation	45.88
+GPT-6 Astra (high)	video-generation	70.24
+GPT-6.1 Sol (high)	video-generation	69.08
+GLM-5.3-Flash (high)	video-generation	65.57
+DeepSeek-V4.1-Flash (high)	video-generation	67.20
+MiMo-V2.6-Pro (high)	video-generation	67.11
+MiniMax-M3.1-Flash (high)	video-generation	57.97
+Wan2.2	video-generation	53.17
+HunyuanVideo-1.5	video-generation	52.07
+LTX-2.5 Distilled	video-generation	52.79
+Helios-Distilled	video-generation	47.42
+MiniMax-H3	video-generation	54.93
+GPT-6 Astra (high)	video-editing	65.20
+GPT-6.1 Sol (high)	video-editing	63.44
+GLM-5.3-Flash (high)	video-editing	48.78
+DeepSeek-V4.1-Flash (high)	video-editing	49.90
+MiMo-V2.6-Pro (high)	video-editing	48.58
+MiniMax-M3.1-Flash (high)	video-editing	43.51
+VACE	video-editing	27.25
+Lucy	video-editing	35.03
+Kiwi-Edit	video-editing	40.22
+MiniMax-H3 Ref2VA	video-editing	48.28

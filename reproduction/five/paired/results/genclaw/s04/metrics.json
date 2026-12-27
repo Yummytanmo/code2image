@@ -1,0 +1,40 @@
+{
+  "id": "s04",
+  "prompt": "A photo of two suitcases on the above and three donuts on the below",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "generator": "FLUX.2-klein-4B",
+  "calls": [
+    {
+      "step": "plan_svg",
+      "seconds": 28.259,
+      "n_images": 0
+    },
+    {
+      "step": "review",
+      "seconds": 2.593,
+      "n_images": 1
+    },
+    {
+      "step": "plain",
+      "seconds": 4.191
+    },
+    {
+      "step": "final",
+      "seconds": 4.914
+    }
+  ],
+  "route": "GenClaw plan+SVG, review, optional revision, I2ITool",
+  "direct_prompt": "A photo of two suitcases on the above and three donuts on the below",
+  "i2i_prompt": "A photo of two suitcases on the above and three donuts on the below",
+  "seconds": 42.312,
+  "status": "ok",
+  "review": {
+    "passed": true,
+    "verdict": "PASS",
+    "feedback": null,
+    "viewbox_params": null
+  },
+  "revised": false,
+  "draft_ready": true
+}

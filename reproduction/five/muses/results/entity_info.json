@@ -1,0 +1,26 @@
+[
+  {
+    "cat A": {
+      "name": "cat",
+      "width": 0.39,
+      "height": 0.4,
+      "left": 0.095,
+      "top": 0.3,
+      "depth": 0.0,
+      "camera": "front view",
+      "orientation": "right"
+    }
+  },
+  {
+    "cat B": {
+      "name": "cat",
+      "width": 0.39,
+      "height": 0.4,
+      "left": 0.515,
+      "top": 0.3,
+      "depth": 0.0,
+      "camera": "front view",
+      "orientation": "left"
+    }
+  }
+]

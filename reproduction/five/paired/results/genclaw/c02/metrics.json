@@ -1,0 +1,40 @@
+{
+  "id": "c02",
+  "prompt": "A photo of five cows",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "generator": "FLUX.2-klein-4B",
+  "calls": [
+    {
+      "step": "plan_svg",
+      "seconds": 38.433,
+      "n_images": 0
+    },
+    {
+      "step": "review",
+      "seconds": 3.26,
+      "n_images": 1
+    },
+    {
+      "step": "plain",
+      "seconds": 4.858
+    },
+    {
+      "step": "final",
+      "seconds": 5.075
+    }
+  ],
+  "route": "GenClaw plan+SVG, review, optional revision, I2ITool",
+  "direct_prompt": "A photo of five cows",
+  "i2i_prompt": "A photo of five cows",
+  "seconds": 53.981,
+  "status": "ok",
+  "review": {
+    "passed": true,
+    "verdict": "PASS",
+    "feedback": null,
+    "viewbox_params": null
+  },
+  "revised": false,
+  "draft_ready": true
+}

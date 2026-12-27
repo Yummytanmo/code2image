@@ -1,0 +1,129 @@
+{
+  "muses_prompt_count": 50,
+  "comfy": {
+    "modalities": {
+      "t2i": 44,
+      "t2v": 38,
+      "i2v": 25,
+      "i2i": 78,
+      "v2v": 15
+    },
+    "static_tasks": 122,
+    "author_scribble_nodes": 12,
+    "custom_tea_nodes": 10,
+    "broken_graph_detected": true,
+    "inference": "none in this test. API graph only. Not the generator of tea.png."
+  },
+  "pilot": {
+    "genevalpp-41": {
+      "source_wh": [
+        512,
+        512
+      ],
+      "output_wh": [
+        1254,
+        1254
+      ],
+      "source_xyxy": {
+        "clock_top": [
+          53,
+          17,
+          191,
+          155
+        ],
+        "cat": [
+          264,
+          132,
+          477,
+          376
+        ],
+        "clock_middle": [
+          53,
+          187,
+          191,
+          325
+        ],
+        "clock_bottom": [
+          53,
+          357,
+          191,
+          495
+        ]
+      },
+      "approximate_manual_output_xyxy": {
+        "clock_top": [
+          119,
+          30,
+          462,
+          387
+        ],
+        "cat": [
+          657,
+          305,
+          1143,
+          876
+        ],
+        "clock_middle": [
+          122,
+          440,
+          459,
+          791
+        ],
+        "clock_bottom": [
+          120,
+          838,
+          460,
+          1190
+        ]
+      },
+      "approximate_iou": {
+        "clock_top": 0.902,
+        "cat": 0.838,
+        "clock_middle": 0.892,
+        "clock_bottom": 0.804
+      }
+    },
+    "tea": {
+      "source_wh": [
+        1152,
+        648
+      ],
+      "output_wh": [
+        1672,
+        941
+      ],
+      "source_xyxy": {
+        "teapot": [
+          89,
+          48,
+          648,
+          500
+        ],
+        "cup": [
+          764,
+          369,
+          1045,
+          572
+        ]
+      },
+      "approximate_manual_output_xyxy": {
+        "teapot": [
+          132,
+          32,
+          945,
+          689
+        ],
+        "cup": [
+          1104,
+          495,
+          1510,
+          803
+        ]
+      },
+      "approximate_iou": {
+        "teapot": 0.885,
+        "cup": 0.776
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "passedHard": true,
+  "mode": "a2f",
+  "canvas": {
+    "width": 1014,
+    "height": 588
+  },
+  "print": {
+    "widthMm": 135.2,
+    "source": "content width (target from --venue neurips)",
+    "minFontPt": 7,
+    "targetWidthMm": 140
+  },
+  "counts": {
+    "shapes": 9,
+    "containers": 4,
+    "connectors": 6,
+    "texts": 51,
+    "labels": 0,
+    "badges": 5
+  },
+  "metrics": {
+    "perShapeOverlap": 0,
+    "danglingEndpoints": 0,
+    "alignmentErrors": 0,
+    "nonOrthogonalConnectors": 0,
+    "connectorCrossings": 0,
+    "meanStructuralError": 0,
+    "canvasOverflows": 0,
+    "labelCollisions": 0,
+    "connectorsThroughShapes": 0,
+    "connectorOverlaps": 0,
+    "textOverflows": 0,
+    "textCollisions": 0,
+    "minEffectiveFontPt": 5,
+    "minScriptFontPt": 5,
+    "aspectRatio": 1.72
+  },
+  "density": {
+    "occupancy": 0.776,
+    "largestEmptyFraction": 0.029,
+    "largestEmptyXPct": [
+      84,
+      97
+    ],
+    "largestEmptyYPct": [
+      0,
+      24
+    ],
+    "tintedBackground": false,
+    "blankCellFraction": 0.217
+  },
+  "issues": []
+}

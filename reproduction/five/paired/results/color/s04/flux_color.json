@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "r08",
+    "seed": 42,
+    "prompt": "Completely redraw the sketch as a photorealistic camera photograph of real physical objects, using it only to guide count and placement. Show exactly two upright suitcases across the upper half, one left and one right, and exactly three donuts in an evenly spaced row across the lower half. Keep all five objects fully visible, separate, and nonoverlapping against a clean neutral studio backdrop. Replace flat fills, outlines, and icons with three-dimensional forms, textured suitcase shells, golden fried dough, glossy icing, and distinct sprinkles. Use soft, believable lighting and grounded contact shadows. No extra suitcases, donuts, labels, or decorative props.",
+    "image_sha256": "907177066bfb92f0772812370661eec9b992fdce54e616ad3c2a78273d821d26"
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 2.353,
+  "peak_GiB": 17.327,
+  "reserved_GiB": 18.488
+}

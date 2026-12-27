@@ -1,0 +1,45 @@
+{
+  "FLUX.2-klein-4B": {
+    "nfiles": 4,
+    "tensor_GiB": 14.868,
+    "tensor_bytes": 15964118094,
+    "component_bytes": {
+      "text_encoder": {
+        "BF16": 8044936192
+      },
+      "transformer": {
+        "BF16": 7751089152
+      },
+      "vae": {
+        "I64": 8,
+        "BF16": 168092742
+      }
+    }
+  },
+  "LongCat-Image": {
+    "nfiles": 7,
+    "tensor_GiB": 27.282,
+    "tensor_bytes": 29293310406,
+    "component_bytes": {
+      "text_encoder": {
+        "BF16": 16584333312
+      },
+      "transformer": {
+        "BF16": 12541337728
+      },
+      "vae": {
+        "BF16": 167639366
+      }
+    }
+  },
+  "Qwen3-VL-8B-Instruct": {
+    "nfiles": 4,
+    "tensor_GiB": 16.33,
+    "tensor_bytes": 17534247392,
+    "component_bytes": {
+      "Qwen3-VL-8B-Instruct": {
+        "BF16": 17534247392
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "c01",
+  "prompt": "A photo of four teddy bears",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "draft_sha256": "74329ffc7c51501efeea505da9a99d4d63f20bedf759a5ba8f55a5e7bd21e1a0",
+  "baseline_sha256": "30e5b1803277ac5875add4e7b2a4e69b0d114bddec33321296b28fb28230a171",
+  "direct_prompt": "A photo of four teddy bears",
+  "generator": "FLUX.2-klein-4B",
+  "route": "reviewed GenClaw SVG + format_prompt + I2ITool",
+  "seconds": 17.083,
+  "status": "ok",
+  "i2i_prompt": "Completely redraw the sketch as a photorealistic camera photograph of exactly four physical plush teddy bears. Use the draft only to anchor count and layout: two evenly spaced rows of two, with a warm brown bear at top left, a golden tan bear at top right, a cream bear at bottom left, and a dark chocolate brown bear at bottom right. Show all four seated, front-facing, fully visible, and separate. Replace flat fills and outlines with rounded stuffed forms, fine plush fibers, subtle seams, and realistic eyes and stitched noses. Use soft lighting and natural contact shadows against a plain, light neutral setting. No extra bears, labels, or decorative props.",
+  "format_seconds": 11.222
+}

@@ -1,0 +1,49 @@
+comparison,pair,group,metric,n,base,test,base_pct,test_pct,delta_pp,wins,ties,losses,improved,regressed
+GenClaw,AD,all,count,8,5,8,62.5,100.0,37.5,3,5,0,c02 c03 c04,
+GenClaw,AD,counting,count,4,1,4,25.0,100.0,75.0,3,1,0,c02 c03 c04,
+GenClaw,AD,spatial_count_attr,count,4,4,4,100.0,100.0,0.0,0,4,0,,
+GenClaw,AD,spatial_count_attr,position,4,4,4,100.0,100.0,0.0,0,4,0,,
+GenClaw,AD,spatial_count_attr,joint,4,4,4,100.0,100.0,0.0,0,4,0,,
+GenClaw,AD,all,joint,8,5,8,62.5,100.0,37.5,3,5,0,c02 c03 c04,
+GenClaw,AD,all,photo,8,4,6,50.0,75.0,25.0,3,4,1,s01 s03 s04,c01
+GenClaw,AD,all,strict,8,1,6,12.5,75.0,62.5,6,1,1,c02 c03 c04 s01 s03 s04,c01
+Code as Pixels,EF,all,count,8,6,8,75.0,100.0,25.0,2,6,0,c03 s03,
+Code as Pixels,EF,counting,count,4,3,4,75.0,100.0,25.0,1,3,0,c03,
+Code as Pixels,EF,spatial_count_attr,count,4,3,4,75.0,100.0,25.0,1,3,0,s03,
+Code as Pixels,EF,spatial_count_attr,position,4,1,3,25.0,75.0,50.0,2,2,0,s01 s03,
+Code as Pixels,EF,spatial_count_attr,joint,4,1,3,25.0,75.0,50.0,2,2,0,s01 s03,
+Code as Pixels,EF,all,joint,8,4,7,50.0,87.5,37.5,3,5,0,c03 s01 s03,
+Code as Pixels,EF,all,photo,8,7,6,87.5,75.0,-12.5,0,7,1,,s01
+Code as Pixels,EF,all,strict,8,3,5,37.5,62.5,25.0,2,6,0,c03 s03,
+SVG / raw,AB,all,count,8,5,7,62.5,87.5,25.0,3,4,1,c02 c03 c04,s01
+SVG / raw,AB,counting,count,4,1,4,25.0,100.0,75.0,3,1,0,c02 c03 c04,
+SVG / raw,AB,spatial_count_attr,count,4,4,3,100.0,75.0,-25.0,0,3,1,,s01
+SVG / raw,AB,spatial_count_attr,position,4,4,4,100.0,100.0,0.0,0,4,0,,
+SVG / raw,AB,spatial_count_attr,joint,4,4,3,100.0,75.0,-25.0,0,3,1,,s01
+SVG / raw,AB,all,joint,8,5,7,62.5,87.5,25.0,3,4,1,c02 c03 c04,s01
+SVG / raw,AB,all,photo,8,4,0,50.0,0.0,-50.0,0,4,4,,c01 c02 c03 c04
+SVG / raw,AB,all,strict,8,1,0,12.5,0.0,-12.5,0,7,1,,c01
+SVG / formatted,CD,all,count,8,7,8,87.5,100.0,12.5,1,7,0,c04,
+SVG / formatted,CD,counting,count,4,3,4,75.0,100.0,25.0,1,3,0,c04,
+SVG / formatted,CD,spatial_count_attr,count,4,4,4,100.0,100.0,0.0,0,4,0,,
+SVG / formatted,CD,spatial_count_attr,position,4,4,4,100.0,100.0,0.0,0,4,0,,
+SVG / formatted,CD,spatial_count_attr,joint,4,4,4,100.0,100.0,0.0,0,4,0,,
+SVG / formatted,CD,all,joint,8,7,8,87.5,100.0,12.5,1,7,0,c04,
+SVG / formatted,CD,all,photo,8,3,6,37.5,75.0,37.5,3,5,0,c02 c03 s03,
+SVG / formatted,CD,all,strict,8,2,6,25.0,75.0,50.0,4,4,0,c02 c03 c04 s03,
+Prompt / no SVG,AC,all,count,8,5,7,62.5,87.5,25.0,2,6,0,c02 c03,
+Prompt / no SVG,AC,counting,count,4,1,3,25.0,75.0,50.0,2,2,0,c02 c03,
+Prompt / no SVG,AC,spatial_count_attr,count,4,4,4,100.0,100.0,0.0,0,4,0,,
+Prompt / no SVG,AC,spatial_count_attr,position,4,4,4,100.0,100.0,0.0,0,4,0,,
+Prompt / no SVG,AC,spatial_count_attr,joint,4,4,4,100.0,100.0,0.0,0,4,0,,
+Prompt / no SVG,AC,all,joint,8,5,7,62.5,87.5,25.0,2,6,0,c02 c03,
+Prompt / no SVG,AC,all,photo,8,4,3,50.0,37.5,-12.5,2,3,3,s01 s04,c01 c02 c03
+Prompt / no SVG,AC,all,strict,8,1,2,12.5,25.0,12.5,2,5,1,s01 s04,c01
+Prompt / SVG,BD,all,count,8,7,8,87.5,100.0,12.5,1,7,0,s01,
+Prompt / SVG,BD,counting,count,4,4,4,100.0,100.0,0.0,0,4,0,,
+Prompt / SVG,BD,spatial_count_attr,count,4,3,4,75.0,100.0,25.0,1,3,0,s01,
+Prompt / SVG,BD,spatial_count_attr,position,4,4,4,100.0,100.0,0.0,0,4,0,,
+Prompt / SVG,BD,spatial_count_attr,joint,4,3,4,75.0,100.0,25.0,1,3,0,s01,
+Prompt / SVG,BD,all,joint,8,7,8,87.5,100.0,12.5,1,7,0,s01,
+Prompt / SVG,BD,all,photo,8,0,6,0.0,75.0,75.0,6,2,0,c02 c03 c04 s01 s03 s04,
+Prompt / SVG,BD,all,strict,8,0,6,0.0,75.0,75.0,6,2,0,c02 c03 c04 s01 s03 s04,

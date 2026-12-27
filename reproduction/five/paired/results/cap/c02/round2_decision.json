@@ -1,0 +1,12 @@
+{
+  "action": "ACCEPT_AND_FINISH",
+  "code": "",
+  "code_plan": "",
+  "diagnosis": "The final photo shows exactly five distinct cows, with no additional cows visible in the background.",
+  "edit_step": 0,
+  "eps_mode": "fresh",
+  "eta": 0.0,
+  "reentry_step": 0,
+  "sde_region": "mask",
+  "sde_steps": 0
+}

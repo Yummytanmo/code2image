@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "r06",
+    "seed": 42,
+    "prompt": "Completely redraw the sketch as a photorealistic camera photograph of real physical objects. Use the sketch only for count and layout: exactly two flat-screen TVs on pedestal stands, side by side in the upper row, and exactly two open umbrellas side by side below, one directly beneath each TV. Keep all four objects fully visible and separated. Replace every flat fill and outline with three-dimensional forms: reflective screen glass, textured bezels, woven umbrella fabric, stitched seams, and curved handles. Use a neutral studio backdrop, soft lighting, and realistic contact shadows where the objects meet their supports. No extra objects, labels, or decorative props.",
+    "image_sha256": "6d0c90bf195450d16c02c671c402ba9fa92947709cda1af06537647efa3fbc79"
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 2.321,
+  "peak_GiB": 17.327,
+  "reserved_GiB": 18.488
+}

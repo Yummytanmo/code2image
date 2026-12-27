@@ -1,0 +1,37 @@
+{
+  "env": {
+    "gpu": "NVIDIA A800 80GB PCIe LC",
+    "total_GiB": 79.25,
+    "cuda": "13.0",
+    "python": "3.12.3",
+    "packages": {
+      "torch": "2.14.0",
+      "torchvision": "0.29.0",
+      "diffusers": "0.42.0",
+      "transformers": "5.22.2",
+      "accelerate": "1.13.0",
+      "huggingface_hub": "2.8.0",
+      "opencv-python-headless": "5.1.0.95"
+    }
+  },
+  "stage": "cap_static",
+  "start": 1798383391.656643,
+  "seed": 42,
+  "status": "ok",
+  "result": {
+    "prompt": "A real photo of a large blue ceramic mug in the middle of a wooden table against a white wall.",
+    "steps": 50,
+    "nfe": 69,
+    "edits": 1,
+    "tel": {
+      "vlm_calls": 2,
+      "vlm_sec": 0.0
+    }
+  },
+  "allocated_GiB": 29.742,
+  "reserved_GiB": 32.115,
+  "end_allocated_GiB": 0.008,
+  "end": 1798383473.3159535,
+  "seconds": 81.66,
+  "vlm_calls": 0
+}

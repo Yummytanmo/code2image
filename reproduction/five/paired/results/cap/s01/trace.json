@@ -1,0 +1,59 @@
+{
+  "task": "t2i",
+  "strategy": "filmstrip",
+  "backbone": "longcat",
+  "steps": 50,
+  "film_steps": [
+    15,
+    25,
+    34,
+    42
+  ],
+  "edits": 1,
+  "history": [
+    {
+      "round": 1,
+      "code_ok": true,
+      "raw_edit_step": 25,
+      "raw_reentry_step": 20,
+      "diagnosis": "The final image has exactly three clocks and one cat, but the clocks span the width of the wall. The rightmost clock is above the cat rather than to its left.",
+      "action": "EDIT",
+      "eps_mode": "fresh",
+      "sde_steps": 3,
+      "eta": 0.5,
+      "sde_region": "mask",
+      "code_plan": "Reposition the three existing clock faces into a compact triangular arrangement on the left. Blend out their old rims and shadows using the surrounding wall tones, add soft shadows at the new positions, and leave the cat and tabletop untouched.",
+      "code": "def edit_image(img):\n    import numpy as np\n    import cv2\n    from PIL import Image\n\n    src = np.asarray(img, dtype=np.float32)\n    h, w = src.shape[:2]\n    yy, xx = np.mgrid[:h, :w].astype(np.float32)\n    xn, yn = (xx - 256) / 256, (yy - 150) / 150\n    terms = np.stack([np.ones_like(xn), xn, yn, xn*xn, xn*yn, yn*yn], axis=-1)\n    clean = ((yy < 57) | ((yy > 243) & (yy < 253)) | ((xx < 9) & (yy < 246)) | ((xx < 265) & (yy > 255) & (yy < 320))) & ((xx.astype(int) % 3 == 0) & (yy.astype(int) % 3 == 0))\n    coeff = np.linalg.lstsq(terms[clean], src[clean], rcond=None)[0]\n    wall = terms @ coeff\n\n    def soft(a):\n        a = np.clip(a, 0, 1)\n        return a*a*(3-2*a)\n\n    origins = [(94,145,76,74), (254,148,77,74), (414,152,76,74)]\n    erase = np.zeros((h,w), np.float32)\n    for x,y,rx,ry in origins:\n        rim = np.sqrt(((xx-x)/rx)**2 + ((yy-y)/ry)**2)\n        shade = np.sqrt(((xx-x-12)/99)**2 + ((yy-y-13)/82)**2)\n        erase = np.maximum(erase, np.maximum(soft((1.17-rim)/0.14), soft((1.08-shade)/0.18)))\n    out = src*(1-erase[...,None]) + wall*erase[...,None]\n\n    scale = 0.71\n    targets = [(72,120), (195,120), (134,249)]\n    for (x,y,rx,ry), (tx,ty) in zip(origins, targets):\n        shadow_r = np.sqrt(((xx-tx-6)/(rx*scale+3))**2 + ((yy-ty-7)/(ry*scale+2))**2)\n        shadow = 0.22*soft((1.19-shadow_r)/0.39)\n        out *= (1-shadow[...,None])\n        mx = (xx-tx)/scale+x\n        my = (yy-ty)/scale+y\n        r = np.sqrt(((mx-x)/rx)**2 + ((my-y)/ry)**2)\n        alpha = soft((1.045-r)/0.060)[...,None]\n        cut = cv2.remap(src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)\n        out = out*(1-alpha) + cut*alpha\n\n    return Image.fromarray(np.uint8(np.clip(np.rint(out), 0, 255)), 'RGB')",
+      "applied_edit_step": 25,
+      "applied_reentry_step": 20,
+      "clamp_notes": [],
+      "mask_frac": 0.37996,
+      "applied_edit_sigma": 0.75951,
+      "applied_reentry_sigma": 0.8257
+    },
+    {
+      "round": 2,
+      "code_ok": null,
+      "raw_edit_step": 0,
+      "raw_reentry_step": 0,
+      "diagnosis": "The final photo shows exactly three distinct clocks on the left and one cat on the right. All three clocks are entirely to the left of the cat.",
+      "action": "ACCEPT_AND_FINISH",
+      "eps_mode": "fresh",
+      "sde_steps": 0,
+      "eta": 0.0,
+      "sde_region": "mask",
+      "code_plan": "",
+      "code": ""
+    }
+  ],
+  "tel": {
+    "vlm_calls": 2,
+    "vlm_sec": 36.57
+  },
+  "key": "sample_00",
+  "prompt": "A photo of three clocks on the left and one cats on the right",
+  "seed": 42,
+  "sample_idx": 0,
+  "nfe": 80,
+  "total_sec": 109.14
+}

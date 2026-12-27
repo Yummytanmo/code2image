@@ -1,0 +1,15 @@
+{
+  "id": "s01",
+  "prompt": "A photo of three clocks on the left and one cats on the right",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "draft_sha256": "89a6ccc28c6fbd7c764a5de688851a80c11f6e27129c4b2ee455bc8fff945748",
+  "baseline_sha256": "3bf4532e63be039a9948163efa6f3345280a0d2d08451db07b88b3c401c67503",
+  "direct_prompt": "A photo of three clocks on the left and one cats on the right",
+  "generator": "FLUX.2-klein-4B",
+  "route": "reviewed GenClaw SVG + format_prompt + I2ITool",
+  "seconds": 13.258,
+  "status": "ok",
+  "i2i_prompt": "Completely redraw the sketch as a photorealistic camera photograph of real physical subjects. Use the sketch only to anchor the count and layout: exactly three round wall clocks stacked vertically on the left and exactly one seated cat on the right, facing the camera. Keep all four subjects fully visible and separate. Replace every flat fill, outline, and icon with realistic three-dimensional forms, finely textured clock rims and faces, and natural fur. Use a simple neutral setting with plausible depth, soft lighting, and contact shadows where the clocks meet the wall and the cat meets the floor. No extra clocks, cats, labels, or decorative props.",
+  "format_seconds": 7.444
+}

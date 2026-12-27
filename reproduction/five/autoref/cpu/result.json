@@ -1,0 +1,18 @@
+{
+  "device": "cpu",
+  "model": "flux-klein-4b",
+  "inputs": [
+    "results/hybrid/genevalpp-41.png",
+    "results/hybrid/tea.png"
+  ],
+  "max_side": 320,
+  "seed": 42,
+  "steps": 4,
+  "text_limit": 128,
+  "output": [
+    384,
+    384
+  ],
+  "prompt": "Place the orange cat from image 1 on the left and the jade green teapot from image 2 on the right, side by side on one wooden table in a sunlit kitchen. Show just one cat and one teapot, no clocks or cups.",
+  "seconds": 692.2
+}

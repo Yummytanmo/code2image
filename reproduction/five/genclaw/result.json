@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "mode": "scripted loopback, no real inference",
+  "commit": "beaf18ad6d9e01fbba91183bec2612e7da75e66f",
+  "prompt": "Draw 5 red balloons and 3 blue balloons over grass, photorealistic.",
+  "requests": [
+    {
+      "model_label": "gpt-5.5",
+      "step": "perception"
+    },
+    {
+      "model_label": "gpt-5.5",
+      "step": "plan → code_scene_draft"
+    },
+    {
+      "model_label": "gpt-5.5",
+      "step": "initial SVG"
+    },
+    {
+      "model_label": "gpt-5.5",
+      "sha256": "98954dee7fb1cc8537fcf18f524913b9c2e5c8460247bb50fd99423a374d3f80",
+      "red_blue": [
+        5,
+        2
+      ],
+      "step": "review → FAIL"
+    },
+    {
+      "model_label": "gpt-5.5",
+      "step": "revise SVG"
+    },
+    {
+      "model_label": "gpt-5.5",
+      "sha256": "944dda59e05189b00d78c886905c6dc96204c657a34952ccb263613fce201692",
+      "red_blue": [
+        5,
+        3
+      ],
+      "step": "review → PASS"
+    },
+    {
+      "model_label": "gpt-5.5",
+      "step": "plan → i2i"
+    },
+    {
+      "model_label": "gemini-3.1-flash-image-preview",
+      "sha256": "944dda59e05189b00d78c886905c6dc96204c657a34952ccb263613fce201692",
+      "red_blue": [
+        5,
+        3
+      ],
+      "step": "i2i → mock echo"
+    },
+    {
+      "model_label": "gpt-5.5",
+      "step": "finish"
+    }
+  ],
+  "checks": {
+    "review_feedback_reused": true,
+    "revised_bytes_received_by_i2i": true,
+    "echo_bytes_saved": true,
+    "official_completion_guard_retries": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "r02",
+    "seed": 42,
+    "prompt": "Completely redraw the sketch as a photorealistic camera photograph of exactly five real cows. Use the sketch only to anchor the count, spacing, and orientations: one cow at upper left facing right, one at upper right facing left, one in the center facing right, one at lower left facing left, and one at lower right facing right. Keep all five cows fully visible and separate, with no overlap. Replace every flat fill, outline, and icon with realistic three-dimensional anatomy, fine coat texture, natural lighting, plausible depth, and contact shadows beneath the hooves. Add no extra cows, labels, or decorative props.",
+    "image_sha256": null
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 1.224,
+  "peak_GiB": 17.324,
+  "reserved_GiB": 19.576
+}

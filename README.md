@@ -1,0 +1,45 @@
+# Code2Image · GenEval++ 代码引导生图评测
+
+[交互看板](https://yummytanmo.github.io/code2image/) · [部署记录](https://github.com/Yummytanmo/code2image/actions/workflows/pages.yml) · [实验报告](reproduction/five/paired/README.md) · [逐图盲评](reproduction/five/paired/review_comparison.csv) · [配对统计](reproduction/five/paired/comparison.csv)
+
+在 8 道 GenEval++ 题上，用相同的题目和种子分别测试两个生图后端。看板展示 6 种输入条件、48 个输出位，可切换对照组，查看程序草图、编辑轨迹、生成原图和逐题评分。
+
+| 方法与生图后端 | 数量命中 | 位置命中 | 结构合格 | 结构与照片感均合格 |
+| --- | --- | --- | --- | --- |
+| GenClaw · FLUX.2-klein-4B | 5/8 → 8/8 | 4/4 → 4/4 | 5/8 → 8/8 | 1/8 → 6/8 |
+| Code as Pixels · LongCat-Image | 6/8 → 8/8 | 1/4 → 3/4 | 4/8 → 7/8 | 3/8 → 5/8 |
+
+每行左侧为原题直出，右侧为对应流程。GenClaw 同时加入 SVG 与精修提示词。固定精修词后再加 SVG，数量从 7/8 变为 8/8。Code as Pixels 对 4 题执行编辑，另外 4 题直接接受初稿，去噪网络总调用次数从 400 增至 513。
+
+本次只选 4 道纯计数和 4 道数量加位置题，每题一个种子。使用替代模型配置与两份独立的 AI 助手盲评，未使用官方评分器。位置按目标中心所在半区判定。样本量不足以推断全量成绩或给两个方法排名。详见[实验协议](reproduction/five/paired/METHOD.md)和[评分规则](reproduction/five/paired/eval_notes.md)。
+
+## 构建与查看
+
+从仓库根目录运行。构建只读取已保存的生成结果，无需 GPU、API 凭据或第三方模型仓库。
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install Pillow==11.3.0
+.venv/bin/python scripts/build_dashboard.py
+.venv/bin/python -m http.server --bind 127.0.0.1 --directory _site 8080
+```
+
+浏览器访问 [localhost:8080](http://127.0.0.1:8080/)，或直接打开 `_site/index.html`。构建会校验 48 个输出位的 RGB 哈希，并从逐题记录重算各组统计。PNG 原图可下载，预览使用 WebP，生成的代码只作为文本展示。
+
+可选的浏览器回归测试使用 Playwright 和 Chromium。
+
+```bash
+.venv/bin/python -m pip install playwright
+.venv/bin/python -m playwright install chromium
+.venv/bin/python scripts/test_dashboard.py
+```
+
+## GitHub Pages
+
+首次使用时在 [Pages 设置](https://github.com/Yummytanmo/code2image/settings/pages) 的 **Build and deployment → Source** 选择 **GitHub Actions**。[发布工作流](.github/workflows/pages.yml) 在推送到 `main` 时自动运行，也可在 Actions 中手动运行。只有 `_site/` 作为 Pages 制品发布。
+
+## 复现实验和上游项目
+
+- [复核和复跑](reproduction/five/paired/RERUN.md) · [A800 试验记录](reproduction/five/a800/README.md) · [代码与生图模型调研](reproduction/CODE_PLUS_IMAGE.md) · [评测集调研](reproduction/BENCHMARKS.md)
+- 上游项目包括 [GenClaw](https://github.com/yejy53/GenClaw)、[Code as Pixels](https://github.com/Hongyang-Du/code_as_pixels) 和提供 GenEval++ 题库的 [Echo-4o](https://github.com/yejy53/Echo-4o)。各项目的[许可文件](third_party_licenses/)随仓库保留。
+- 完整上游检出、虚拟环境、权重、凭据、集群作业文件和日志保留在本机。历史笔记中的部分相对路径需要按[上游清单](reproduction/sources.tsv)还原相应环境。盲评的重复 PNG 可从原图与映射表复核。

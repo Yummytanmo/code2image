@@ -1,0 +1,37 @@
+repos/CoCo	https://github.com/micky-li-hd/CoCo.git	1bb3675d867f5b75cc3798d46acec706c0ae2182
+repos/GenByCode	https://github.com/goupup-ai/GenByCode.git	13ca7dff536dd3f1e496b2d208d398b4b952b73b
+repos/GenClaw	https://github.com/yejy53/GenClaw.git	beaf18ad6d9e01fbba91183bec2612e7da75e66f
+repos/VIGA	https://github.com/Fugtemypt123/VIGA.git	69cb8ef0651bf68124815682df4a0f8e8b57c141
+repos/VS-Code-Bench	https://github.com/Zed-deZ/VS-Code-Bench.git	c80a3eee88428f1d61b82fd58f61c2134e96ddfb
+repos/codeimagegen	https://github.com/codeimagegen/codeimagegen.git	1ce75edf1271b0e80204e1ad295eccc1ea209170
+repos/cvi-base-harness	https://github.com/River-Zhang/cvi-base-harness.git	eaf55446ce8973275dbfc23cebfb60991afefadd
+data/VS-Code-Bench	https://huggingface.co/datasets/galaxyKr/VS-Code-Bench	369956743783793bec0ba8afdc31c9228c03ed83
+eval/Echo-4o	https://github.com/yejy53/Echo-4o.git	28f36d76558e5f53b9deceda78bf025ef0d0ea24	test_scripts
+eval/ImgEdit	https://github.com/PKU-YuanGroup/ImgEdit.git	b79848168744c8db8389086d01fe3def1758aa45	Benchmark/Basic
+eval/Structured-Visuals	https://github.com/zhuole1025/Structured-Visuals.git	c8cc9f41261af5accaa9fd591daf87f1fd2671d3
+eval/X-Omni	https://github.com/X-Omni-Team/X-Omni.git	2b8237bb3789638c290eeda3e83ed81bd3652c3b
+agents/3dcodeverse	https://github.com/gaoypeng/3dcodeverse.git	55d00d059d6d57a71eae9b73eccb910e773d6166	harness
+agents/Agent2Figure	https://github.com/Enderfga/Agent2Figure.git	6f7d8c319b34fa9f2e06c93951d07f1c320b150a
+agents/CEVR	https://github.com/Jiacheng8/CEVR.git	643c9c39862136055762576e6b7807a06e174bdd
+agents/Crafter	https://github.com/HaozheZhao/Crafter.git	6398457f33179a45ff581f7d73efdcf92be2cd82
+agents/Editable-Design	https://github.com/yejy53/Editable-Design.git	fadd9d99e4bc93be5a73d36db9f1cd0a312b1815	skills
+agents/FigArchitect	https://github.com/SGYSY/FigArchitect.git	9e377f7617396c3a3ac818d19072ebe65424a148
+agents/FigTree	https://github.com/yepengliu/FigTree.git	2026f801072a53cf0418fa8d75b1c72470035a9c
+agents/Hint2Gen	https://github.com/yuanpengtu/Hint2Gen.git	9fbcdd5415278cc156d738fc82d3cbe09f064146
+agents/NaturePanelForge	https://github.com/littlepeachs/NaturePanelForge.git	0ca0c91267b9e8260b959bfa4be659030dd9a5b7
+agents/PaperBanana	https://github.com/dwzhu-pku/PaperBanana.git	a167e5bbca68b48d3d4778917e49b676d86b04ef
+agents/SketchDirector	https://github.com/GVCLab/SketchDirector.git	682936a9565aafb377e6affbb5cbeae47d09b2a0
+agents/Vista	https://github.com/nice-grp/Vista.git	0801672f2ad8e5d9e3a2bfdba14a471a8e956756
+agents/code_as_pixels	https://github.com/Hongyang-Du/code_as_pixels.git	b6ba06eb1b5cb0023f380eb6eba50ba6d298f7f9
+agents/render-attribution	https://github.com/render-attribution/render-attribution.git	c3d6e2ff5e914a1b7e839c6e7b1e687e51773596
+hybrid/Any2Poster	https://github.com/Any2Poster/Any2Poster.git	0a87884778263140fb83a09180edf31b59679635
+hybrid/AutoIllustrate	https://github.com/SakanaAI/AutoIllustrate.git	af1c9a43b8cbcf430089882b8f2b0f05ba25b217
+hybrid/AutoRef	https://github.com/KuOnoda/AutoRef.git	8102a6f8ed1ba39657317c904f99349ac05d8cf7
+hybrid/CodeasAgent	https://github.com/PolyU-VCLab/CodeasAgent.git	afa73da2a9cb45ddfc7101448b2165daae1f8937
+hybrid/ComfyBench	https://github.com/xxyQwQ/ComfyBench.git	4318ca5bc95a76fab44c2fa0c413b701e9b18b98
+hybrid/LayoutGPT	https://github.com/UCSB-AI/LayoutGPT.git	fc31954962553e5b65bf267a904a6930d50b1f5e
+hybrid/MUSES	https://github.com/DINGYANB/MUSES.git	9d3283065dbffbb00026a48d7cebe864ddf6bb03
+hybrid/MaLiang-Harness	https://github.com/gulucaptain/MaLiang-Harness.git	c811b47f63ff1748d85b2dc2e9c4169385d4b46f
+hybrid/VPGen	https://github.com/j-min/VPGen.git	595b79963d9949b531670ebb27e226acc297e6b7
+hybrid/comfyclaw	https://github.com/Moms-Organic-Agent-Lab/comfyclaw.git	543265d0011dcd098c43039190284ffdd5507ff1
+hybrid/visprog	https://github.com/allenai/visprog.git	9626868c0d1007c41d8f210fe99f5c1facc3325f

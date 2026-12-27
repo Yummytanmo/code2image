@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "c04",
+    "seed": 42,
+    "prompt": "A photo of seven cups",
+    "image_sha256": "5111a4900862eaacde06d9a84091d9ab11f226ce199aae21d61eb067065117a3"
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 2.31,
+  "peak_GiB": 17.327,
+  "reserved_GiB": 18.488
+}

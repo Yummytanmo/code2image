@@ -1,0 +1,7 @@
+{
+  "step": "review",
+  "seconds": 2.558,
+  "n_images": 1,
+  "request": "Inspect this structural sketch for the following image request. Check visible instances of each category, count, color and spatial relations. Ignore rendering style. Respond PASS if the constraints hold, otherwise FAIL followed by one brief specific correction.\nImage request: A photo of six vases",
+  "response": "PASS"
+}

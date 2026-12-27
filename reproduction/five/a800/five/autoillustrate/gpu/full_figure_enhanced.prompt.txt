@@ -1,0 +1,36 @@
+You are polishing the main figure of a scientific research paper (ML / AI / computational research). It will appear in the paper AND in public-facing material (project page, blog, slides, social), so it must be both rigorous and genuinely eye-catching.
+
+Produce a new version that is publication-ready for a top-tier venue (NeurIPS / ICLR / Nature-tier) and striking enough to stand on its own. The output MUST be distinctly more appealing than the input — while strictly preserving the same SET of content elements.
+
+## REQUIRED STYLISTIC CHANGES (must visibly apply)
+- Modern, cohesive palette — REFINE the input's existing colors, don't replace them. Build on the colors already in the image: harmonize them into a confident color story (typically 3–5 distinctive hues in clear semantic roles), tune saturation and lightness for cohesion, and add color only where the input is monochrome or default-gray. Bold accents and tinted fills are encouraged; avoid washed-out grays and flat default-looking schemes. Accent / result elements take a flat saturated fill, NOT a glossy gradient — glossy accents read as a marketing slide.
+- Single modern sans-serif (e.g. Inter / Helvetica Neue), consistent sizes, distinctive weights for panel letters.
+- Compact, grid-aligned layout. Figures get scaled down in LaTeX, so empty canvas costs label legibility — target the smallest bounding box that keeps labels uncrowded, and treat any empty rectangle larger than one label-height as a bug. Strip dead whitespace, pull related elements close. Keep comfortable padding INSIDE boxes so labels don't touch borders. You may freely reposition, regroup, re-flow, or re-route elements and arrows to eliminate dead space — including switching a panel between row / column / grid arrangements when that yields a tighter footprint. The SET of elements and the meaning of every connection must stay identical; their positions and routing do not.
+- Clean arrows: uniform stroke per semantic role, consistent arrowheads, color reused from the palette to reinforce roles. Maximize symmetry — align same-role boxes on shared rows/columns and route paired flows symmetrically. Every arrow keeps its exact arrowhead count and placement: a single-headed arrow stays single-headed pointing at the same target, and a double-headed arrow stays double-headed — add no arrowhead, remove no arrowhead, and reverse no arrow.
+- Strong visual hierarchy: the main takeaway must read in under 2 seconds via color, weight, and size — not extra annotation.
+- Tasteful polish welcome, but ONE consistent treatment per figure. Depth (card shadows, gradients) is all-or-nothing within a semantic role: if you give one box of a role a shadow or gradient, give the SAME treatment to every box of that role — never a subset. Do NOT mix flat matte boxes with glossy gradient-and-shadow boxes in the same figure; a figure that mixes registers reads as less designed, not more. Rounded corners are fine everywhere. Small clarifying icons (simple, flat, monochrome or palette-matched) are allowed only when a concept is abstract or complex enough that a glyph genuinely shortcuts comprehension — never as decoration, and never if the label alone is already concrete. Icons are all-or-nothing within a peer group (a row or same-role set) and share one visual treatment: never icon only some boxes of a group, and never mix flat line icons with glossy filled ones. When in doubt, omit.
+
+If the output looks unchanged from the input, or lifeless, you have failed.
+
+Striking means clear and confident, not busy or ornate. If the output feels cluttered, over-decorated, or like a marketing slide, you have also failed. Every visual element must earn its place. Prefer one well-chosen accent over three competing ones.
+
+
+## CONTENT PRESERVATION (must not violate)
+- Preserve the SET of elements: every box, arrow, panel letter, and label in the input must be in the output. Do NOT add any new box, panel, equation, caption, legend, or annotation not visibly present.
+- Preserve the meaning of every connection (source → target, polarity, dashed vs solid) and the overall panel ordering.
+- Preserve short text verbatim: variable names, equations, panel letters, axis labels. No rewriting or paraphrasing. Math must render as math.
+- No decorative elements that add NEW content (badges, captions, legends, watermarks, mascots). Visual polish on existing elements (shadows, rounded corners, gradients on existing fills) does not count as added content; nor do small clarifying icons that meet the bar above.
+- Preserve color as information. In a scientific figure, color usually carries meaning: the same color links elements into a group/role, different colors mark a deliberate distinction, and specific hues are often named by the paper's caption ("the green section", "the red path") — swapping them breaks the text that refers to them. Keep every such grouping and distinction intact, and keep each element within its ORIGINAL hue family (a green region stays green, a red path stays red, a blue block stays blue). You MAY adjust saturation, lightness, and overall harmony, and unify near-duplicate shades within one role — but do not re-map, swap, or merge the existing color assignments, and do not recolor one role into another's hue.
+
+## INTENDED PLACEMENT IN PAPER
+
+This figure will be placed in a SINGLE COLUMN of a double-column conference paper, so the reader will view it at narrow physical width. Scale up label text, panel letters, math symbols, and arrow stroke weights so they remain legible when the figure is rendered at half-page width — typography should sit roughly 1.3-1.5x larger relative to the canvas than you would use at full-width placement. Prefer slightly chunkier strokes and larger gaps over fine, dense detail.
+
+
+## WHAT THE FIGURE DEPICTS (read-only inventory of what is in the input)
+
+This describes the elements that ARE in the input image, so you can recognise them. It is NOT a license to add anything beyond what is listed: extra paragraphs of background, anything implied but not visible, or anything described elsewhere in the paper must be ignored.
+
+The AI Scientist writes a research paper for evaluation by the AI Reviewer.
+
+Now generate the refined figure.

@@ -1,0 +1,15 @@
+{
+  "id": "s03",
+  "prompt": "A photo of two teddy bears on the left and three laptops on the right",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "draft_sha256": "647c0c9ae50825ca2e1b1ab7e4c51e557f042db4458bb3d7d3170308c0021dbb",
+  "baseline_sha256": "cb71c75bc297cbed3677335028b7530798be442f9f4045c2ab686dc95ba08eed",
+  "direct_prompt": "A photo of two teddy bears on the left and three laptops on the right",
+  "generator": "FLUX.2-klein-4B",
+  "route": "reviewed GenClaw SVG + format_prompt + I2ITool",
+  "seconds": 12.267,
+  "status": "ok",
+  "i2i_prompt": "Completely redraw the sketch as a photorealistic camera photograph of real physical objects. Use the sketch only to anchor the count and layout: exactly two teddy bears on the left, one above the other in the frame, and exactly three open laptops on the right, arranged vertically. Keep all five subjects fully visible and separate. Replace every flat fill, outline, and icon with convincing three-dimensional forms: soft plush fibers and stitched seams on the bears, and realistic keyboards, metal casings, and subtle screen reflections on the laptops. Use natural lighting, plausible depth, and soft contact shadows. Add no extra objects, labels, or decorative props.",
+  "format_seconds": 6.254
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GenEval++ ｜代码辅助生成对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192c33;background:#f5f6f4;font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+main{max-width:1270px;margin:auto;padding:32px 30px 60px}
+h1{font-size:clamp(24px,3vw,36px);letter-spacing:-1px;margin:5px 0 8px}h2,h3,p{margin:0}h2{font-size:19px;font-weight:600}
+small,.meta{color:#527175;font-size:13px}strong{color:#0b6a63}nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 14px}
+button,a{font:inherit;cursor:pointer}button{border:1px solid #cdd7d4;background:white;border-radius:7px;padding:6px 12px;color:#284042}
+button.active,button:hover{background:#0c514e;color:white;border-color:#0c514e}button:focus-visible{outline:3px solid #e9aa46}
+a{color:#0c655e;text-underline-offset:4px}
+#stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0 16px}
+#stats article{background:#fff;border:1px solid #dce4df;border-radius:10px;padding:12px 15px}b{font-size:24px;display:block;line-height:1.5;font-variant-numeric:tabular-nums}
+.sect{border-top:1px solid #ccd5d1;margin-top:21px;padding-top:15px}
+#strip{margin:4px 0 13px}#strip button{flex:1 1 auto;font-size:14px;padding:6px 9px}
+#imgs{display:grid;grid-template-columns:1fr .72fr 1fr;gap:14px;align-items:start;margin:15px 0}
+figure{margin:0;background:white;border:1px solid #dce3e1;border-radius:12px;overflow:hidden}figcaption{padding:10px 13px;font-size:14px}
+img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#f1f2ef}
+.neg{color:#ac5017}.pos{color:#0b6a63}details{padding:9px 0}summary{cursor:pointer}details p{max-width:90ch;margin-top:10px}
+@media(max-width:780px){main{padding:20px 13px}#stats{grid-template-columns:1fr 1fr}#stats article{padding:7px}#imgs{grid-template-columns:1fr 1fr;gap:6px}#imgs figure:nth-child(2){grid-column:1/-1;grid-row:2;max-width:58%;margin:auto}figcaption{padding:7px;font-size:13px}b{font-size:19px}}
+</style>
+<main>
+<small>GENEVAL++　 /　 A800-8　 /　 SEED 42　 /　 1024 × 1024</small>
+<h1>代码能改善计数和位置吗？</h1>
+<p>8 道原题，每题 1 个种子。两种方法各自与同一生图后端直接生成的结果配对。点选图片查看原尺寸。</p>
+<nav id="arms"></nav>
+<div id="scope" class="meta"></div>
+<div id="stats"></div>
+<p id="wins"></p>
+<div class="sect"><nav id="strip"></nav><h2 id="question"></h2><div id="imgs"></div>
+<p id="note"></p>
+<details id="more"><summary>查看生成提示词</summary><p id="words"></p></details></div>
+<p class="meta">位置只看 4 道空间题，数量覆盖 8 题。结构合格要求所有数量和指定方位正确。综合合格还要求单幅、自然连贯的照片。匿名目视判图，分数只反映本次试验。</p>
+<p><a href="comparison.csv">配对计分表</a>　<a href="review_comparison.csv">两份判读记录</a>　<a href="cases.json">原题</a>　<a href="runs.csv">运行记录</a></p>
+</main>
+<script>
+const data=__DATA__;
+const titles={A:'原题直接生成',B:'原题 + SVG',C:'精修提示词',D:'精修提示词 + SVG',E:'LongCat 直接生成',F:'Code as Pixels'};
+const pairs={AD:['GenClaw','FLUX.2-klein-4B · 同时引入 SVG 和根据草图改写的提示词。'],EF:['Code as Pixels','LongCat-Image · 同一次 50 步采样，比较编辑前后的结果。'],AB:['原题加 SVG','保持原始文本不变，只增加 SVG 渲染图。'],CD:['精修词加 SVG','两组使用完全相同的精修词，只有后一组收到 SVG 渲染图。精修词来自草图。'],AC:['只改提示词','两次都不输入图片。后一组文字由视觉模型看过草图后写出。'],BD:['固定 SVG 改提示词','固定相同 SVG 渲染图，比较原题与精修提示词。']};
+const cn={c01:'4 只熊',c02:'5 头牛',c03:'6 个花瓶',c04:'7 只杯子',s01:'钟和猫',s02:'电视和伞',s03:'熊和电脑',s04:'行李箱和甜甜圈'};
+const stats=[['all','count','数量'],['spatial_count_attr','position','位置'],['all','joint','结构合格'],['all','photo','照片感'],['all','strict','综合合格']];
+const $=x=>document.getElementById(x);
+let pair='AD',cid='c04';
+function nav(where,items,key,click) {
+ const n=$(where);n.replaceChildren();
+ for(const [id,title] of Object.entries(items)){const b=document.createElement('button');b.textContent=title;b.className=id===key?'active':'';b.onclick=()=>{click(id);draw()};n.append(b)}
+}
+function draw(){
+ nav('arms',Object.fromEntries(Object.entries(pairs).map(([k,v])=>[k,v[0]])),pair,k=>{pair=k});
+ nav('strip',cn,cid,k=>{cid=k});
+ const rows=data.summary.filter(r=>r.pair===pair);
+ $('scope').textContent=pairs[pair][1];
+ $('stats').innerHTML=stats.map(([g,m,t])=>{
+   const s=rows.find(r=>r.group===g&&r.metric===m);
+   return '<article><small>'+t+'</small><b>'+s.base+'/'+s.n+' → '+s.test+'/'+s.n+'</b><span class="'+(s.delta_pp<0?'neg':'pos')+'">'+(s.delta_pp>0?'+':'')+s.delta_pp+' 个百分点</span></article>'}).join('');
+ const u=rows.find(r=>r.group==='all'&&r.metric==='joint');
+ $('wins').textContent='结构判定　改善 '+u.wins+' 题　持平 '+u.ties+' 题　退步 '+u.losses+' 题';
+ const t=data.cases[cid],c=data.results[cid],cap=pair==='EF';
+ $('question').textContent='#'+t.original_id+'　'+t.prompt;
+ function fig(tag,path,desc){return '<figure><figcaption>'+tag+'</figcaption><a href="results/'+path+'" target="_blank"><img src="results/'+path+'" alt="'+tag+'"></a><figcaption>'+desc+'</figcaption></figure>'}
+ function panel(k){const r=c[k];return fig(titles[k],r.path,'数量 '+r.counts.join(' + ')+' '+(r.count?'✓':'×')+(r.position===null?'':'　位置 '+(r.position?'✓':'×'))+'　照片 '+(r.photo?'✓':'×'))}
+ const st=t.steps.at(-1);
+ const mid=cap?(st?fig('最后一次代码编辑','cap/'+cid+'/round'+st.n+'_draft.png','<a href="results/cap/'+cid+'/round'+st.n+'_edit_image.py">编辑代码</a>'):fig('去噪预览 · 第 42 步','cap/'+cid+'/film_r1_step42.png','没有成功执行的像素编辑')):fig('SVG 构图','genclaw/'+cid+'/draft.png','<a href="results/genclaw/'+cid+'/draft.svg">查看 SVG 文件</a>');
+ $('imgs').innerHTML=panel(pair[0])+mid+panel(pair[1]);
+ $('note').innerHTML=cap?('成功编辑 '+t.steps.length+' 次，去噪网络调用 '+t.nfe+' 次。'+t.steps.map(s=>'第 '+s.edit+' 步编辑，从第 '+s.back+' 步继续。').join(' ')+'　<a href="results/cap/'+cid+'/trace.json">过程记录</a>'):'两组固定 seed 42。中间列展示构图，具体输入见上方对比说明。';
+ $('words').textContent=cap||pair==='AB'?t.prompt:t.color;
+ $('more').querySelector('summary').textContent=cap||pair==='AB'?'原题提示词':'精修提示词';
+}
+draw();
+</script></html>

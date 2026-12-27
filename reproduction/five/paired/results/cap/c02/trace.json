@@ -1,0 +1,59 @@
+{
+  "task": "t2i",
+  "strategy": "filmstrip",
+  "backbone": "longcat",
+  "steps": 50,
+  "film_steps": [
+    15,
+    25,
+    34,
+    42
+  ],
+  "edits": 1,
+  "history": [
+    {
+      "round": 1,
+      "code_ok": true,
+      "raw_edit_step": 42,
+      "raw_reentry_step": 31,
+      "diagnosis": "The five foreground cows are distinct, but a tiny black-and-white cow is also visible at the far-left edge of the pasture.",
+      "action": "EDIT",
+      "eps_mode": "fresh",
+      "sde_steps": 2,
+      "eta": 0.28,
+      "sde_region": "mask",
+      "code_plan": "Cover the tiny far-left background animal with adjacent pasture sampled at the same height, feathering the patch without touching the foreground cows.",
+      "code": "from PIL import Image, ImageDraw, ImageFilter\n\ndef edit_image(img):\n    out = img.copy()\n    patch = img.crop((14, 254, 29, 276))\n    mask = Image.new('L', (15, 22), 0)\n    ImageDraw.Draw(mask).rectangle((0, 3, 10, 18), fill=255)\n    mask = mask.filter(ImageFilter.GaussianBlur(1.1))\n    out.paste(patch, (0, 254), mask)\n    return out",
+      "applied_edit_step": 42,
+      "applied_reentry_step": 31,
+      "clamp_notes": [],
+      "mask_frac": 0.00261,
+      "applied_edit_sigma": 0.37561,
+      "applied_reentry_sigma": 0.65936
+    },
+    {
+      "round": 2,
+      "code_ok": null,
+      "raw_edit_step": 0,
+      "raw_reentry_step": 0,
+      "diagnosis": "The final photo shows exactly five distinct cows, with no additional cows visible in the background.",
+      "action": "ACCEPT_AND_FINISH",
+      "eps_mode": "fresh",
+      "sde_steps": 0,
+      "eta": 0.0,
+      "sde_region": "mask",
+      "code_plan": "",
+      "code": ""
+    }
+  ],
+  "tel": {
+    "vlm_calls": 2,
+    "vlm_sec": 22.28
+  },
+  "key": "sample_00",
+  "prompt": "A photo of five cows",
+  "seed": 42,
+  "sample_idx": 0,
+  "nfe": 69,
+  "total_sec": 91.17
+}

@@ -1,0 +1,15 @@
+{
+  "id": "s04",
+  "prompt": "A photo of two suitcases on the above and three donuts on the below",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "draft_sha256": "842f70a924d8d79bb4e84770f805a802d0723fe263c37eabc5d59768011ada19",
+  "baseline_sha256": "eeefbb28ff284c257c945576df3741d19f510defbc7386a90d079a019f1bd3c0",
+  "direct_prompt": "A photo of two suitcases on the above and three donuts on the below",
+  "generator": "FLUX.2-klein-4B",
+  "route": "reviewed GenClaw SVG + format_prompt + I2ITool",
+  "seconds": 13.094,
+  "status": "ok",
+  "i2i_prompt": "Completely redraw the sketch as a photorealistic camera photograph of real physical objects, using it only to guide count and placement. Show exactly two upright suitcases across the upper half, one left and one right, and exactly three donuts in an evenly spaced row across the lower half. Keep all five objects fully visible, separate, and nonoverlapping against a clean neutral studio backdrop. Replace flat fills, outlines, and icons with three-dimensional forms, textured suitcase shells, golden fried dough, glossy icing, and distinct sprinkles. Use soft, believable lighting and grounded contact shadows. No extra suitcases, donuts, labels, or decorative props.",
+  "format_seconds": 7.55
+}

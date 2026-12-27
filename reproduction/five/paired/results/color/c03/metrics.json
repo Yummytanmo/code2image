@@ -1,0 +1,15 @@
+{
+  "id": "c03",
+  "prompt": "A photo of six vases",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "draft_sha256": "a1253240fb7b732c642449b69a0b9e4116b368212a23e57629f6cf1408cdc586",
+  "baseline_sha256": "0cc9ffcac83b0cd384c2eef772ddb15e5a3c0e24552ee472c305cc29fe74c1f7",
+  "direct_prompt": "A photo of six vases",
+  "generator": "FLUX.2-klein-4B",
+  "route": "reviewed GenClaw SVG + format_prompt + I2ITool",
+  "seconds": 53.637,
+  "status": "ok",
+  "i2i_prompt": "Completely redraw the sketch as a photorealistic camera photograph of exactly six real ceramic vases. Use the sketch only to anchor the count and layout: two evenly spaced rows of three, with terracotta, sage green, and cobalt blue across the top, and mustard yellow, dusty pink, and teal across the bottom, left to right. Keep all six upright, fully visible, and separated against a plain warm off-white studio backdrop. Replace flat fills and outlines with rounded three-dimensional forms, open mouths with visible rim thickness, fine ceramic texture, natural highlights, and soft contact shadows. No additional vases, labels, flowers, or decorative props.",
+  "format_seconds": 48.197
+}

@@ -1,0 +1,24 @@
+{
+  "codeimagegen.png": {
+    "triangles": 10,
+    "squares": 5,
+    "mask_iou": 0.972232,
+    "max_box_center_error_px": 0.5
+  },
+  "genclaw.png": {
+    "triangles": 10,
+    "squares": 5,
+    "mask_iou": 0.972232,
+    "max_box_center_error_px": 0.5
+  },
+  "exec_coco/preview.png": {
+    "triangles": 10,
+    "squares": 5,
+    "mask_iou": 0.972053,
+    "max_box_center_error_px": 0.5
+  },
+  "pair.png": {
+    "target_shift_y_px": 48,
+    "other_pixels_changed": 0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "prompt": "Draw 5 red balloons and 3 blue balloons over grass, photorealistic.",
+  "i2i_prompt": "Convert this simple sketch to a lifelike outdoor photograph. Keep exactly five red balloons and three blue balloons floating separately above grass in the same locations as the reference. Preserve all eight balloons, their colors and scale. Glossy inflated latex, tied thin strings, daylight, natural sky and meadow, realistic reflections. Replace every flat fill and outline with photographic texture.",
+  "route": "code_scene_draft → i2i",
+  "dispatch": "fixed tools, compact SVG prompt, max one revision",
+  "draft_source": "local_vlm",
+  "calls": [
+    {
+      "step": "svg",
+      "svg_chars": 640
+    },
+    {
+      "step": "review",
+      "verdict": "PASS"
+    },
+    {
+      "step": "i2i",
+      "input_size": [
+        640,
+        400
+      ]
+    }
+  ],
+  "review_verdict": "PASS",
+  "output_size": [
+    1024,
+    1024
+  ],
+  "status": "completed"
+}

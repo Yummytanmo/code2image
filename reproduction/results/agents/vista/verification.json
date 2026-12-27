@@ -1,0 +1,23 @@
+{
+  "mode": "offline_fixed_structure_and_grid_plan",
+  "prompt": "agents/Vista/prompts/example_prompt_fsm.md",
+  "states": 33,
+  "directed_labeled_transitions": 34,
+  "transition_labels": {
+    "0": 16,
+    "1": 18
+  },
+  "self_loops": {
+    "S4": "0",
+    "S5": "0",
+    "S32": "1"
+  },
+  "feedback_S24_to_S28_label_1": true,
+  "states_and_transitions_match_prompt": true,
+  "state_boxes_within_page": true,
+  "overlapping_state_box_pairs": 0,
+  "resolved_grid": {
+    "rows": 7,
+    "cols": 7
+  }
+}

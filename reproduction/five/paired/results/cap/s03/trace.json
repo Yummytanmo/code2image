@@ -1,0 +1,59 @@
+{
+  "task": "t2i",
+  "strategy": "filmstrip",
+  "backbone": "longcat",
+  "steps": 50,
+  "film_steps": [
+    15,
+    25,
+    34,
+    42
+  ],
+  "edits": 1,
+  "history": [
+    {
+      "round": 1,
+      "code_ok": true,
+      "raw_edit_step": 25,
+      "raw_reentry_step": 18,
+      "diagnosis": "The final image shows two teddy bears on the left, but an extra laptop screen peeks out behind them. On the right, two laptops are clearly visible and a third is mostly hidden behind the foreground laptop. The image does not clearly show exactly three laptops, all on the right.",
+      "action": "EDIT",
+      "eps_mode": "fresh",
+      "sde_steps": 4,
+      "eta": 0.5,
+      "sde_region": "mask",
+      "code_plan": "Remove the screen peeking out behind the bears. Rework the overlapping right-side devices into two smaller, separately visible laptops with exposed keyboards, keeping the center laptop and both bears in place. Re-enter at high noise to integrate the new spacing and lighting.",
+      "code": "def edit_image(img):\n    from PIL import Image, ImageDraw, ImageFilter\n    import numpy as np\n    import cv2\n\n    src = img.copy()\n    a = np.array(src)\n    # Remove the sliver of screen behind the bears, tracing around the fur.\n    left = Image.new('L', img.size)\n    d = ImageDraw.Draw(left)\n    d.polygon([(0,295),(21,292),(24,301),(29,312),(35,319),(32,323),(25,327),(18,336),(13,347),(8,358),(7,370),(0,368)], fill=255)\n    lm = np.array(left)\n    clean = cv2.inpaint(a, lm, 5, cv2.INPAINT_TELEA)\n    out = Image.fromarray(np.where(lm[...,None]>0, clean, a))\n\n    # Clear the large foreground laptop and the clipped laptop behind it.\n    mask = Image.new('L', img.size)\n    d = ImageDraw.Draw(mask)\n    d.polygon([(330,258),(441,258),(441,252),(470,251),(511,255),(511,358),(495,362),(501,387),(503,410),(497,416),(317,411),(312,404),(324,373),(328,359)], fill=255)\n    m = np.asarray(mask)\n    b = np.array(out)\n    fill = b.copy()\n    for y in range(251,417):\n        for x in np.flatnonzero(m[y]):\n            if y < 292:\n                c = a[248,x].astype(float) + (y-248)*0.025\n            else:\n                yy = min(440, 417 + int((y-347)*0.12))\n                c = a[yy,x].astype(float) * (0.82 + 0.18 * np.clip((y-311)/98,0,1))\n            if 285 <= y < 353:\n                t = np.clip((y-285)/68,0,1)\n                wall = a[248,x].astype(float) * 0.95\n                c = wall*(1-t) + c*t\n            fill[y,x] = np.clip(c,0,255)\n    alpha = np.minimum(np.array(mask.filter(ImageFilter.GaussianBlur(2.0))),m)\n    out.paste(Image.fromarray(fill), (0,0), Image.fromarray(alpha))\n\n    # Reuse the photographed laptop's perspective and material for two distinct units.\n    box = (313,257,501,412)\n    donor = src.crop(box)\n    cut = Image.new('L', donor.size)\n    ImageDraw.Draw(cut).polygon([(21,3),(174,3),(180,8),(178,107),(187,147),(187,151),(180,153),(3,147),(1,143),(15,108),(19,9)], fill=255)\n    cut = cut.filter(ImageFilter.GaussianBlur(0.6))\n    def place(x,y,w,h,darken):\n        p = np.array(donor).astype(float)\n        if darken:\n            p[109:] *= 0.78\n            s = p[18:99,29:169]\n            s[:] = 0.73*s + np.array([12,25,41])\n        tile = Image.fromarray(np.clip(p,0,255).astype(np.uint8)).resize((w,h),Image.Resampling.LANCZOS)\n        out.paste(tile,(x,y),cut.resize((w,h),Image.Resampling.LANCZOS))\n    place(413,274,96,105,True)\n    place(316,288,106,110,False)\n    return out",
+      "applied_edit_step": 25,
+      "applied_reentry_step": 18,
+      "clamp_notes": [],
+      "mask_frac": 0.14255,
+      "applied_edit_sigma": 0.75951,
+      "applied_reentry_sigma": 0.84882
+    },
+    {
+      "round": 2,
+      "code_ok": null,
+      "raw_edit_step": 0,
+      "raw_reentry_step": 0,
+      "diagnosis": "The final photo shows exactly two distinct teddy bears on the left and three distinct open laptops on the right.",
+      "action": "ACCEPT_AND_FINISH",
+      "eps_mode": "fresh",
+      "sde_steps": 0,
+      "eta": 0.0,
+      "sde_region": "mask",
+      "code_plan": "",
+      "code": ""
+    }
+  ],
+  "tel": {
+    "vlm_calls": 2,
+    "vlm_sec": 40.85
+  },
+  "key": "sample_00",
+  "prompt": "A photo of two teddy bears on the left and three laptops on the right",
+  "seed": 42,
+  "sample_idx": 0,
+  "nfe": 82,
+  "total_sec": 112.6
+}

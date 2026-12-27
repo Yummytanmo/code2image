@@ -1,0 +1,15 @@
+{
+  "id": "s02",
+  "prompt": "A photo of two tvs on the above and two umbrellas on the below",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "draft_sha256": "33fe70a77d7983a37c94a137d0590c2e60dc76aade3dd2dff9c4d697aba3120c",
+  "baseline_sha256": "f8d897b4cf9f35007923cbd20a0383dc0ae3c6b02444e6e2bccd4ae751752b66",
+  "direct_prompt": "A photo of two tvs on the above and two umbrellas on the below",
+  "generator": "FLUX.2-klein-4B",
+  "route": "reviewed GenClaw SVG + format_prompt + I2ITool",
+  "seconds": 12.547,
+  "status": "ok",
+  "i2i_prompt": "Completely redraw the sketch as a photorealistic camera photograph of real physical objects. Use the sketch only for count and layout: exactly two flat-screen TVs on pedestal stands, side by side in the upper row, and exactly two open umbrellas side by side below, one directly beneath each TV. Keep all four objects fully visible and separated. Replace every flat fill and outline with three-dimensional forms: reflective screen glass, textured bezels, woven umbrella fabric, stitched seams, and curved handles. Use a neutral studio backdrop, soft lighting, and realistic contact shadows where the objects meet their supports. No extra objects, labels, or decorative props.",
+  "format_seconds": 7.282
+}

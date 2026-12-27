@@ -1,0 +1,38 @@
+[
+  {
+    "name": "table",
+    "kind": "authored",
+    "path": "table_t0.png",
+    "time_s": 0,
+    "position": [
+      0.035,
+      0.316,
+      0.8
+    ],
+    "lookAt": [
+      -0.024,
+      0.095,
+      0
+    ],
+    "fov": 22,
+    "render_ms": 1
+  },
+  {
+    "name": "above",
+    "kind": "authored",
+    "path": "above_t0.png",
+    "time_s": 0,
+    "position": [
+      -0.2,
+      0.775,
+      0.38
+    ],
+    "lookAt": [
+      -0.033,
+      0.056,
+      0
+    ],
+    "fov": 25,
+    "render_ms": 4
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "c01",
+    "original_id": 246,
+    "tag": "counting",
+    "include": [
+      {
+        "class": "teddy bear",
+        "count": 4
+      }
+    ],
+    "exclude": [
+      {
+        "class": "teddy bear",
+        "count": 5
+      }
+    ],
+    "prompt": "A photo of four teddy bears"
+  },
+  {
+    "id": "c02",
+    "original_id": 243,
+    "tag": "counting",
+    "include": [
+      {
+        "class": "cow",
+        "count": 5
+      }
+    ],
+    "exclude": [
+      {
+        "class": "cow",
+        "count": 6
+      }
+    ],
+    "prompt": "A photo of five cows"
+  },
+  {
+    "id": "c03",
+    "original_id": 268,
+    "tag": "counting",
+    "include": [
+      {
+        "class": "vase",
+        "count": 6
+      }
+    ],
+    "exclude": [
+      {
+        "class": "vase",
+        "count": 7
+      }
+    ],
+    "prompt": "A photo of six vases"
+  },
+  {
+    "id": "c04",
+    "original_id": 254,
+    "tag": "counting",
+    "include": [
+      {
+        "class": "cup",
+        "count": 7
+      }
+    ],
+    "exclude": [
+      {
+        "class": "cup",
+        "count": 8
+      }
+    ],
+    "prompt": "A photo of seven cups"
+  },
+  {
+    "id": "s01",
+    "original_id": 41,
+    "tag": "spatial_count_attr",
+    "include": [
+      {
+        "class": "clock",
+        "count": 3,
+        "region": "left"
+      },
+      {
+        "class": "cat",
+        "count": 1,
+        "region": "right"
+      }
+    ],
+    "prompt": "A photo of three clocks on the left and one cats on the right"
+  },
+  {
+    "id": "s02",
+    "original_id": 47,
+    "tag": "spatial_count_attr",
+    "include": [
+      {
+        "class": "tv",
+        "count": 2,
+        "region": "above"
+      },
+      {
+        "class": "umbrella",
+        "count": 2,
+        "region": "below"
+      }
+    ],
+    "prompt": "A photo of two tvs on the above and two umbrellas on the below"
+  },
+  {
+    "id": "s03",
+    "original_id": 49,
+    "tag": "spatial_count_attr",
+    "include": [
+      {
+        "class": "teddy bear",
+        "count": 2,
+        "region": "left"
+      },
+      {
+        "class": "laptop",
+        "count": 3,
+        "region": "right"
+      }
+    ],
+    "prompt": "A photo of two teddy bears on the left and three laptops on the right"
+  },
+  {
+    "id": "s04",
+    "original_id": 53,
+    "tag": "spatial_count_attr",
+    "include": [
+      {
+        "class": "suitcase",
+        "count": 2,
+        "region": "above"
+      },
+      {
+        "class": "donut",
+        "count": 3,
+        "region": "below"
+      }
+    ],
+    "prompt": "A photo of two suitcases on the above and three donuts on the below"
+  }
+]

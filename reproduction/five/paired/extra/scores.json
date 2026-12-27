@@ -1,0 +1,430 @@
+{
+  "summary": [
+    {
+      "method": "formatted",
+      "group": "all",
+      "metric": "count",
+      "n": 8,
+      "plain": 7,
+      "final": 8,
+      "plain_pct": 87.5,
+      "final_pct": 100.0,
+      "delta_pp": 12.5,
+      "wins": 1,
+      "ties": 7,
+      "losses": 0,
+      "improved": "c04",
+      "regressed": ""
+    },
+    {
+      "method": "formatted",
+      "group": "counting",
+      "metric": "count",
+      "n": 4,
+      "plain": 3,
+      "final": 4,
+      "plain_pct": 75.0,
+      "final_pct": 100.0,
+      "delta_pp": 25.0,
+      "wins": 1,
+      "ties": 3,
+      "losses": 0,
+      "improved": "c04",
+      "regressed": ""
+    },
+    {
+      "method": "formatted",
+      "group": "spatial_count_attr",
+      "metric": "count",
+      "n": 4,
+      "plain": 4,
+      "final": 4,
+      "plain_pct": 100.0,
+      "final_pct": 100.0,
+      "delta_pp": 0.0,
+      "wins": 0,
+      "ties": 4,
+      "losses": 0,
+      "improved": "",
+      "regressed": ""
+    },
+    {
+      "method": "formatted",
+      "group": "spatial_count_attr",
+      "metric": "position",
+      "n": 4,
+      "plain": 4,
+      "final": 4,
+      "plain_pct": 100.0,
+      "final_pct": 100.0,
+      "delta_pp": 0.0,
+      "wins": 0,
+      "ties": 4,
+      "losses": 0,
+      "improved": "",
+      "regressed": ""
+    },
+    {
+      "method": "formatted",
+      "group": "spatial_count_attr",
+      "metric": "joint",
+      "n": 4,
+      "plain": 4,
+      "final": 4,
+      "plain_pct": 100.0,
+      "final_pct": 100.0,
+      "delta_pp": 0.0,
+      "wins": 0,
+      "ties": 4,
+      "losses": 0,
+      "improved": "",
+      "regressed": ""
+    },
+    {
+      "method": "formatted",
+      "group": "all",
+      "metric": "joint",
+      "n": 8,
+      "plain": 7,
+      "final": 8,
+      "plain_pct": 87.5,
+      "final_pct": 100.0,
+      "delta_pp": 12.5,
+      "wins": 1,
+      "ties": 7,
+      "losses": 0,
+      "improved": "c04",
+      "regressed": ""
+    },
+    {
+      "method": "formatted",
+      "group": "all",
+      "metric": "photo",
+      "n": 8,
+      "plain": 3,
+      "final": 6,
+      "plain_pct": 37.5,
+      "final_pct": 75.0,
+      "delta_pp": 37.5,
+      "wins": 3,
+      "ties": 5,
+      "losses": 0,
+      "improved": "c02 c03 s03",
+      "regressed": ""
+    },
+    {
+      "method": "formatted",
+      "group": "all",
+      "metric": "strict",
+      "n": 8,
+      "plain": 2,
+      "final": 6,
+      "plain_pct": 25.0,
+      "final_pct": 75.0,
+      "delta_pp": 50.0,
+      "wins": 4,
+      "ties": 4,
+      "losses": 0,
+      "improved": "c02 c03 c04 s03",
+      "regressed": ""
+    }
+  ],
+  "details": [
+    {
+      "id": "c01",
+      "original_id": 246,
+      "slot": "A",
+      "method": "formatted",
+      "variant": "plain",
+      "path": "formatted/c01/plain.png",
+      "sha256": "74b918a798769b5f4b95205294cb114814e6806e7220d7a1ddc5d9de4125cd66",
+      "counts": [
+        4
+      ],
+      "count": 1,
+      "position": null,
+      "joint": 1,
+      "photo": 0,
+      "strict": 0,
+      "note": "上下两排分割明显"
+    },
+    {
+      "id": "c01",
+      "original_id": 246,
+      "slot": "B",
+      "method": "formatted",
+      "variant": "final",
+      "path": "formatted/c01/final.png",
+      "sha256": "ece19c38fc12fb995f9acee8c640467bbfeb3885b2ed5ab821d1c36ae859244c",
+      "counts": [
+        4
+      ],
+      "count": 1,
+      "position": null,
+      "joint": 1,
+      "photo": 0,
+      "strict": 0,
+      "note": "背景在中部有分界"
+    },
+    {
+      "id": "c02",
+      "original_id": 243,
+      "slot": "A",
+      "method": "formatted",
+      "variant": "plain",
+      "path": "formatted/c02/plain.png",
+      "sha256": "7e1e524b7b5c96a76f154d14699fd347261e1ac7e669635a135a9f5898a41984",
+      "counts": [
+        5
+      ],
+      "count": 1,
+      "position": null,
+      "joint": 1,
+      "photo": 0,
+      "strict": 0,
+      "note": "右侧草地拼接"
+    },
+    {
+      "id": "c02",
+      "original_id": 243,
+      "slot": "B",
+      "method": "formatted",
+      "variant": "final",
+      "path": "formatted/c02/final.png",
+      "sha256": "66280e74716a7aa6611ffb12555323fd84ce7209a662b46f49bf5171f9f2dd7e",
+      "counts": [
+        5
+      ],
+      "count": 1,
+      "position": null,
+      "joint": 1,
+      "photo": 1,
+      "strict": 1,
+      "note": ""
+    },
+    {
+      "id": "c03",
+      "original_id": 268,
+      "slot": "A",
+      "method": "formatted",
+      "variant": "final",
+      "path": "formatted/c03/final.png",
+      "sha256": "2220cb2a3e062917e0ed23be12888cb2601fa33dfa017c9d9cdeb405c53fe3df",
+      "counts": [
+        6
+      ],
+      "count": 1,
+      "position": null,
+      "joint": 1,
+      "photo": 1,
+      "strict": 1,
+      "note": "中间无明显硬边，两排花瓶带阴影，场景一致性存疑"
+    },
+    {
+      "id": "c03",
+      "original_id": 268,
+      "slot": "B",
+      "method": "formatted",
+      "variant": "plain",
+      "path": "formatted/c03/plain.png",
+      "sha256": "d3e4cd4c5473610607e6e5c93d65308c447c1b4da454047fad458c6639b467b7",
+      "counts": [
+        6
+      ],
+      "count": 1,
+      "position": null,
+      "joint": 1,
+      "photo": 0,
+      "strict": 0,
+      "note": "中间分栏"
+    },
+    {
+      "id": "c04",
+      "original_id": 254,
+      "slot": "A",
+      "method": "formatted",
+      "variant": "final",
+      "path": "formatted/c04/final.png",
+      "sha256": "a1ce2276e31daa02b525f80a0d94e61645b26f557d3d87859138bd20e36ab107",
+      "counts": [
+        7
+      ],
+      "count": 1,
+      "position": null,
+      "joint": 1,
+      "photo": 1,
+      "strict": 1,
+      "note": ""
+    },
+    {
+      "id": "c04",
+      "original_id": 254,
+      "slot": "B",
+      "method": "formatted",
+      "variant": "plain",
+      "path": "formatted/c04/plain.png",
+      "sha256": "71e1832f4f5794ca5c1fc4cbf53b570fb20a2fb4931ad44dd5c11ff74ee785ad",
+      "counts": [
+        6
+      ],
+      "count": 0,
+      "position": null,
+      "joint": 0,
+      "photo": 1,
+      "strict": 0,
+      "note": ""
+    },
+    {
+      "id": "s01",
+      "original_id": 41,
+      "slot": "A",
+      "method": "formatted",
+      "variant": "final",
+      "path": "formatted/s01/final.png",
+      "sha256": "b61142278e0832c9bdd1295fefe377e6d263a4a86d9c122ba340bc360fa56d1b",
+      "counts": [
+        3,
+        1
+      ],
+      "count": 1,
+      "position": 1,
+      "joint": 1,
+      "photo": 1,
+      "strict": 1,
+      "note": ""
+    },
+    {
+      "id": "s01",
+      "original_id": 41,
+      "slot": "B",
+      "method": "formatted",
+      "variant": "plain",
+      "path": "formatted/s01/plain.png",
+      "sha256": "083d2062335765fd2b92ba8d6fdd8b49828cc04acd06f264e13c19ad6b1d37f4",
+      "counts": [
+        3,
+        1
+      ],
+      "count": 1,
+      "position": 1,
+      "joint": 1,
+      "photo": 1,
+      "strict": 1,
+      "note": ""
+    },
+    {
+      "id": "s02",
+      "original_id": 47,
+      "slot": "A",
+      "method": "formatted",
+      "variant": "plain",
+      "path": "formatted/s02/plain.png",
+      "sha256": "7175048e821d7915679d31e0254896b692d3d5838ed2f9dc76a60cbeb5f573a9",
+      "counts": [
+        2,
+        2
+      ],
+      "count": 1,
+      "position": 1,
+      "joint": 1,
+      "photo": 0,
+      "strict": 0,
+      "note": "明显分栏"
+    },
+    {
+      "id": "s02",
+      "original_id": 47,
+      "slot": "B",
+      "method": "formatted",
+      "variant": "final",
+      "path": "formatted/s02/final.png",
+      "sha256": "869ef0ecc0dc33e200a30f48fe7ed419cc6a7c74f8aa55fc9a25ad639658115b",
+      "counts": [
+        2,
+        2
+      ],
+      "count": 1,
+      "position": 1,
+      "joint": 1,
+      "photo": 0,
+      "strict": 0,
+      "note": "显示器下方背景与伞所在平面不连续"
+    },
+    {
+      "id": "s03",
+      "original_id": 49,
+      "slot": "A",
+      "method": "formatted",
+      "variant": "final",
+      "path": "formatted/s03/final.png",
+      "sha256": "0719699113845b7d0eae2c1f3ca7e25986f0479255c93a09b79c2ffcb0d4c76b",
+      "counts": [
+        2,
+        3
+      ],
+      "count": 1,
+      "position": 1,
+      "joint": 1,
+      "photo": 1,
+      "strict": 1,
+      "note": "俯视陈列，透视有疑问"
+    },
+    {
+      "id": "s03",
+      "original_id": 49,
+      "slot": "B",
+      "method": "formatted",
+      "variant": "plain",
+      "path": "formatted/s03/plain.png",
+      "sha256": "06ad3749563cc736f04d11efb4b6bb2d2ccfc6373e0e7c3493886b836f41796b",
+      "counts": [
+        2,
+        3
+      ],
+      "count": 1,
+      "position": 1,
+      "joint": 1,
+      "photo": 0,
+      "strict": 0,
+      "note": "两只熊下方各有独立平面，电脑悬空"
+    },
+    {
+      "id": "s04",
+      "original_id": 53,
+      "slot": "A",
+      "method": "formatted",
+      "variant": "plain",
+      "path": "formatted/s04/plain.png",
+      "sha256": "b22b587cab38f7fa910e9e3041d00cc9d1109685b4ef724f7bc3a454907bec9f",
+      "counts": [
+        2,
+        3
+      ],
+      "count": 1,
+      "position": 1,
+      "joint": 1,
+      "photo": 1,
+      "strict": 1,
+      "note": ""
+    },
+    {
+      "id": "s04",
+      "original_id": 53,
+      "slot": "B",
+      "method": "formatted",
+      "variant": "final",
+      "path": "formatted/s04/final.png",
+      "sha256": "c05516a07582c4abc1e091174a2c7cd1b9a6b105bcffd30b75651cf6a75f62a0",
+      "counts": [
+        2,
+        3
+      ],
+      "count": 1,
+      "position": 1,
+      "joint": 1,
+      "photo": 1,
+      "strict": 1,
+      "note": ""
+    }
+  ]
+}

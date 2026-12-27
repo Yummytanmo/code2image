@@ -1,0 +1,25 @@
+{
+  "id": "s01",
+  "prompt": "A photo of three clocks on the left and one cats on the right",
+  "seed": 42,
+  "status": "ok",
+  "ok": true,
+  "model": "LongCat-Image",
+  "strategy": "filmstrip",
+  "gpu": 7,
+  "low_vram": true,
+  "width": 1024,
+  "height": 1024,
+  "steps": 50,
+  "vlm_calls": 2,
+  "edits": 1,
+  "nfe": 80,
+  "tel": {
+    "vlm_calls": 2,
+    "vlm_sec": 36.57
+  },
+  "code_failures": 0,
+  "seconds": 136.908,
+  "peak_GiB": 15.957,
+  "reserved_GiB": 16.678
+}

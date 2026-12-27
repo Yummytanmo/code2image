@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144"><g stroke="#1c3045" stroke-width="2" stroke-linecap="round">
+    <circle cx="72" cy="72" r="68" fill="#ed8262"/>
+    <circle cx="72" cy="72" r="58" fill="#fffaf0"/>
+    <path d="M72 20v7" transform="rotate(0 72 72)"/><path d="M72 20v4" transform="rotate(30 72 72)"/><path d="M72 20v4" transform="rotate(60 72 72)"/><path d="M72 20v7" transform="rotate(90 72 72)"/><path d="M72 20v4" transform="rotate(120 72 72)"/><path d="M72 20v4" transform="rotate(150 72 72)"/><path d="M72 20v7" transform="rotate(180 72 72)"/><path d="M72 20v4" transform="rotate(210 72 72)"/><path d="M72 20v4" transform="rotate(240 72 72)"/><path d="M72 20v7" transform="rotate(270 72 72)"/><path d="M72 20v4" transform="rotate(300 72 72)"/><path d="M72 20v4" transform="rotate(330 72 72)"/>
+    <path fill="#1c3045" d="M69 76L71 42Q72 39 73 42L75 76Z" transform="rotate(30 72 72)"/>
+    <path fill="#1c3045" d="M70 75L72 32L74 75Z" transform="rotate(180 72 72)"/>
+    <circle cx="72" cy="72" r="5" fill="#ed8262"/>
+    </g></svg>

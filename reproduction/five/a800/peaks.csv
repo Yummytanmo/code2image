@@ -1,0 +1,9 @@
+stage,card,torch_peak_GiB,torch_reserved_GiB,process_GiB,process_samples,seconds,vlm_calls,size,longcat_swap,path
+flux_only,7,17.331,18.635,19.133,79,39.39,0,1024×1024,False,five/autoref/direct/metrics.json
+autoref,7,33.661,35.238,35.738,255,118.74,10,1024×1024,False,five/autoref/gpu/metrics.json
+genclaw,7,33.657,35.854,36.354,59,27.26,2,1024×1024,False,five/genclaw/gpu/metrics.json
+autoillustrate,7,16.447,17.539,18.039,5,2.45,0,1024×576,False,five/autoillustrate/gpu/metrics.json
+muses,7,17.329,18.486,18.986,7,3.6,0,1024×1024,False,five/muses/gpu/metrics.json
+cap_static,7,29.742,32.115,32.613,166,81.66,0,1024×1024,False,five/code_as_pixels/scripted/metrics.json
+cap,7,29.068,29.248,29.748,163,79.66,1,1024×1024,True,five/code_as_pixels/gpu/metrics.json
+cap_followup,7,30.586,32.898,33.398,377,177.56,2,1024×1024,True,five/code_as_pixels/followup/metrics.json

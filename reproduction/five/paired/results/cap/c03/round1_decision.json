@@ -1,0 +1,12 @@
+{
+  "action": "EDIT",
+  "code": "from PIL import Image, ImageDraw, ImageFilter\nimport numpy as np\n\n def_placeholder = None\n",
+  "code_plan": "Add a cream-glazed vase behind and slightly left of the ochre vase. Give it its own visible mouth, neck, and shoulders, and mask the draft behind the existing foreground vases so their silhouettes stay intact.",
+  "diagnosis": "The final photo contains five distinct vases; the prompt requires exactly six.",
+  "edit_step": 25,
+  "eps_mode": "fresh",
+  "eta": 0.5,
+  "reentry_step": 18,
+  "sde_region": "mask",
+  "sde_steps": 4
+}

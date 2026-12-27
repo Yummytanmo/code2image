@@ -1,0 +1,32 @@
+{
+  "env": {
+    "gpu": "NVIDIA A800 80GB PCIe LC",
+    "total_GiB": 79.25,
+    "cuda": "13.0",
+    "python": "3.12.3",
+    "packages": {
+      "torch": "2.14.0",
+      "torchvision": "0.29.0",
+      "diffusers": "0.42.0",
+      "transformers": "5.22.2",
+      "accelerate": "1.13.0",
+      "huggingface_hub": "2.8.0",
+      "opencv-python-headless": "5.1.0.95"
+    }
+  },
+  "stage": "muses",
+  "start": 1798383290.1159909,
+  "seed": 42,
+  "status": "ok",
+  "result": {
+    "prompt": "Turn the two gray 3D cat models in this layout into two cats side by side. Make a photorealistic photo of two tabby cats sitting side by side on a rug. Replace each gray model with exactly one real cat, matching its center and size. No boxes, outlines or text. Warm daylight.",
+    "proxy": "five/muses/results/frame000.png",
+    "method": "FLUX.2-klein RGB transfer, no SD3 or ControlNet"
+  },
+  "allocated_GiB": 17.329,
+  "reserved_GiB": 18.486,
+  "end_allocated_GiB": 14.936,
+  "end": 1798383293.7112417,
+  "seconds": 3.6,
+  "vlm_calls": 0
+}

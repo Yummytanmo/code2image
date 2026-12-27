@@ -1,0 +1,17 @@
+id,original_id,slot,method,variant,path,sha256,counts,count,position,joint,photo,strict,note
+c01,246,A,formatted,plain,formatted/c01/plain.png,74b918a798769b5f4b95205294cb114814e6806e7220d7a1ddc5d9de4125cd66,[4],1,,1,0,0,上下两排分割明显
+c01,246,B,formatted,final,formatted/c01/final.png,ece19c38fc12fb995f9acee8c640467bbfeb3885b2ed5ab821d1c36ae859244c,[4],1,,1,0,0,背景在中部有分界
+c02,243,A,formatted,plain,formatted/c02/plain.png,7e1e524b7b5c96a76f154d14699fd347261e1ac7e669635a135a9f5898a41984,[5],1,,1,0,0,右侧草地拼接
+c02,243,B,formatted,final,formatted/c02/final.png,66280e74716a7aa6611ffb12555323fd84ce7209a662b46f49bf5171f9f2dd7e,[5],1,,1,1,1,
+c03,268,A,formatted,final,formatted/c03/final.png,2220cb2a3e062917e0ed23be12888cb2601fa33dfa017c9d9cdeb405c53fe3df,[6],1,,1,1,1,中间无明显硬边，两排花瓶带阴影，场景一致性存疑
+c03,268,B,formatted,plain,formatted/c03/plain.png,d3e4cd4c5473610607e6e5c93d65308c447c1b4da454047fad458c6639b467b7,[6],1,,1,0,0,中间分栏
+c04,254,A,formatted,final,formatted/c04/final.png,a1ce2276e31daa02b525f80a0d94e61645b26f557d3d87859138bd20e36ab107,[7],1,,1,1,1,
+c04,254,B,formatted,plain,formatted/c04/plain.png,71e1832f4f5794ca5c1fc4cbf53b570fb20a2fb4931ad44dd5c11ff74ee785ad,[6],0,,0,1,0,
+s01,41,A,formatted,final,formatted/s01/final.png,b61142278e0832c9bdd1295fefe377e6d263a4a86d9c122ba340bc360fa56d1b,"[3, 1]",1,1,1,1,1,
+s01,41,B,formatted,plain,formatted/s01/plain.png,083d2062335765fd2b92ba8d6fdd8b49828cc04acd06f264e13c19ad6b1d37f4,"[3, 1]",1,1,1,1,1,
+s02,47,A,formatted,plain,formatted/s02/plain.png,7175048e821d7915679d31e0254896b692d3d5838ed2f9dc76a60cbeb5f573a9,"[2, 2]",1,1,1,0,0,明显分栏
+s02,47,B,formatted,final,formatted/s02/final.png,869ef0ecc0dc33e200a30f48fe7ed419cc6a7c74f8aa55fc9a25ad639658115b,"[2, 2]",1,1,1,0,0,显示器下方背景与伞所在平面不连续
+s03,49,A,formatted,final,formatted/s03/final.png,0719699113845b7d0eae2c1f3ca7e25986f0479255c93a09b79c2ffcb0d4c76b,"[2, 3]",1,1,1,1,1,俯视陈列，透视有疑问
+s03,49,B,formatted,plain,formatted/s03/plain.png,06ad3749563cc736f04d11efb4b6bb2d2ccfc6373e0e7c3493886b836f41796b,"[2, 3]",1,1,1,0,0,两只熊下方各有独立平面，电脑悬空
+s04,53,A,formatted,plain,formatted/s04/plain.png,b22b587cab38f7fa910e9e3041d00cc9d1109685b4ef724f7bc3a454907bec9f,"[2, 3]",1,1,1,1,1,
+s04,53,B,formatted,final,formatted/s04/final.png,c05516a07582c4abc1e091174a2c7cd1b9a6b105bcffd30b75651cf6a75f62a0,"[2, 3]",1,1,1,1,1,

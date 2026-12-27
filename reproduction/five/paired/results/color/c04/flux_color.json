@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "r04",
+    "seed": 42,
+    "prompt": "Completely redraw the sketch as a photorealistic camera photograph of exactly seven real white ceramic cups. Use the sketch only for count and placement: three cups across the top, two inset toward the center in the middle row, and two directly beneath the middle pair. Keep all seven cups fully visible and separate, with every handle pointing right. Show the rims and interiors from a slightly elevated angle. Replace every flat fill and outline with three-dimensional forms, subtle ceramic texture, soft natural lighting, and realistic contact shadows on a plain warm-neutral surface. No extra cups, labels, or decorative props.",
+    "image_sha256": "5111a4900862eaacde06d9a84091d9ab11f226ce199aae21d61eb067065117a3"
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 2.334,
+  "peak_GiB": 17.327,
+  "reserved_GiB": 18.488
+}

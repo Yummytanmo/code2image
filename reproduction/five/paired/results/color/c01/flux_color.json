@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "r01",
+    "seed": 42,
+    "prompt": "Completely redraw the sketch as a photorealistic camera photograph of exactly four physical plush teddy bears. Use the draft only to anchor count and layout: two evenly spaced rows of two, with a warm brown bear at top left, a golden tan bear at top right, a cream bear at bottom left, and a dark chocolate brown bear at bottom right. Show all four seated, front-facing, fully visible, and separate. Replace flat fills and outlines with rounded stuffed forms, fine plush fibers, subtle seams, and realistic eyes and stitched noses. Use soft lighting and natural contact shadows against a plain, light neutral setting. No extra bears, labels, or decorative props.",
+    "image_sha256": "71c87ac4c94f58b5d92d878d70db81a2e9ae63db0a0b82777fa3c125268dbb39"
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 2.315,
+  "peak_GiB": 17.327,
+  "reserved_GiB": 18.488
+}

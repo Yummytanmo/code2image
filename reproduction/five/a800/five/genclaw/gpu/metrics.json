@@ -1,0 +1,57 @@
+{
+  "env": {
+    "gpu": "NVIDIA A800 80GB PCIe LC",
+    "total_GiB": 79.25,
+    "cuda": "13.0",
+    "python": "3.12.3",
+    "packages": {
+      "torch": "2.14.0",
+      "torchvision": "0.29.0",
+      "diffusers": "0.42.0",
+      "transformers": "5.22.2",
+      "accelerate": "1.13.0",
+      "huggingface_hub": "2.8.0",
+      "opencv-python-headless": "5.1.0.95"
+    }
+  },
+  "stage": "genclaw",
+  "start": 1798383259.1714132,
+  "seed": 42,
+  "status": "ok",
+  "result": {
+    "prompt": "Draw 5 red balloons and 3 blue balloons over grass, photorealistic.",
+    "i2i_prompt": "Convert this simple sketch to a lifelike outdoor photograph. Keep exactly five red balloons and three blue balloons floating separately above grass in the same locations as the reference. Preserve all eight balloons, their colors and scale. Glossy inflated latex, tied thin strings, daylight, natural sky and meadow, realistic reflections. Replace every flat fill and outline with photographic texture.",
+    "route": "code_scene_draft → i2i",
+    "dispatch": "fixed tools, compact SVG prompt, max one revision",
+    "draft_source": "local_vlm",
+    "calls": [
+      {
+        "step": "svg",
+        "svg_chars": 640
+      },
+      {
+        "step": "review",
+        "verdict": "PASS"
+      },
+      {
+        "step": "i2i",
+        "input_size": [
+          640,
+          400
+        ]
+      }
+    ],
+    "review_verdict": "PASS",
+    "output_size": [
+      1024,
+      1024
+    ],
+    "status": "completed"
+  },
+  "allocated_GiB": 33.657,
+  "reserved_GiB": 35.854,
+  "end_allocated_GiB": 31.267,
+  "end": 1798383286.4350567,
+  "seconds": 27.26,
+  "vlm_calls": 2
+}

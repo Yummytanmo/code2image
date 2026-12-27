@@ -1,0 +1,15 @@
+{
+  "id": "c04",
+  "prompt": "A photo of seven cups",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "draft_sha256": "7c7477c0a2adaf90ece68a4a7ab3485b38ec3b0c23164c81eddc31a937c90ce2",
+  "baseline_sha256": "023855517e1c51276b71fe39073c17bc0e4fc185e62209e4f98e3022532b6776",
+  "direct_prompt": "A photo of seven cups",
+  "generator": "FLUX.2-klein-4B",
+  "route": "reviewed GenClaw SVG + format_prompt + I2ITool",
+  "seconds": 13.113,
+  "status": "ok",
+  "i2i_prompt": "Completely redraw the sketch as a photorealistic camera photograph of exactly seven real white ceramic cups. Use the sketch only for count and placement: three cups across the top, two inset toward the center in the middle row, and two directly beneath the middle pair. Keep all seven cups fully visible and separate, with every handle pointing right. Show the rims and interiors from a slightly elevated angle. Replace every flat fill and outline with three-dimensional forms, subtle ceramic texture, soft natural lighting, and realistic contact shadows on a plain warm-neutral surface. No extra cups, labels, or decorative props.",
+  "format_seconds": 7.426
+}

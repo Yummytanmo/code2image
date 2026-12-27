@@ -1,0 +1,15 @@
+{
+  "id": "c02",
+  "prompt": "A photo of five cows",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "draft_sha256": "6bd0f2f2847f0f5823b0f630082d0c098de9d98a1fbfe3e9a874b0044ab814ad",
+  "baseline_sha256": "4a325f34a07b7c3b060192f53ce30c52422ded4850f89274ee3a81f7f15cb7c2",
+  "direct_prompt": "A photo of five cows",
+  "generator": "FLUX.2-klein-4B",
+  "route": "reviewed GenClaw SVG + format_prompt + I2ITool",
+  "seconds": 12.464,
+  "status": "ok",
+  "i2i_prompt": "Completely redraw the sketch as a photorealistic camera photograph of exactly five real cows. Use the sketch only to anchor the count, spacing, and orientations: one cow at upper left facing right, one at upper right facing left, one in the center facing right, one at lower left facing left, and one at lower right facing right. Keep all five cows fully visible and separate, with no overlap. Replace every flat fill, outline, and icon with realistic three-dimensional anatomy, fine coat texture, natural lighting, plausible depth, and contact shadows beneath the hooves. Add no extra cows, labels, or decorative props.",
+  "format_seconds": 6.162
+}

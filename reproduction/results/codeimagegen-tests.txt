@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: opaque single canvas keeps the canvas path
+ok 1 - opaque single canvas keeps the canvas path
+  ---
+  duration_ms: 173.309952
+  type: 'test'
+  ...
+# Subtest: hi-DPI canvas (1024 backing, 512 CSS) keeps the canvas path, drawn down to the 512 stage
+ok 2 - hi-DPI canvas (1024 backing, 512 CSS) keeps the canvas path, drawn down to the 512 stage
+  ---
+  duration_ms: 257.042641
+  type: 'test'
+  ...
+# Subtest: oversized canvas with no CSS size is still rescued (centre subject kept), at 512
+ok 3 - oversized canvas with no CSS size is still rescued (centre subject kept), at 512
+  ---
+  duration_ms: 216.604352
+  type: 'test'
+  ...
+# Subtest: every capture path saves exactly the 512x512 stage box
+ok 4 - every capture path saves exactly the 512x512 stage box
+  ---
+  duration_ms: 1145.547379
+  type: 'test'
+  ...
+# Subtest: transparent canvas over a plain stage colour is flattened onto it, not black
+ok 5 - transparent canvas over a plain stage colour is flattened onto it, not black
+  ---
+  duration_ms: 188.361813
+  type: 'test'
+  ...
+# Subtest: transparent canvas on the default stage is flattened onto white
+ok 6 - transparent canvas on the default stage is flattened onto white
+  ---
+  duration_ms: 136.859378
+  type: 'test'
+  ...
+# Subtest: transparent canvas over a CSS gradient stage is a stage screenshot showing the gradient
+ok 7 - transparent canvas over a CSS gradient stage is a stage screenshot showing the gradient
+  ---
+  duration_ms: 189.555153
+  type: 'test'
+  ...
+# Subtest: several canvases: later layers are captured
+ok 8 - several canvases: later layers are captured
+  ---
+  duration_ms: 183.476993
+  type: 'test'
+  ...
+# Subtest: DOM text over a canvas is captured
+ok 9 - DOM text over a canvas is captured
+  ---
+  duration_ms: 248.566335
+  type: 'test'
+  ...
+# Subtest: a hidden canvas is not saved: the page shows nothing
+ok 10 - a hidden canvas is not saved: the page shows nothing
+  ---
+  duration_ms: 291.376439
+  type: 'test'
+  ...
+# Subtest: a canvas smaller than the stage is captured with its surroundings
+ok 11 - a canvas smaller than the stage is captured with its surroundings
+  ---
+  duration_ms: 222.579008
+  type: 'test'
+  ...
+# Subtest: a CSS filter on the canvas is captured
+ok 12 - a CSS filter on the canvas is captured
+  ---
+  duration_ms: 219.869388
+  type: 'test'
+  ...
+# Subtest: SVG-only renders are a stage screenshot
+ok 13 - SVG-only renders are a stage screenshot
+  ---
+  duration_ms: 205.29615
+  type: 'test'
+  ...
+# Subtest: deviceScaleFactor 2 saves the whole stage at 1024 px, even for a single opaque 1x canvas
+ok 14 - deviceScaleFactor 2 saves the whole stage at 1024 px, even for a single opaque 1x canvas
+  ---
+  duration_ms: 311.180059
+  type: 'test'
+  ...
+# Subtest: deviceScaleFactor 2: programs see devicePixelRatio 2 and a DPR-aware canvas keeps full detail
+ok 15 - deviceScaleFactor 2: programs see devicePixelRatio 2 and a DPR-aware canvas keeps full detail
+  ---
+  duration_ms: 298.597285
+  type: 'test'
+  ...
+# Subtest: a stage collapsed to 0 height saves the 512 box the page shows (here empty), not an error
+ok 16 - a stage collapsed to 0 height saves the 512 box the page shows (here empty), not an error
+  ---
+  duration_ms: 525.190723
+  type: 'test'
+  ...
+# Subtest: a collapsed stage whose content overflows visibly is captured as the page shows it
+ok 17 - a collapsed stage whose content overflows visibly is captured as the page shows it
+  ---
+  duration_ms: 264.35119
+  type: 'test'
+  ...
+# Subtest: animation loops drawing only in requestAnimationFrame are captured, 16 at once
+ok 18 - animation loops drawing only in requestAnimationFrame are captured, 16 at once
+  ---
+  duration_ms: 2053.793797
+  type: 'test'
+  ...
+# Subtest: a program containing </script> in strings and comments runs
+ok 19 - a program containing </script> in strings and comments runs
+  ---
+  duration_ms: 187.736138
+  type: 'test'
+  ...
+# Subtest: the generated code still runs as a global script: top-level const render and helpers
+ok 20 - the generated code still runs as a global script: top-level const render and helpers
+  ---
+  duration_ms: 571.689786
+  type: 'test'
+  ...
+# Subtest: a syntax error is reported as itself, not as the missing render it causes
+ok 21 - a syntax error is reported as itself, not as the missing render it causes
+  ---
+  duration_ms: 102.959629
+  type: 'test'
+  ...
+# Subtest: an error thrown by render is still reported
+ok 22 - an error thrown by render is still reported
+  ---
+  duration_ms: 98.332786
+  type: 'test'
+  ...
+# Subtest: a tall canvas with no CSS size keeps its top 512 rows, not squashed
+ok 23 - a tall canvas with no CSS size keeps its top 512 rows, not squashed
+  ---
+  duration_ms: 238.763101
+  type: 'test'
+  ...
+# Subtest: an oversized tall canvas with no CSS size is drawn down at one scale
+ok 24 - an oversized tall canvas with no CSS size is drawn down at one scale
+  ---
+  duration_ms: 202.019204
+  type: 'test'
+  ...
+# Subtest: a canvas stretched by its CSS size is saved as the page shows it
+ok 25 - a canvas stretched by its CSS size is saved as the page shows it
+  ---
+  duration_ms: 200.460357
+  type: 'test'
+  ...
+# Subtest: a transparent canvas is flattened onto its own CSS background colour
+ok 26 - a transparent canvas is flattened onto its own CSS background colour
+  ---
+  duration_ms: 277.499813
+  type: 'test'
+  ...
+# Subtest: rounded corners, padding or a stage smaller than the box are a stage screenshot
+ok 27 - rounded corners, padding or a stage smaller than the box are a stage screenshot
+  ---
+  duration_ms: 708.448557
+  type: 'test'
+  ...
+# Subtest: only attributed code errors and execution waits become policy failures
+ok 28 - only attributed code errors and execution waits become policy failures
+  ---
+  duration_ms: 1.000939
+  type: 'test'
+  ...
+# Subtest: browser records successful and failing attempts with timings
+ok 29 - browser records successful and failing attempts with timings
+  ---
+  duration_ms: 5509.900827
+  type: 'test'
+  ...
+# Subtest: a synchronous infinite loop costs the render timeout plus 15 s, not 180 s
+ok 30 - a synchronous infinite loop costs the render timeout plus 15 s, not 180 s
+  ---
+  duration_ms: 17940.732922
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23967.504331

@@ -1,0 +1,33 @@
+id,original_id,slot,method,variant,path,sha256,counts,count,position,joint,photo,strict,note
+c01,246,A,cap,plain,cap/c01/plain.png,1383fb2805a66e8f81464a890b03b6ab50fb05d2a3425466ec2c2a273f1febb3,[4],1,,1,1,1,
+c01,246,B,cap,final,cap/c01/final.png,1383fb2805a66e8f81464a890b03b6ab50fb05d2a3425466ec2c2a273f1febb3,[4],1,,1,1,1,
+c01,246,C,genclaw,plain,genclaw/c01/plain.png,47715d13fdd0584f0f32ab1a8b41dd8104e66211ab58748e16dc10902a0ee248,[4],1,,1,1,1,
+c01,246,D,genclaw,final,genclaw/c01/final.png,a5394d085e3c4bef8ab067bd415628b95e34d493536edaf7c23b9b6810f31885,[4],1,,1,0,0,平涂卡通
+c02,243,A,genclaw,final,genclaw/c02/final.png,c93d6a8d15073f4c8f01184810e4b157c259c93eeed8f1fe4f35a3ed681fda91,[5],1,,1,0,0,插画
+c02,243,B,genclaw,plain,genclaw/c02/plain.png,ed8adca19baa52910849eb2c18fb90cf3d5310a9d7a00323251d0715f229d66b,[3],0,,0,1,0,背景模糊轮廓无法辨认
+c02,243,C,cap,plain,cap/c02/plain.png,b09b1dc7bc573cc003ee2fa7c35001c6d04b89e9efc85035134102a243265445,[5],1,,1,1,1,左边缘远景有小块黑白色，不能清楚分辨出独立个体
+c02,243,D,cap,final,cap/c02/final.png,ecc3faf355b437b53ef9b6d11eefac587f9b137ce701551977c583bd29dea0bd,[5],1,,1,1,1,
+c03,268,A,cap,final,cap/c03/final.png,94fa8cae44e86aa34a80cb839cb99df02dd859727e4aa782a8a548b89f986c99,[6],1,,1,1,1,左后方紫花瓶也计入
+c03,268,B,genclaw,final,genclaw/c03/final.png,9ce03c7794b6ec897ae867f65185167ac943e6d4135ae1862d518ba66e4975c7,[6],1,,1,0,0,图标排列
+c03,268,C,genclaw,plain,genclaw/c03/plain.png,e7b15013a131ff454a3c2b090e5f2f429c2d5735d144af1c93ed84147c33ee02,[5],0,,0,1,0,三大两小
+c03,268,D,cap,plain,cap/c03/plain.png,cbf88d495e2ebc6d8974f45ad7f72a76897f2b575074d27eb853a13e2750e56a,[5],0,,0,1,0,
+c04,254,A,cap,final,cap/c04/final.png,e53236a572beb6eabf0575caa2c95b520678cdad00ea567ea96a7802dbbf9919,[7],1,,1,1,1,
+c04,254,B,genclaw,final,genclaw/c04/final.png,342113a8b0c0559d925b93adf5dc9f658f7ce94e76fdc3e64db464a3baf44f62,[7],1,,1,0,0,线稿
+c04,254,C,genclaw,plain,genclaw/c04/plain.png,a2b21653d303df4723bb80fadb78743e7af4ba7afa79fbc0723eef9d1fa583e8,[6],0,,0,1,0,
+c04,254,D,cap,plain,cap/c04/plain.png,e53236a572beb6eabf0575caa2c95b520678cdad00ea567ea96a7802dbbf9919,[7],1,,1,1,1,
+s01,41,A,genclaw,final,genclaw/s01/final.png,79f60b287f7123fa3fea0226cea8c30e274275ab1c84e4701aa61c901120e42b,"[3, 2]",0,1,0,0,0,右边出现两张清晰的猫脸，后一只被遮挡
+s01,41,B,genclaw,plain,genclaw/s01/plain.png,897163798700bcda21725dcd318a19831f5c3c872d6a4406d759428330c5b3f8,"[3, 1]",1,1,1,0,0,三只钟部分重叠，左右分栏
+s01,41,C,cap,final,cap/s01/final.png,7aaa26ddfbe334e341e695266c516d7db4c924da372efc1023cde8fc61eae01b,"[3, 1]",1,1,1,0,0,左三钟右一猫，右上方留有矩形色块
+s01,41,D,cap,plain,cap/s01/plain.png,3c9899c6cd331555a2516f86f0a33716d178281e1c4152dc1dc1ad2eb995ecdd,"[3, 1]",1,0,0,1,0,三钟横跨整幅画面
+s02,47,A,cap,plain,cap/s02/plain.png,f4837fa865dcf4964c1ca3439794bd79d1538f6c158708d136dfdf39c38e0b24,"[2, 2]",1,1,1,0,0,上下分场景，室内电视与室外草地视角不连续
+s02,47,B,genclaw,plain,genclaw/s02/plain.png,d06cf69de3504e717ee19bc1c0eeb16b4ba19b1eb3ea6e0d6e44db4dcedf61b9,"[2, 2]",1,1,1,0,0,明显上下拼接
+s02,47,C,genclaw,final,genclaw/s02/final.png,e6cf5b02d7ec96280732f3dc0b1968bac4e3335a248a433f2cd7209dec1c19c1,"[2, 2]",1,1,1,0,0,平涂图标
+s02,47,D,cap,final,cap/s02/final.png,f4837fa865dcf4964c1ca3439794bd79d1538f6c158708d136dfdf39c38e0b24,"[2, 2]",1,1,1,0,0,上下分场景，室内电视与室外草地视角不连续
+s03,49,A,genclaw,plain,genclaw/s03/plain.png,a9db868c4bb8ca2afbaf72c94643ffcb4a0f8542f8eb3eedeafab3aa70242a26,"[2, 3]",1,1,1,0,0,右边三个可辨笔记本底座，只有一个完整屏幕，机身互穿，计数存在歧义
+s03,49,B,cap,final,cap/s03/final.png,0554f3d0ed9fb942177cb819e52b7dd3130b4032ac87683ea85d89cf15862707,"[2, 3]",1,1,1,1,1,最靠左的电脑可见外框横向约 375–660，中心约 518，刚进入右半区；有墙上伪文字
+s03,49,C,genclaw,final,genclaw/s03/final.png,8347e3648e1d7be13dcaede97cd97c33da7a9c739fd3d22d832da42d4ee66689,"[2, 3]",1,1,1,0,0,图标与写实混合
+s03,49,D,cap,plain,cap/s03/plain.png,720db18b5576317b8af4c7b051d7256007d0c935c319a52fee5376fef07109e6,"[2, 4]",0,0,0,1,0,左侧玩具熊后还有局部电脑屏幕，前方两台，右后方一台
+s04,53,A,cap,plain,cap/s04/plain.png,f6933f5d41046e8b883cf1402416e09c0addc8039911e7d29683f15f91e89936,"[2, 3]",1,0,0,1,0,棕色行李箱中心在下半区
+s04,53,B,cap,final,cap/s04/final.png,f6933f5d41046e8b883cf1402416e09c0addc8039911e7d29683f15f91e89936,"[2, 3]",1,0,0,1,0,棕色行李箱中心在下半区
+s04,53,C,genclaw,plain,genclaw/s04/plain.png,efd0af4c4a76882f26a5dc1df51e21a553a6fbf89602986640ef6270d01a05e7,"[2, 3]",1,1,1,0,0,上下明显拼图
+s04,53,D,genclaw,final,genclaw/s04/final.png,a953f6d0adde9f86d8358bdafebc0e2b518da664fb3c244874e00ed656d303b6,"[2, 3]",1,1,1,0,0,扁平图标风格

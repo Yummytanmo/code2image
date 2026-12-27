@@ -1,0 +1,40 @@
+{
+  "id": "s01",
+  "prompt": "A photo of three clocks on the left and one cats on the right",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "generator": "FLUX.2-klein-4B",
+  "calls": [
+    {
+      "step": "plan_svg",
+      "seconds": 32.755,
+      "n_images": 0
+    },
+    {
+      "step": "review",
+      "seconds": 2.49,
+      "n_images": 1
+    },
+    {
+      "step": "plain",
+      "seconds": 4.737
+    },
+    {
+      "step": "final",
+      "seconds": 5.329
+    }
+  ],
+  "route": "GenClaw plan+SVG, review, optional revision, I2ITool",
+  "direct_prompt": "A photo of three clocks on the left and one cats on the right",
+  "i2i_prompt": "A photo of three clocks on the left and one cats on the right",
+  "seconds": 47.668,
+  "status": "ok",
+  "review": {
+    "passed": true,
+    "verdict": "PASS",
+    "feedback": null,
+    "viewbox_params": null
+  },
+  "revised": false,
+  "draft_ready": true
+}

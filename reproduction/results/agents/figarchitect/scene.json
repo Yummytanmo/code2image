@@ -1,0 +1,65 @@
+{
+  "canvas": {
+    "width": 640,
+    "height": 180,
+    "background": "#ffffff"
+  },
+  "elements": [
+    {
+      "id": "input",
+      "type": "rect",
+      "x": 40,
+      "y": 54,
+      "w": 208,
+      "h": 72,
+      "rx": 8,
+      "fill": "#e2edf7"
+    },
+    {
+      "id": "output",
+      "type": "rect",
+      "x": 392,
+      "y": 54,
+      "w": 208,
+      "h": 72,
+      "rx": 8,
+      "fill": "#def1e9"
+    },
+    {
+      "id": "flow",
+      "type": "connector",
+      "points": [
+        [
+          248,
+          90
+        ],
+        [
+          390,
+          90
+        ]
+      ],
+      "stroke": "#244261",
+      "arrow": true
+    },
+    {
+      "id": "label-input",
+      "type": "text",
+      "text": "Input sequence",
+      "x": 66,
+      "y": 78,
+      "w": 170,
+      "h": 38,
+      "fontSize": 21
+    },
+    {
+      "id": "label-output",
+      "type": "text",
+      "text": "Prediction",
+      "x": 435,
+      "y": 78,
+      "w": 150,
+      "h": 38,
+      "fontSize": 21
+    }
+  ]
+}

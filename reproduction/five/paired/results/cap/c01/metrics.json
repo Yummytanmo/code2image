@@ -1,0 +1,25 @@
+{
+  "id": "c01",
+  "prompt": "A photo of four teddy bears",
+  "seed": 42,
+  "status": "ok",
+  "ok": true,
+  "model": "LongCat-Image",
+  "strategy": "filmstrip",
+  "gpu": 7,
+  "low_vram": true,
+  "width": 1024,
+  "height": 1024,
+  "steps": 50,
+  "vlm_calls": 1,
+  "edits": 0,
+  "nfe": 50,
+  "tel": {
+    "vlm_calls": 1,
+    "vlm_sec": 10.26
+  },
+  "code_failures": 0,
+  "seconds": 68.097,
+  "peak_GiB": 15.961,
+  "reserved_GiB": 16.666
+}

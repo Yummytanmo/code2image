@@ -1,0 +1,40 @@
+{
+  "id": "c01",
+  "prompt": "A photo of four teddy bears",
+  "seed": 42,
+  "model": "gpt-6.2-sol",
+  "generator": "FLUX.2-klein-4B",
+  "calls": [
+    {
+      "step": "plan_svg",
+      "seconds": 29.116,
+      "n_images": 0
+    },
+    {
+      "step": "review",
+      "seconds": 3.111,
+      "n_images": 1
+    },
+    {
+      "step": "plain",
+      "seconds": 5.756
+    },
+    {
+      "step": "final",
+      "seconds": 5.412
+    }
+  ],
+  "route": "GenClaw plan+SVG, review, optional revision, I2ITool",
+  "direct_prompt": "A photo of four teddy bears",
+  "i2i_prompt": "A photo of four teddy bears",
+  "seconds": 46.07,
+  "status": "ok",
+  "review": {
+    "passed": true,
+    "verdict": "PASS",
+    "feedback": null,
+    "viewbox_params": null
+  },
+  "revised": false,
+  "draft_ready": true
+}

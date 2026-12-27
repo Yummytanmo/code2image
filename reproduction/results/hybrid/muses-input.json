@@ -1,0 +1,9 @@
+{
+  "status": "stopped before SD3 sampling",
+  "prompt": "Teapot on a trivet to the left of a cup on a saucer",
+  "negative_prompt": "sketches, blurry, false, low quality, bad quality",
+  "controlnet_conditioning_scale": 0.7,
+  "num_inference_steps": 20,
+  "input": "results/agents/3dcodeverse/table_t0.png",
+  "edge_pixels": 61458
+}

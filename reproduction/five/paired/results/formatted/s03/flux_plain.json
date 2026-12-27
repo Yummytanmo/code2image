@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "r07",
+    "seed": 42,
+    "prompt": "Completely redraw the sketch as a photorealistic camera photograph of real physical objects. Use the sketch only to anchor the count and layout: exactly two teddy bears on the left, one above the other in the frame, and exactly three open laptops on the right, arranged vertically. Keep all five subjects fully visible and separate. Replace every flat fill, outline, and icon with convincing three-dimensional forms: soft plush fibers and stitched seams on the bears, and realistic keyboards, metal casings, and subtle screen reflections on the laptops. Use natural lighting, plausible depth, and soft contact shadows. Add no extra objects, labels, or decorative props.",
+    "image_sha256": null
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 1.175,
+  "peak_GiB": 17.324,
+  "reserved_GiB": 19.576
+}

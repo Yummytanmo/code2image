@@ -1,0 +1,16 @@
+{
+  "model": "yanboding/MUSES",
+  "revision": "f21bb5b703294524b796b72001feb4d3a2520b79",
+  "private": false,
+  "gated": false,
+  "file": {
+    "rfilename": "finetuned_clip_epoch_20.pth",
+    "blobId": "03f567b5f978519a1eb1a186007d65a3f92591a2",
+    "size": 353554678,
+    "lfs": {
+      "sha256": "b84646e82fc2423e952d76373947a70203f6f4fb21fff8094d03460eb636cf40",
+      "size": 353554678,
+      "pointerSize": 134
+    }
+  }
+}

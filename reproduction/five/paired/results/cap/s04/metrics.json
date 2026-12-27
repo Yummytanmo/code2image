@@ -1,0 +1,25 @@
+{
+  "id": "s04",
+  "prompt": "A photo of two suitcases on the above and three donuts on the below",
+  "seed": 42,
+  "status": "ok",
+  "ok": true,
+  "model": "LongCat-Image",
+  "strategy": "filmstrip",
+  "gpu": 7,
+  "low_vram": true,
+  "width": 1024,
+  "height": 1024,
+  "steps": 50,
+  "vlm_calls": 1,
+  "edits": 0,
+  "nfe": 50,
+  "tel": {
+    "vlm_calls": 1,
+    "vlm_sec": 9.59
+  },
+  "code_failures": 0,
+  "seconds": 87.952,
+  "peak_GiB": 15.957,
+  "reserved_GiB": 16.666
+}

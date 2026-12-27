@@ -1,0 +1,24 @@
+{
+  "input": {
+    "case_id": "geneval2-0024-00",
+    "prompt": "two blue cars",
+    "seed": 154000
+  },
+  "mode": "fixed JS via CEVR Canvas2D",
+  "accepted_blocks": 2,
+  "accepted_block_turns": [
+    1,
+    2
+  ],
+  "blue_pixels_top_bottom": [
+    [
+      17294,
+      0
+    ],
+    [
+      17294,
+      17248
+    ]
+  ],
+  "turn2_top_changed_pixels": 0
+}

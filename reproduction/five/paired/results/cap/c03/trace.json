@@ -1,0 +1,59 @@
+{
+  "task": "t2i",
+  "strategy": "filmstrip",
+  "backbone": "longcat",
+  "steps": 50,
+  "film_steps": [
+    15,
+    25,
+    34,
+    42
+  ],
+  "edits": 1,
+  "history": [
+    {
+      "round": 1,
+      "code_ok": true,
+      "raw_edit_step": 25,
+      "raw_reentry_step": 18,
+      "diagnosis": "The final photo contains five distinct vases; the prompt requires exactly six.",
+      "action": "EDIT",
+      "eps_mode": "fresh",
+      "sde_steps": 4,
+      "eta": 0.5,
+      "sde_region": "mask",
+      "code_plan": "Add a cream-glazed vase behind and slightly left of the ochre vase. Give it its own visible mouth, neck, and shoulders, and mask the draft behind the existing foreground vases so their silhouettes stay intact.",
+      "code": "from PIL import Image, ImageDraw, ImageFilter\nimport numpy as np\n\n\ndef edit_image(img):\n    # Isolate the amber vase and recolor it for the back row.\n    w, h = 76, 169\n    y = np.arange(h) + 266\n    rows = [266, 268, 270, 273, 278, 285, 297, 308, 315, 321, 326, 333, 342, 351, 364, 377, 390, 403, 413, 420, 423, 427, 430, 432, 434]\n    left = [154, 129, 129, 134, 138, 141, 142, 141, 138, 130, 122, 116, 112, 110, 110, 112, 116, 122, 129, 133, 132, 131, 134, 141, 154]\n    right = [154, 179, 180, 174, 171, 168, 166, 166, 170, 177, 185, 191, 193, 191, 191, 192, 190, 185, 179, 176, 176, 177, 174, 168, 154]\n    x = np.arange(w)[None, :] + 109\n    l = np.interp(y, rows, left)[:, None]\n    r = np.interp(y, rows, right)[:, None]\n    alpha = np.clip(np.minimum(x - l, r - x) + 0.65, 0, 1)\n    alpha[[0, -1]] = 0\n    src = np.asarray(img.crop((109, 266, 185, 435)), dtype=np.float32)\n    lum = src @ np.array([0.25, 0.63, 0.12], dtype=np.float32)\n    tint = np.clip((242 - lum) / 115, 0, 1) * np.clip(lum / 70, 0.28, 1)\n    rgb = lum[:, :, None] + tint[:, :, None] * np.array([25, -9, 17])\n    rgb = 0.94 * rgb + 0.06 * src\n    tile = Image.fromarray(np.dstack((np.clip(rgb, 0, 255), alpha * 255)).astype(np.uint8), 'RGBA')\n    tile = tile.resize((65, 143), Image.Resampling.LANCZOS)\n    layer = Image.new('RGBA', img.size)\n    layer.paste(tile, (66, 208))\n\n    # Keep the original blue and amber vases in front of the new vase.\n    front = Image.new('L', img.size)\n    d = ImageDraw.Draw(front)\n    d.polygon([(28,270),(87,269),(81,275),(76,282),(72,292),(70,306),(72,319),(77,325),(85,330),(92,337),(97,348),(100,363),(99,387),(91,413),(78,447),(30,449),(33,437),(24,417),(15,390),(13,365),(14,350),(21,340),(30,332),(39,326),(43,319),(44,304),(42,288),(37,278)], fill=255)\n    d.polygon([(127,268),(182,268),(174,275),(170,282),(167,295),(167,308),(170,317),(178,323),(187,328),(194,337),(198,350),(198,380),(185,423),(170,433),(130,432),(133,421),(121,407),(114,391),(110,373),(109,360),(111,347),(116,336),(124,329),(134,324),(139,318),(142,308),(142,294),(139,283),(135,275)], fill=255)\n    protect = np.asarray(front.filter(ImageFilter.GaussianBlur(0.55)), dtype=np.float32) / 255\n    a = np.asarray(layer.getchannel('A'), dtype=np.float32) * (1 - protect)\n    layer.putalpha(Image.fromarray(np.rint(a).astype(np.uint8)))\n\n    yy, xx = np.ogrid[:img.height, :img.width]\n    shadow = 29 * np.exp(-0.5 * (((xx - 110) / 20) ** 2 + ((yy - 350) / 2.8) ** 2))\n    shadow *= 1 - protect\n    shade = Image.new('RGBA', img.size, (86, 70, 68, 0))\n    shade.putalpha(Image.fromarray(shadow.astype(np.uint8)))\n    return Image.alpha_composite(Image.alpha_composite(img.convert('RGBA'), shade), layer).convert('RGB')",
+      "applied_edit_step": 25,
+      "applied_reentry_step": 18,
+      "clamp_notes": [],
+      "mask_frac": 0.03876,
+      "applied_edit_sigma": 0.75951,
+      "applied_reentry_sigma": 0.84882
+    },
+    {
+      "round": 2,
+      "code_ok": null,
+      "raw_edit_step": 0,
+      "raw_reentry_step": 0,
+      "diagnosis": "The final photo shows exactly six distinct vases. The partially obscured purple vase at the back left has a separate rim, neck, and body. The prompt specifies no other attributes or placement requirements.",
+      "action": "ACCEPT_AND_FINISH",
+      "eps_mode": "fresh",
+      "sde_steps": 0,
+      "eta": 0.0,
+      "sde_region": "mask",
+      "code_plan": "",
+      "code": ""
+    }
+  ],
+  "tel": {
+    "vlm_calls": 3,
+    "vlm_sec": 71.23
+  },
+  "key": "sample_00",
+  "prompt": "A photo of six vases",
+  "seed": 42,
+  "sample_idx": 0,
+  "nfe": 82,
+  "total_sec": 149.25
+}

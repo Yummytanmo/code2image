@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "s04",
+    "seed": 42,
+    "prompt": "A photo of two suitcases on the above and three donuts on the below",
+    "image_sha256": null
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 1.167,
+  "peak_GiB": 17.324,
+  "reserved_GiB": 19.576
+}

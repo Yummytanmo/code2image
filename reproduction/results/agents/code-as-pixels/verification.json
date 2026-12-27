@@ -1,0 +1,15 @@
+{
+  "mode": "official built-in illustrations, no diffusion",
+  "t2i": {
+    "b0": "base",
+    "b1": "ai",
+    "b2": "ai",
+    "b3": "human"
+  },
+  "ti2i": {
+    "b0": "source",
+    "b1": "ai",
+    "b2": "ai",
+    "b3": "human"
+  }
+}

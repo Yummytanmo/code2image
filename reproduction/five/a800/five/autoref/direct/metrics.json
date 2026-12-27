@@ -1,0 +1,35 @@
+{
+  "env": {
+    "gpu": "NVIDIA A800 80GB PCIe LC",
+    "total_GiB": 79.25,
+    "cuda": "13.0",
+    "python": "3.12.3",
+    "packages": {
+      "torch": "2.14.0",
+      "torchvision": "0.29.0",
+      "diffusers": "0.42.0",
+      "transformers": "5.22.2",
+      "accelerate": "1.13.0",
+      "huggingface_hub": "2.8.0",
+      "opencv-python-headless": "5.1.0.95"
+    }
+  },
+  "stage": "flux_only",
+  "start": 1798383100.291389,
+  "seed": 42,
+  "status": "ok",
+  "result": {
+    "prompt": "Place the orange cat from image 1 on the left and the jade green teapot from image 2 on the right, side by side on one wooden table in a sunlit kitchen. Show just one cat and one teapot, no clocks or cups.",
+    "refs": [
+      "results/hybrid/genevalpp-41.png",
+      "results/hybrid/tea.png"
+    ],
+    "steps": 4
+  },
+  "allocated_GiB": 17.331,
+  "reserved_GiB": 18.635,
+  "end_allocated_GiB": 14.936,
+  "end": 1798383139.682715,
+  "seconds": 39.39,
+  "vlm_calls": 0
+}

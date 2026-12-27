@@ -1,0 +1,48 @@
+{
+  "endpoint": "${REVERIX_BASE_URL}/models",
+  "available_relevant": [
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.3-astra"
+  ],
+  "models": [
+    "codex-auto-review",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.3-astra"
+  ],
+  "probes": [
+    {
+      "model": "claude-opus-4-6",
+      "http": 400,
+      "served": null,
+      "status": null,
+      "error": "{}",
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "model": "gpt-5.5",
+      "http": 400,
+      "served": null,
+      "status": null,
+      "error": "{}",
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "http": 200,
+      "served": "gpt-6.2-sol",
+      "status": "completed",
+      "error": "{}",
+      "type": "application/json; charset=utf-8"
+    }
+  ]
+}

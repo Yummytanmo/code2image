@@ -1,0 +1,19 @@
+{
+  "input": {
+    "id": "c02",
+    "seed": 42,
+    "prompt": "A photo of five cows",
+    "image_sha256": "67cf5af7a9f351ed27b47ff2e41c6e5e51d04ea26e1b932f5a6e6e16619b98d7"
+  },
+  "model": "FLUX.2-klein-4B",
+  "gpu": 5,
+  "steps": 4,
+  "shape": [
+    1024,
+    1024
+  ],
+  "guidance": 1.0,
+  "seconds": 2.301,
+  "peak_GiB": 17.327,
+  "reserved_GiB": 18.488
+}

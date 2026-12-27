@@ -1,0 +1,7 @@
+{
+  "card": 7,
+  "torch_limit_GiB": 40,
+  "longcat_swap": false,
+  "peak_process_MiB": 36596,
+  "samples": 255
+}
