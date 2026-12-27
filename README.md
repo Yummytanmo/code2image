@@ -13,6 +13,20 @@
 
 本次只选 4 道纯计数和 4 道数量加位置题，每题一个种子。使用替代模型配置与两份独立的 AI 助手盲评，未使用官方评分器。位置按目标中心所在半区判定。样本量不足以推断全量成绩或给两个方法排名。详见[实验协议](reproduction/five/paired/METHOD.md)和[评分规则](reproduction/five/paired/eval_notes.md)。
 
+## 看板预览
+
+### GenClaw · 6 个花瓶
+
+FLUX 原题直出只有 5 个花瓶。加入 SVG 和精修提示词后得到 6 个。此题只用精修提示词也能得到 6 个，可在看板中切换到 C → D 核对。
+
+[![GenClaw 的花瓶样例与数量、位置、结构、照片感数据](docs/genclaw.png)](https://yummytanmo.github.io/code2image/?pair=AD&case=c03)
+
+### Code as Pixels · 左侧 3 只钟，右侧 1 只猫
+
+代码把 3 只钟移到左半区。修改后位置合格，右上角的矩形色块使照片感判定未通过。
+
+[![Code as Pixels 的钟和猫样例与编辑前后数据](docs/code-as-pixels.png)](https://yummytanmo.github.io/code2image/?pair=EF&case=s01)
+
 ## 构建与查看
 
 从仓库根目录运行。构建只读取已保存的生成结果，无需 GPU、API 凭据或第三方模型仓库。
