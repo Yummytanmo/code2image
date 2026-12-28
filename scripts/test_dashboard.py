@@ -105,12 +105,92 @@ def check_interactions(page, site):
     page.click("#close")
 
 
+def check_trace(page, site, base, cases):
+    page.goto(base + "?pair=AD")
+    assert page.locator("#process").is_hidden()
+    page.click('nav a[href="#process"]')
+    assert page.locator("#process").is_visible()
+    assert parse_qs(urlsplit(page.url).query)["pair"] == ["EF"]
+    assert urlsplit(page.url).fragment == "process"
+    page.goto(base + "?pair=EF&case=s01#process")
+    assert page.input_value("#traceCase") == "s01"
+
+    frame_count = edited = 0
+    for case in cases:
+        cid, history = case["id"], case["cap"]["history"]
+        page.select_option("#traceCase", cid)
+        assert page.locator('#cases [aria-pressed="true"]').get_attribute("data-case") == cid
+        assert parse_qs(urlsplit(page.url).query)["case"] == [cid]
+        assert page.locator("#process [data-round]").count() == len(history)
+        for record in history:
+            section = f'#process [data-round="{record["round"]}"]'
+            frames = record["frames"]
+            frame_count += len(frames)
+            assert record["diagnosis"] in page.text_content(section + " .diagnosis")
+            if record["code_plan"]:
+                assert record["code_plan"] in page.text_content(section + " .diagnosis")
+            buttons = page.locator(section + " button[data-step]")
+            assert buttons.evaluate_all("els => els.map(b => +b.dataset.step)") == [f["step"] for f in frames]
+            check_images(page, section + " button[data-step] img", [f["src"] for f in frames])
+            assert all((site / f["full"]).is_file() for f in frames)
+            if cid == "s01":
+                buttons.first.click()
+                check_images(page, "#modal img", [frames[0]["full"]])
+                for direction, index in (("next", 1), ("prev", 0)):
+                    page.click(f"#modal [data-frame-{direction}]")
+                    check_images(page, "#modal img", [frames[index]["full"]])
+                page.keyboard.press("Escape")
+
+        first = history[0]
+        media = page.locator("#process .edit-media button[data-full]")
+        if not case["cap"]["edits"]:
+            assert first["action"] == "ACCEPT_AND_FINISH" and len(history) == 1
+            assert not media.count() and not page.locator("#process pre code, #openPython").count()
+            assert any(note in page.inner_text("#process") for note in ("未编辑", "直接接受"))
+            continue
+        edited += 1
+        original = next(f for f in first["frames"] if f["step"] == first["applied_edit_step"])
+        images = [original, first["draft"], first["mask"]]
+        assert media.evaluate_all("els => els.map(b => b.dataset.full)") == [f["full"] for f in images]
+        check_images(page, "#process .edit-media button[data-full] img", [f["src"] for f in images])
+        assert all((site / f["full"]).is_file() for f in images)
+        assert page.locator(".repair-note").count() == int(first["code_repaired"]) == int(cid == "c03")
+        media.last.click()
+        check_images(page, "#modal img", [first["mask"]["full"]])
+        page.keyboard.press("Escape")
+        page.click("#compareFrames")
+        resumed = history[1]["frames"]
+        for f in resumed:
+            page.click(f'#modal [data-goto="{f["step"]}"]')
+            prior = next(p for p in first["frames"] if p["step"] == f["step"])
+            check_images(page, "#modal .slider img", [f["full"], prior["full"]])
+        control = page.locator("#modal .slider input")
+        control.press("End")
+        control.press("ArrowLeft")
+        assert control.input_value() == "99"
+        assert page.locator("#modal .slider").evaluate("s => s.style.getPropertyValue('--x')") == "99%"
+        page.keyboard.press("Escape")
+        python = (site / first["draft"]["code"]).read_text(encoding="utf-8").strip()
+        assert python == first["python"].strip() == page.text_content("#process pre code").strip()
+        page.click("#openPython")
+        assert page.text_content("#modal pre code").strip() == python
+        check_download(page, page.locator("#modal [download]"), site)
+        page.keyboard.press("Escape")
+    assert (frame_count, edited) == (55, 4)
+
+
 def check_mobile(page):
     for width in (768, 390, 360, 320):
         page.set_viewport_size({"width": width, "height": 850})
         for pair, cid in (("EF", "s03"), ("AD", "s04")):
             page.click(f'#models [data-pair="{pair}"]')
             page.click(f'[data-case="{cid}"]')
+            if pair == "EF":
+                assert page.input_value("#traceCase") == cid
+                page.select_option("#traceCase", "s01")
+                assert page.locator('#cases [data-case="s01"]').get_attribute("aria-pressed") == "true"
+            else:
+                assert page.locator("#process").is_hidden()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, pair)
             outside = page.locator("#cases button, .picture, #stats article, #models button").evaluate_all(
                 """els => els.filter(el => {
@@ -163,6 +243,7 @@ def smoke(site):
                         assert (site / frame[attr]).is_file(), frame[attr]
         check_pairs(page, data)
         check_interactions(page, site)
+        check_trace(page, site, base, data["cases"])
         check_mobile(page)
         assert not errors, errors
         browser.close()
@@ -173,4 +254,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", type=Path, default=Path(__file__).resolve().parents[1] / "_site")
     smoke(parser.parse_args().site.resolve())
-    print("Passed 48 comparisons, slider, full images, downloads, metric tables and mobile layout.")
+    print("Passed 48 comparisons, 55 sampling frames, 4 edits, slider, downloads, metric tables and mobile layout.")

@@ -1,6 +1,6 @@
 # Code2Image · GenEval++ 代码引导生图评测
 
-[交互看板](https://yummytanmo.github.io/code2image/) · [部署记录](https://github.com/Yummytanmo/code2image/actions/workflows/pages.yml) · [实验报告](reproduction/five/paired/README.md) · [逐图盲评](reproduction/five/paired/review_comparison.csv) · [配对统计](reproduction/five/paired/comparison.csv)
+[交互看板](https://yummytanmo.github.io/code2image/) · [Code as Pixels 编辑过程](https://yummytanmo.github.io/code2image/?pair=EF&case=s01#process) · [部署记录](https://github.com/Yummytanmo/code2image/actions/workflows/pages.yml) · [实验报告](reproduction/five/paired/README.md) · [逐图盲评](reproduction/five/paired/review_comparison.csv) · [配对统计](reproduction/five/paired/comparison.csv)
 
 在 8 道 GenEval++ 题上，用相同的题目和种子分别测试两个生图后端。看板展示 6 种输入条件、48 个输出位，可切换对照组，查看程序草图、编辑轨迹、生成原图和逐题评分。
 
@@ -27,6 +27,21 @@ FLUX 原题直出只有 5 个花瓶。加入 SVG 和精修提示词后得到 6 �
 
 [![Code as Pixels 的钟和猫样例与编辑前后数据](docs/code-as-pixels.png)](https://yummytanmo.github.io/code2image/?pair=EF&case=s01)
 
+### 逐步查看 Code as Pixels 的编辑过程
+
+打开[钟与猫的采样轨迹](https://yummytanmo.github.io/code2image/?pair=EF&case=s01#process)，用右上角的选题菜单切换 8 道题。每个样例展示模型看到的预测图、VLM 判断的中文摘要和英文原文。点击图片可逐帧放大。4 道执行了 Python 的题还可以查看实际代码、编辑前后图片、二值掩码和重新去噪的参数，用滑块对比两轮中相同步数的画面。
+
+| 样例 | 初次采样选中的预测图 | 重新进入去噪的步数 | 编辑后的记录 |
+| --- | --- | --- | --- |
+| [5 头牛](https://yummytanmo.github.io/code2image/?pair=EF&case=c02#process) | 42 | 31 | 覆盖左边缘的小块草地，两次盲评计数都为 5 |
+| [6 个花瓶](https://yummytanmo.github.io/code2image/?pair=EF&case=c03#process) | 25 | 18 | 首版代码经修复，左后方新增一个紫色花瓶 |
+| [钟与猫](https://yummytanmo.github.io/code2image/?pair=EF&case=s01#process) | 25 | 20 | 三只钟移到左侧，墙面留下色块 |
+| [熊与电脑](https://yummytanmo.github.io/code2image/?pair=EF&case=s03#process) | 25 | 18 | 修补熊背后的屏幕，重排右侧两台电脑 |
+
+其余 4 题直接接受初稿，只有首轮记录。VLM 的决定和最终盲评独立展示。例如[箱与甜甜圈](https://yummytanmo.github.io/code2image/?pair=EF&case=s04#process)的相对位置被模型接受，但棕色箱子的中心落在下半区，未通过位置评分。
+
+[![初次采样、模型判断、Python 编辑、掩码与重新去噪](docs/code-as-pixels-process.png)](https://yummytanmo.github.io/code2image/?pair=EF&case=s01#process)
+
 ## 构建与查看
 
 从仓库根目录运行。构建只读取已保存的生成结果，无需 GPU、API 凭据或第三方模型仓库。
@@ -38,7 +53,7 @@ python3 -m venv .venv
 .venv/bin/python -m http.server --bind 127.0.0.1 --directory _site 8080
 ```
 
-浏览器访问 [localhost:8080](http://127.0.0.1:8080/)，或直接打开 `_site/index.html`。构建会校验 48 个输出位的 RGB 哈希，并从逐题记录重算各组统计。PNG 原图可下载，预览使用 WebP，生成的代码只作为文本展示。
+浏览器访问 [localhost:8080](http://127.0.0.1:8080/)，或直接打开 `_site/index.html`。构建会校验 48 个输出位的 RGB 哈希，从逐题记录重算各组统计，并核对 55 张采样快照对应的时间步、12 轮判断、4 张掩码的覆盖率和实际执行的 Python。PNG 原图可下载，预览使用 WebP，生成的代码只作为文本展示。
 
 可选的浏览器回归测试使用 Playwright 和 Chromium。
 

@@ -2,6 +2,7 @@
 const {cases, comparisons} = window.EXPERIMENT;
 const $ = id=>document.getElementById(id);
 const paths={
+  film:'M4 4h16v16H4zM4 9h4m8 0h4M4 15h4m8 0h4M8 4v16M16 4v16M8 12h8',
   download:'M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
   next:'m9 5 7 7-7 7',prev:'m15 5-7 7 7 7',arrow:'M3 12h17m-6-6 6 6-6 6',
   photo:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 14 5-5 4 4 3-3 6 6M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
@@ -41,6 +42,7 @@ const labels={
 const examples={AD:'c03',EF:'s01',AB:'c04',AC:'c02',CD:'c04',BD:'c03'};
 const params=new URLSearchParams(location.search);
 let pair=Object.hasOwn(groups,params.get('pair'))?params.get('pair'):'AD';
+if(location.hash==='#process')pair='EF';
 let task=cases.find(c=>c.id===params.get('case'))||cases.find(c=>c.id===examples[pair]);
 let metric=Object.hasOwn(metrics,params.get('metric'))?params.get('metric'):'joint';
 let mode=params.get('view')==='slide'?'slide':'trio';
@@ -56,7 +58,8 @@ const groupLabel=()=>cap()?'LongCat-Image':'FLUX.2-klein-4B';
 function keepState(){
   if(!/^https?:/.test(location.protocol)) return;
   const q=new URLSearchParams({pair,case:task.id,metric,view:mode});
-  history.replaceState(null,'','?'+q+location.hash);
+  const hash=location.hash==='#process'&&!cap()?'#examples':location.hash;
+  history.replaceState(null,'','?'+q+hash);
 }
 function selectPair(p){
   pair=p;
@@ -106,8 +109,17 @@ function intermediate(){
   const link=asset.code?'<a class="textlink" href="'+asset.code+'" target="_blank" rel="noopener">'+icon('code',15)+code+'</a>':'';
   return picture(asset,label,'<strong>'+desc+'</strong>'+link);
 }
+function splitViewer(left,right,leftName,rightName){
+  return `<div class="slider">
+    <img src="${right}" alt="${rightName}">
+    <img class="left" src="${left}" alt="${leftName}">
+    <span class="label">${leftName}</span><span class="label accent">${rightName}</span>
+    <div class="handle">${icon('switch',20)}</div>
+    <input type="range" min="0" max="100" value="50" aria-label="拖动分割线对比${leftName}和${rightName}">
+  </div>`;
+}
 function slide(first,last){
-  return '<figure><div class="slider"><img alt="'+names[pair[1]]+'" src="'+last.src+'"><img class="left" alt="'+names[pair[0]]+'" src="'+first.src+'"><span class="label">'+names[pair[0]]+'</span><span class="label accent">'+names[pair[1]]+'</span><div class="handle">'+icon('switch',20)+'</div><input type="range" aria-label="拖动分割线对比左右两图" min="0" max="100" value="50"></div><figcaption class="imgcaption"><button class="textlink" data-full="'+first.full+'">左图 · '+number(first)+icon('expand',14)+'</button><span class="muted">拖动分割线对比</span><button class="textlink" data-full="'+last.full+'">右图 · '+number(last)+icon('expand',14)+'</button></figcaption></figure>';
+  return '<figure>'+splitViewer(first.src,last.src,names[pair[0]],names[pair[1]])+'<figcaption class="imgcaption"><button class="textlink" data-full="'+first.full+'">左图 · '+number(first)+icon('expand',14)+'</button><span class="muted">拖动分割线对比</span><button class="textlink" data-full="'+last.full+'">右图 · '+number(last)+icon('expand',14)+'</button></figcaption></figure>';
 }
 function verdict(first,last){
   const change=last.joint-first.joint;
@@ -130,9 +142,8 @@ function gallery(){
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',active(mode,b.dataset.view)));
   $('pictures').classList.toggle('splitmode',mode==='slide');
   $('pictures').innerHTML=mode==='trio'?output(pair[0],false)+intermediate()+output(pair[1],true):slide(a,b);
-  const input=$('pictures').querySelector('input');
-  if(input)input.oninput=()=>input.parentElement.style.setProperty('--x',input.value+'%');
   verdict(a,b);
+  renderProcess();
 }
 function tables(){
   const cols=Object.keys(metrics);
@@ -158,6 +169,7 @@ function tables(){
 }
 function draw(){overview();gallery();tables();keepState()}
 function modal(title,body,image=false){
+  $('modal').classList.remove('frameview','sourceview');
   $('modalTitle').textContent=title;
   $('body').innerHTML=body;
   $('modal').classList.toggle('image',image);
@@ -182,10 +194,10 @@ function details(){
 function choose(){
   modal('选择配对条件','<p>每组固定相同题目、分辨率与随机种子。pp 表示百分点。</p><div class="picks">'+Object.entries(groups).map(([k,v])=>'<button class="pickrow" data-pair="'+k+'" aria-pressed="'+active(pair,k)+'"><span><b>'+k[0]+' → '+k[1]+'　'+v[0]+'</b><small>'+v[1]+'</small></span>'+icon(k===pair?'check':'next',18)+'</button>').join('')+'</div>');
 }
-function enlarge(path){
+function enlarge(path,caption){
   const files={...task.scores,X:task.draft,Y:task.intermediate};
   const tag=Object.keys(files).find(k=>files[k].full===path);
-  const name=names[tag]||(cap()?'去噪中间图':'SVG 渲染图');
+  const name=caption||names[tag]||(cap()?'去噪中间图':'SVG 渲染图');
   modal(title(task)+' · '+name,'<img src="'+path+'" alt="'+name+'"><div class="fullfoot"><span class="meta">'+(files[tag]?.counts?'识别数量 '+number(files[tag]):'中间图')+'</span><a href="'+path+'" download>下载原始 PNG ↓</a></div>',true);
 }
 $('files').onclick=$('download').onclick=downloads;
@@ -195,6 +207,10 @@ $('previous').onclick=()=>advance(-1);
 $('next').onclick=()=>advance(1);
 $('close').onclick=()=>$('modal').close();
 $('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()};
+document.addEventListener('input',event=>{
+  const input=event.target;
+  if(input.matches('.slider input'))input.parentElement.style.setProperty('--x',input.value+'%');
+});
 document.addEventListener('click',event=>{
   const node=event.target.closest('button');
   if(!node)return;
@@ -202,7 +218,7 @@ document.addEventListener('click',event=>{
   if(d.pair)selectPair(d.pair);
   if(d.case)selectCase(d.case);
   if(d.view){mode=d.view;gallery();keepState()}
-  if(d.full)enlarge(d.full);
+  if(d.full)enlarge(d.full,d.caption);
   if(d.focus){selectCase(d.focus);$('examples').scrollIntoView()}
   if(d.metric){metric=d.metric;tables();keepState()}
 });
@@ -214,9 +230,13 @@ function nav(){
   const links=[...document.querySelectorAll('nav a')];
   const atBottom=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-5;
   let index=0;
-  links.forEach((link,i)=>{if(document.querySelector(link.hash).getBoundingClientRect().top<117)index=i});
+  links.forEach((link,i)=>{
+    const target=document.querySelector(link.hash);
+    if(!target.hidden&&target.getBoundingClientRect().top<117)index=i;
+  });
   links.forEach((link,i)=>link.classList.toggle('active',i===(atBottom?links.length-1:index)));
 }
+initProcess();
 draw();
 window.addEventListener('scroll',nav,{passive:true});
 nav();

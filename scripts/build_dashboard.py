@@ -21,7 +21,9 @@ ARMS = {
 }
 DOWNLOADS = ("cases.json", "comparison.csv", "review_comparison.csv", "runs.csv", "sensitivity.csv")
 SCORE_KEYS = ("counts", "note", "count", "position", "photo", "joint", "strict")
-HISTORY_KEYS = ("round", "action", "applied_edit_step", "applied_reentry_step", "code_ok")
+DECISION_KEYS = ("action", "diagnosis", "code_plan", "eps_mode", "sde_steps", "eta", "sde_region")
+HISTORY_KEYS = DECISION_KEYS + ("round", "applied_edit_step", "applied_reentry_step", "code_ok",
+                               "mask_frac", "applied_edit_sigma", "applied_reentry_sigma")
 
 
 def require(condition, message):
@@ -33,12 +35,12 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def picture(out, source, name, expected=None, code=None):
+def picture(out, source, name, expected=None, code=None, size=1024):
     """Keep the original for download. Verify the RGB hash used during scoring."""
     stem = "assets/" + name
     paths = {"src": stem + ".webp", "full": stem + ".png"}
     with Image.open(source) as image:
-        require(image.format == "PNG" and image.width == image.height, f"Unexpected image: {source}")
+        require(image.format == "PNG" and image.size == (size, size), f"Unexpected image: {source}")
         rgb = image.convert("RGB")
         if expected is not None:
             digest = hashlib.sha256(str(rgb.size).encode() + rgb.tobytes()).hexdigest()
@@ -51,6 +53,87 @@ def picture(out, source, name, expected=None, code=None):
         paths["code"] = stem + code.suffix + ".txt"
         shutil.copyfile(code, out / paths["code"])
     return paths
+
+
+def mask_asset(out, source, name, fraction):
+    """Serve the small binary PNG unchanged, including its sharp boundaries."""
+    with Image.open(source) as mask:
+        require(mask.format == "PNG" and mask.mode == "L" and mask.size == (1024, 1024),
+                f"Unexpected edit mask: {source}")
+        pixels = mask.histogram()
+        require(not any(pixels[1:255]) and 0 < fraction == round(pixels[255] / (1024 * 1024), 5),
+                f"Invalid mask or coverage: {source}")
+    path = f"assets/{name}.png"
+    shutil.copyfile(source, out / path)
+    return dict(src=path, full=path)
+
+
+def filmstrip(out, cap, trace, rows):
+    """Pair each VLM decision with exactly the PNGs it saw, including the final view."""
+    cid = cap.name
+    total, snapshots = trace["steps"], trace["film_steps"]
+    require(trace["strategy"] == "filmstrip" and total == 50 and snapshots == [15, 25, 34, 42],
+            f"{cid}: unexpected sampling schedule")
+    # Only the listed fields below are public. The raw request text stays out of the site.
+    calls = [read(p)["output"] for p in sorted((cap.parent.parent / "decisions" / cid).glob("*.json"))]
+    require(len(calls) == trace["tel"]["vlm_calls"], f"{cid}: VLM call count mismatch")
+    history, drafts = [], []
+    start, nfe = 0, total
+    for n, raw in enumerate(trace["history"], 1):
+        label = f"{cid}/round{n}"
+        decision = read(cap / f"round{n}_decision.json")
+        require(raw["round"] == n and calls and calls.pop(0) == decision
+                and all(decision[k] == raw[k] for k in DECISION_KEYS)
+                and decision["edit_step"] == raw["raw_edit_step"]
+                and decision["reentry_step"] == raw["raw_reentry_step"],
+                f"{label}: inconsistent VLM decision")
+        entry = {k: raw.get(k) for k in HISTORY_KEYS}
+        history.append(entry)
+        # After re-entry, the sampler captures only snapshots strictly after that step.
+        steps = [s for s in snapshots if s > start] + [total]
+        sources = {s: cap / f"film_r{n}_step{s:02d}.png" for s in steps}
+        require(set(cap.glob(f"film_r{n}_step*.png")) == set(sources.values()),
+                f"{label}: missing or unexpected preview")
+        entry["frames"] = []
+        for step, source in sources.items():
+            # Preserve the existing unedited gallery preview URL without copying step 42 twice.
+            name = f"{cid}-preview" if not trace["edits"] and step == 42 else f"{cid}-r{n}-step{step}"
+            entry["frames"].append(dict(step=step, **picture(out, source, name, size=512)))
+        last = cap / ("plain.png" if n == 1 else f"round{n-1}_final.png")
+        with Image.open(last) as image, Image.open(sources[total]) as preview:
+            require(image.resize(preview.size, Image.Resampling.LANCZOS).tobytes() == preview.tobytes(),
+                    f"{label}: final preview mismatch")
+        if raw["action"] == "ACCEPT_AND_FINISH":
+            require(not raw["code"] and not raw["code_ok"] and n == len(trace["history"]),
+                    f"{label}: invalid acceptance")
+            continue
+        step, start = entry["applied_edit_step"], entry["applied_reentry_step"]
+        require(raw["action"] == "EDIT" and raw["code_ok"] is True and step in steps[:-1]
+                and 0 < start <= step and 0 < entry["applied_edit_sigma"] <= entry["applied_reentry_sigma"] <= 1,
+                f"{label}: invalid edit controls")
+        nfe += total - start
+        script = cap / f"round{n}_edit_image.py"
+        code = script.read_text(encoding="utf-8")
+        # A failed first proposal can be replaced by a second VLM response (c03).
+        repaired = decision["code"].rstrip() != code.rstrip()
+        if repaired:
+            require(calls and calls.pop(0)["fixed_code"].rstrip() == code.rstrip(),
+                    f"{label}: missing corrected code")
+        require(code.strip() and code.rstrip() == raw["code"].rstrip(), f"{label}: executed code mismatch")
+        entry.update(python=code, code_repaired=repaired,
+                     draft=picture(out, cap / f"round{n}_draft.png", f"{cid}-edit-{n}", code=script),
+                     mask=mask_asset(out, cap / f"round{n}_mask.png", f"{cid}-mask-{n}", entry["mask_frac"]))
+        drafts.append(entry["draft"])
+    require(history and not calls and trace["edits"] == len(drafts) and trace["nfe"] == nfe,
+            f"{cid}: inconsistent edit trace")
+    if not drafts:
+        require(rows["E"]["sha256"] == rows["F"]["sha256"], f"{cid}: changed without editing")
+        drafts.append(next(f for f in history[0]["frames"] if f["step"] == 42))
+    else:
+        with Image.open(cap / f"round{len(drafts)}_final.png") as last, Image.open(cap / "final.png") as final:
+            require(last.tobytes() == final.tobytes(), f"{cid}: final edit does not match scored image")
+    return dict(edits=trace["edits"], nfe=nfe, steps=total, vlm_calls=trace["tel"]["vlm_calls"],
+                history=history, intermediates=drafts)
 
 
 def build_case(out, case, rows):
@@ -89,21 +172,8 @@ def build_case(out, case, rows):
             f"{cid}: mismatched draft")
     item["draft"] = picture(out, g / "draft.png", f"{cid}-draft", code=g / "draft.svg")
     item["colorPrompt"] = color["i2i_prompt"]
-    history = [{k: r.get(k) for k in HISTORY_KEYS} for r in trace["history"]]
-    edits = [r for r in history if r["code_ok"]]
-    require(trace["edits"] == len(edits) and trace["nfe"] == trace["steps"] +
-            sum(trace["steps"] - r["applied_reentry_step"] for r in edits), f"{cid}: inconsistent edit trace")
-    frames = []
-    for edit in edits:
-        n = int(edit["round"])
-        frames.append(picture(out, cap / f"round{n}_draft.png", f"{cid}-edit-{n}",
-                              code=cap / f"round{n}_edit_image.py"))
-    if not edits:
-        require(rows["E"]["sha256"] == rows["F"]["sha256"], f"{cid}: changed without editing")
-        frames.append(picture(out, cap / "film_r1_step42.png", f"{cid}-preview"))
-    item["cap"] = dict(edits=len(edits), nfe=trace["nfe"], steps=trace["steps"],
-                       history=history, intermediates=frames)
-    item["intermediate"] = frames[-1]
+    item["cap"] = filmstrip(out, cap, trace, rows)
+    item["intermediate"] = item["cap"]["intermediates"][-1]
     return item
 
 
