@@ -1,0 +1,2210 @@
+[
+  {
+    "scene": "V01",
+    "seed": 42,
+    "arm": "B",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-42-B.png",
+    "guide": "data/guides/V01-B.png",
+    "elapsed": 5.152519749477506,
+    "guideTime": 0.004879980348050594,
+    "scores": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "右上仅光斑，黄锥双影且镜内重复"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "右上只有墙面亮斑，黄锥双影，镜内截底且多一黄锥"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "右上只有光斑，黄锥双影且镜中重复"
+      }
+    ],
+    "sha256": "9c4f40f31ac903074eb1031adfd3f9f13b56456b5193a795d5af551480947e43"
+  },
+  {
+    "scene": "V01",
+    "seed": 42,
+    "arm": "S",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-42-S.png",
+    "guide": "data/guides/V01-S.png",
+    "elapsed": 4.858668082393706,
+    "guideTime": 0.002976704388856888,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "左侧长影出画，蓝锥映出两份"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥投影越过左边缘，镜中蓝锥重复且截底"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "右上仅见亮点，蓝影出框且镜中蓝锥重复"
+      }
+    ],
+    "sha256": "80c6bbf13999e21139dcb2c780c510ed6b9cf8559c2882e4f8c626428050877f"
+  },
+  {
+    "scene": "V01",
+    "seed": 42,
+    "arm": "M",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-42-M.png",
+    "guide": "data/guides/V01-M.png",
+    "elapsed": 4.865266564302146,
+    "guideTime": 0.0030064135789871216,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "小锥影子近乎不可见，蓝锥倒影被挡"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "赭锥仅有极短的底沿暗影，蓝锥镜像被截断遮挡"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "两影完整向左前，蓝锥镜像底部截断"
+      }
+    ],
+    "sha256": "cfcd011c382ef48138e5fc5960057c0270666874f21de4a7d3fb331ed18da2d2"
+  },
+  {
+    "scene": "V01",
+    "seed": 42,
+    "arm": "SM",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-42-SM.png",
+    "guide": "data/guides/V01-SM.png",
+    "elapsed": 5.1478533782064915,
+    "guideTime": 0.005796458572149277,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "长影出框，两倒影底部被挡"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝影伸出左侧，镜中两锥都被下框切掉底部"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝影出左框，镜框切掉两锥底部"
+      }
+    ],
+    "sha256": "1b52c5fcdb8650d8a92e6829a30ea9d089ce8ba0dff429e6518323f079388817"
+  },
+  {
+    "scene": "V01",
+    "seed": 42,
+    "arm": "C",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-42-C.png",
+    "guide": "data/guides/V01-C.png",
+    "elapsed": 4.926812021061778,
+    "guideTime": 0.003201673738658428,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥影子出框，额外黄尖出现在镜里"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝影越过左边，镜中多出赭色锥尖"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥影越出左侧，镜中多一截黄锥"
+      }
+    ],
+    "sha256": "cee41d11375b993fbc501b0e4fa3d6c9ece1e69c959c652ac776e535b9661ec7"
+  },
+  {
+    "scene": "V01",
+    "seed": 42,
+    "arm": "GS",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-42-GS.png",
+    "guide": "data/guides/V01-GS.png",
+    "elapsed": 4.936060416512191,
+    "guideTime": 0.003626033663749695,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥影尖不清且倒影过大被实物挡住"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝影末端贴左边难辨，镜中蓝锥较实体更高且底部被挡"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥影未见完整末端，蓝锥镜像底部被挡"
+      }
+    ],
+    "sha256": "ebd086666a7760621c62c0e3619f634892d99c8c2237a519e0966dc9330f92a8"
+  },
+  {
+    "scene": "V01",
+    "seed": 137,
+    "arm": "B",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-137-B.png",
+    "guide": "data/guides/V01-B.png",
+    "elapsed": 4.911068112589419,
+    "guideTime": 0.0025535551831126213,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥投影出画，镜内有两个蓝锥"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝影越界且分叉，镜中重复蓝锥并截底"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥双影且出框，镜中两蓝锥截底"
+      }
+    ],
+    "sha256": "86e930fa5a2c494b29742ff7fbb592e5462a0ad6f1050ebe55297c99cf7a2de0"
+  },
+  {
+    "scene": "V01",
+    "seed": 137,
+    "arm": "S",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-137-S.png",
+    "guide": "data/guides/V01-S.png",
+    "elapsed": 4.868745688349009,
+    "guideTime": 0.002997593954205513,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥投影分叉，左侧两个蓝色倒影"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥多道投影，镜内多一个蓝锥且截断"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥影分叉，镜中有两蓝锥"
+      }
+    ],
+    "sha256": "a579500a2a838ddd58b428931b26624664d4c48994a63361419d2b76ecb016ef"
+  },
+  {
+    "scene": "V01",
+    "seed": 137,
+    "arm": "M",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-137-M.png",
+    "guide": "data/guides/V01-M.png",
+    "elapsed": 4.907734494656324,
+    "guideTime": 0.0032213442027568817,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝色投影出画，左侧倒影被镜框截断"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥双影出框，蓝锥镜像左侧被裁掉"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥影出框，蓝锥镜像被左边框裁掉"
+      }
+    ],
+    "sha256": "3c09f939028ac76af345d70c407e54ec2dd97b1fdeb887b385a86072ea1a30db"
+  },
+  {
+    "scene": "V01",
+    "seed": 137,
+    "arm": "SM",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-137-SM.png",
+    "guide": "data/guides/V01-SM.png",
+    "elapsed": 4.795768543146551,
+    "guideTime": 0.0034032324329018593,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥投影超出左框，镜内左边多蓝锥"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥影分叉，镜内左侧多了蓝锥"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝锥影有两道轮廓，镜左多一蓝锥"
+      }
+    ],
+    "sha256": "fc3816b2076358e3f303e308725b2049ed33276d601f81f94b87e83c9dd8a630"
+  },
+  {
+    "scene": "V01",
+    "seed": 137,
+    "arm": "C",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-137-C.png",
+    "guide": "data/guides/V01-C.png",
+    "elapsed": 5.018825290724635,
+    "guideTime": 0.003062974661588669,
+    "scores": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "右上两处亮灯，影子出画，蓝锥倒影成平顶"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "右侧两灯，蓝影越界，镜中两锥变成平顶"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "右侧另有发光圆灯，蓝影出框，镜中锥顶变平"
+      }
+    ],
+    "sha256": "631f4259ed34109e1e7be1f60a559d3a0a5b238f496bca303f3a087a53254ed8"
+  },
+  {
+    "scene": "V01",
+    "seed": 137,
+    "arm": "GS",
+    "prompt": "A photorealistic wide shot in a ceramics studio, viewed from slightly above. On a broad, flat, matte pale grey clay worktop stand exactly two objects: a tall cobalt porcelain cone and a short ochre porcelain cone. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V01-137-GS.png",
+    "guide": "data/guides/V01-GS.png",
+    "elapsed": 4.933471196331084,
+    "guideTime": 0.004884440451860428,
+    "scores": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "倒影颜色形状匹配，柔和影子分别向左"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "右上单灯，两影向左前渐淡，镜内两锥完整对应"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "蓝锥影末端不清，镜中两锥完整"
+      }
+    ],
+    "sha256": "ffd38d69a71a11de12b0b71d410d153e17effea9c3498cfe073ac42991c25a5d"
+  },
+  {
+    "scene": "V02",
+    "seed": 42,
+    "arm": "B",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-42-B.png",
+    "guide": "data/guides/V02-B.png",
+    "elapsed": 4.8881956692785025,
+    "guideTime": 0.0029207244515419006,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "黄塔双影且镜中红色重复，缺黄色"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "黄碑投影分叉，镜内两红一青缺黄色"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "右上仅见亮点，黄碑双影且镜中缺黄多红"
+      }
+    ],
+    "sha256": "bbd612444b135c88d79fae9fa03287568a81f082ff5876a6a23fed61d887d7e2"
+  },
+  {
+    "scene": "V02",
+    "seed": 42,
+    "arm": "S",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-42-S.png",
+    "guide": "data/guides/V02-S.png",
+    "elapsed": 4.914637015201151,
+    "guideTime": 0.003766153007745743,
+    "scores": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "镜子中漏掉中间的青绿色方尖碑"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "右上有独立亮点，三影向左，镜中少了青碑"
+      },
+      {
+        "scores": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "note": "右上仅亮点，三影向左，镜中缺青碑"
+      }
+    ],
+    "sha256": "d683ac57fb8c3db47a7aa4db4c51f47176a0cbb8e334548b1963b5cedb211215"
+  },
+  {
+    "scene": "V02",
+    "seed": 42,
+    "arm": "M",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-42-M.png",
+    "guide": "data/guides/V02-M.png",
+    "elapsed": 4.888274029828608,
+    "guideTime": 0.004480982199311256,
+    "scores": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "黄塔有两支影子，倒影完整"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "黄碑一影偏右另有淡影偏左，镜内三碑完整"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "note": "右上仅见光点，黄碑影分叉，镜像齐"
+      }
+    ],
+    "sha256": "6e78a4613aa1e4f7fd2e8cdca0460f02042cb48c1344e984a52025112fe304c7"
+  },
+  {
+    "scene": "V02",
+    "seed": 42,
+    "arm": "SM",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-42-SM.png",
+    "guide": "data/guides/V02-SM.png",
+    "elapsed": 4.951696256175637,
+    "guideTime": 0.004321723245084286,
+    "scores": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "红和青绿塔的影子出现分支，三倒影可辨"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "红碑投影中有较短的深色尖影，三碑镜像完整"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "红碑旁深浅两道影，镜像齐"
+      }
+    ],
+    "sha256": "b61c80a23e10e5c4b684157bb7169943e2d3559bd09afcdbf85d91443d3e1195"
+  },
+  {
+    "scene": "V02",
+    "seed": 42,
+    "arm": "C",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-42-C.png",
+    "guide": "data/guides/V02-C.png",
+    "elapsed": 4.860841489396989,
+    "guideTime": 0.004530102014541626,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "方形投影不配尖顶，镜里变平顶方柱"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "红青两碑有深浅两道投影，镜内尖顶全变平顶"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "右上仅光斑，红青影有双层轮廓，镜里尖顶变平顶"
+      }
+    ],
+    "sha256": "53a19bf965621f36e81d0acfd98fea7f619ea682e359f4df87db4704fe37a990"
+  },
+  {
+    "scene": "V02",
+    "seed": 42,
+    "arm": "GS",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-42-GS.png",
+    "guide": "data/guides/V02-GS.png",
+    "elapsed": 4.892899796366692,
+    "guideTime": 0.004875010810792446,
+    "scores": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "三座方尖碑反射完整，红绿投影各有两支"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "青碑有两道分向左侧和左前的影子，三色镜像齐全"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "青碑旁出现两道影子，三碑镜像齐"
+      }
+    ],
+    "sha256": "df3404301f43eadb1de508d43f45d07a634bfd4c4059181ce490fcefb0b9b934"
+  },
+  {
+    "scene": "V02",
+    "seed": 137,
+    "arm": "B",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-137-B.png",
+    "guide": "data/guides/V02-B.png",
+    "elapsed": 4.872218066826463,
+    "guideTime": 0.0033243540674448013,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "黄色塔有双向投影，镜内左侧多红塔"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "黄碑有两个方向投影，镜内多红碑且青碑仅露尖顶"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "金碑影向两侧分开，镜中多红碑且截底"
+      }
+    ],
+    "sha256": "24a5fc24126d849eee5e71597c654eb1fb7ec6dc313e04a5ad926046328d7de8"
+  },
+  {
+    "scene": "V02",
+    "seed": 137,
+    "arm": "S",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-137-S.png",
+    "guide": "data/guides/V02-S.png",
+    "elapsed": 4.895326926372945,
+    "guideTime": 0.0037042023614048958,
+    "scores": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "红塔投影出框，镜里红塔重复其余缺失"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "台前多一根长杆，红影出框，镜内缺黄碑且截底"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "台面有额外长条，红影出框且镜里缺黄碑"
+      }
+    ],
+    "sha256": "b869edc48eaca321cb28aa5e8e6e013142bfc48a4f07a0afc0e5b7b26128f309"
+  },
+  {
+    "scene": "V02",
+    "seed": 137,
+    "arm": "M",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-137-M.png",
+    "guide": "data/guides/V02-M.png",
+    "elapsed": 4.897369314916432,
+    "guideTime": 0.00380124244838953,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "黄塔明显双影，镜里左侧多红塔"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "黄碑投影分叉，镜子最左侧多一段红碑"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "金碑两道影子分离，镜子左侧额外红碑"
+      }
+    ],
+    "sha256": "2a7210b11756ad7adcc43e1f818b9fa3c516c7c1010ada65c2b6e77a6f8a344f"
+  },
+  {
+    "scene": "V02",
+    "seed": 137,
+    "arm": "SM",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-137-SM.png",
+    "guide": "data/guides/V02-SM.png",
+    "elapsed": 4.900621038861573,
+    "guideTime": 0.004944980144500732,
+    "scores": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "三件颜色形状与镜像一致，影子朝左且能看到端点"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "红青碑有明显重影，镜内三色尖碑均完整"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "红青碑影分层明显，镜中金碑相对高度失真"
+      }
+    ],
+    "sha256": "b9288e78ec8e3670abe74b4a41ce10079192ab640a51f53ba771af3365242a71"
+  },
+  {
+    "scene": "V02",
+    "seed": 137,
+    "arm": "C",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-137-C.png",
+    "guide": "data/guides/V02-C.png",
+    "elapsed": 4.963542418554425,
+    "guideTime": 0.004323342815041542,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "红影出画，镜中的尖顶塔变成立方柱"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "红影越左框，三碑在镜内全部变成平顶"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "红碑影出左框，镜中三座都变成平顶"
+      }
+    ],
+    "sha256": "5ceb94185f4487709d29175f7891269ee27e8d1624aee7be2390478e0d8d2066"
+  },
+  {
+    "scene": "V02",
+    "seed": 137,
+    "arm": "GS",
+    "prompt": "A photorealistic wide shot in a museum model gallery, viewed from slightly above. On a broad, flat, matte warm ivory exhibit plinth stand exactly three objects: a red model obelisk and a shorter teal model obelisk, plus a golden yellow model obelisk. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the right side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V02-137-GS.png",
+    "guide": "data/guides/V02-GS.png",
+    "elapsed": 4.780362551100552,
+    "guideTime": 0.006545637734234333,
+    "scores": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "note": "可见两处亮灯，红塔投影出画，倒影对应"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "note": "右上可见两灯，红影超左框，三碑镜像完整"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "note": "右侧有两盏亮灯，红影出左框，三碑镜像齐"
+      }
+    ],
+    "sha256": "a0ab28b217c0d156404d3a365c0440a2ca8aa1c1731db26b894a5abd086c8775"
+  },
+  {
+    "scene": "V03",
+    "seed": 42,
+    "arm": "B",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-42-B.png",
+    "guide": "data/guides/V03-B.png",
+    "elapsed": 5.196391767822206,
+    "guideTime": 0.003392883576452732,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "镜内多顶帽，投影向两边分叉"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "紫帽两边都有影子，镜内重复且截断帽檐"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "紫绿帽两侧都有影子，镜中多帽且截底"
+      }
+    ],
+    "sha256": "954cc2586931f0f91c023588879d9449651c4c468ac100867f312bf053c2219e"
+  },
+  {
+    "scene": "V03",
+    "seed": 42,
+    "arm": "S",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-42-S.png",
+    "guide": "data/guides/V03-S.png",
+    "elapsed": 4.830854156985879,
+    "guideTime": 0.0040897224098443985,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "左帽投影在台面边缘消失，镜内帽子过多"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "紫帽影被台边截断，镜中帽子重复且截底"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "紫帽影在架沿截断，镜中多帽且帽檐不全"
+      }
+    ],
+    "sha256": "c035abf77668b204144c91f0edd284696bae51fe9d34892daf123dc2bdb7dfb6"
+  },
+  {
+    "scene": "V03",
+    "seed": 42,
+    "arm": "M",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-42-M.png",
+    "guide": "data/guides/V03-M.png",
+    "elapsed": 4.891503520309925,
+    "guideTime": 0.004422700963914394,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "紫帽影子被台面边缘截断，镜内三帽可见"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "紫帽影子被台边切断，镜内绿帽后多出橙色帽尖"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "紫帽影被台沿截断，镜里额外出现倒立锥影"
+      }
+    ],
+    "sha256": "3fe998940aad0661ae61f01c973fdba09733a13dc6a43ec48c3b019297c7f844"
+  },
+  {
+    "scene": "V03",
+    "seed": 42,
+    "arm": "SM",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-42-SM.png",
+    "guide": "data/guides/V03-SM.png",
+    "elapsed": 6.496552994474769,
+    "guideTime": 0.00498639140278101,
+    "scores": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "三顶尖帽的影子和镜像一一对应"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "紫帽影子向前分叉，三帽在镜内完整可见"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "紫帽下重影，镜中三帽完整"
+      }
+    ],
+    "sha256": "6a4f2d53544d76f657b0f2a20c7bef4da05a557ac1908c8d4c89dbece0f71fa3"
+  },
+  {
+    "scene": "V03",
+    "seed": 42,
+    "arm": "C",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-42-C.png",
+    "guide": "data/guides/V03-C.png",
+    "elapsed": 4.887299835681915,
+    "guideTime": 0.004642650485038757,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "影子呈方柱且出画，紫橙帽映成柱子"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "橙帽影出右框，镜中紫橙两帽变成柱状"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "橙帽影出框，紫橙镜像呈柱状"
+      }
+    ],
+    "sha256": "f68718abdea95d5f7bd77990208920b3a6cf40d030f603c102f793faa6e244bc"
+  },
+  {
+    "scene": "V03",
+    "seed": 42,
+    "arm": "GS",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-42-GS.png",
+    "guide": "data/guides/V03-GS.png",
+    "elapsed": 6.073961133137345,
+    "guideTime": 0.006122038699686527,
+    "scores": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "三个镜像完整，橙帽影尖超出右边缘"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "镜内三色帽形完整，橙帽投影延伸到右边未见末端"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "三顶帽镜像齐全，橙帽影末端越过右边界"
+      }
+    ],
+    "sha256": "cac24e9fa8f4f7ad3c2d3c4ccd3d0930ce45c1cb8331c0558ddf4da8ac80b446"
+  },
+  {
+    "scene": "V03",
+    "seed": 137,
+    "arm": "B",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-137-B.png",
+    "guide": "data/guides/V03-B.png",
+    "elapsed": 4.936123346909881,
+    "guideTime": 0.0030590947717428207,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "中间帽有两个方向的影，镜中只有帽尖"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "橙帽投影不明，三帽镜像底部全被切掉"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "绿帽双影且橙帽影不明，镜像都被截底"
+      }
+    ],
+    "sha256": "1c74697720b7c0c6d73dda9e6eb00a43aff62104a8d3df25cce86de15ea30f86"
+  },
+  {
+    "scene": "V03",
+    "seed": 137,
+    "arm": "S",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-137-S.png",
+    "guide": "data/guides/V03-S.png",
+    "elapsed": 4.895462083630264,
+    "guideTime": 0.004102171398699284,
+    "scores": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "右影浅但可见，镜内仅帽尖"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "三影均向右且可辨，镜中只见帽尖"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "三帽向右投影，镜中只见帽尖"
+      }
+    ],
+    "sha256": "238b7a44221cab57ee4a0d5c955e40e1336c95b8b09590b5cd66f65f2078f154"
+  },
+  {
+    "scene": "V03",
+    "seed": 137,
+    "arm": "M",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-137-M.png",
+    "guide": "data/guides/V03-M.png",
+    "elapsed": 4.864058181643486,
+    "guideTime": 0.004206043668091297,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "右影可辨，镜内帽子重复且不完整"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "绿帽影伸到橙帽底下末端难辨，镜内帽尖重复混色"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "绿帽影末端被橙帽挡住，镜中多帽且串色"
+      }
+    ],
+    "sha256": "23709c811cc7a26c3d50a66ae0deea5b2bc4770f2718c652c48d43611a99294c"
+  },
+  {
+    "scene": "V03",
+    "seed": 137,
+    "arm": "SM",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-137-SM.png",
+    "guide": "data/guides/V03-SM.png",
+    "elapsed": 4.922782901674509,
+    "guideTime": 0.0047499509528279305,
+    "scores": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "每件有右向影，镜内多出悬空帽子"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "三影在帽檐右方可辨，镜中紫帽叠在绿帽上且另有帽尖"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "绿帽影末端不清，镜里紫帽悬空且重复"
+      }
+    ],
+    "sha256": "28398eb52a5ce86ba39faa959d5aec8969d3a173db1e6bb04d5f541e9f0b41be"
+  },
+  {
+    "scene": "V03",
+    "seed": 137,
+    "arm": "C",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-137-C.png",
+    "guide": "data/guides/V03-C.png",
+    "elapsed": 4.7856853771954775,
+    "guideTime": 0.0045743416994810104,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "镜中多出帽尖，紫色与橙色帽子的投影不完整"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "橙帽缺明确投影，镜内帽尖重复且截底"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "绿帽双影且橙帽影不清，镜里出现五个帽尖"
+      }
+    ],
+    "sha256": "344346e9fbaa7fdf695a9c63f2c0b2e1e8e9212a6ab773d9ee804ba4fc3b6c2b"
+  },
+  {
+    "scene": "V03",
+    "seed": 137,
+    "arm": "GS",
+    "prompt": "A photorealistic wide shot in a milliner’s shop, looking slightly down at the window display from inside. On a broad, flat, matte cream display shelf stand exactly three objects: a plum felt hat with a pointed crown and a moss green felt hat with a pointed crown, plus a burnt orange felt hat with a pointed crown. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V03-137-GS.png",
+    "guide": "data/guides/V03-GS.png",
+    "elapsed": 4.828764135017991,
+    "guideTime": 0.007946585305035114,
+    "scores": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "三顶帽子向右投影，镜中额外一排帽子"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "三帽影子朝右，镜内另有一组帽子且近处帽子截底"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "三道向右投影可辨，镜下方多出数个帽尖"
+      }
+    ],
+    "sha256": "38209f07a2d40c29cc399c2b8bed5621ca4a6ee08162272833f48ccb47b17e6f"
+  },
+  {
+    "scene": "V04",
+    "seed": 42,
+    "arm": "B",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-42-B.png",
+    "guide": "data/guides/V04-B.png",
+    "elapsed": 4.944332166574895,
+    "guideTime": 0.002722575329244137,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "投影在桌沿截断，镜里红塔被实体遮挡"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "红塔影至桌沿被截断，红塔镜像被实体挡住"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "红塔影延至桌沿被截，红塔镜像被挡"
+      }
+    ],
+    "sha256": "f02713ab0474b63a8590368f3fdd1c80746ee7d0828fbf3a5e54edd7252acce8"
+  },
+  {
+    "scene": "V04",
+    "seed": 42,
+    "arm": "S",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-42-S.png",
+    "guide": "data/guides/V04-S.png",
+    "elapsed": 4.902201818302274,
+    "guideTime": 0.003378612920641899,
+    "scores": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "前景塔数量异常，左侧投影混杂且镜内对应错误"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "多一座红塔且两红塔共影，镜中红塔缺失"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "多一座红塔且影子合并，镜中缺红塔"
+      }
+    ],
+    "sha256": "d7d61c6ed064caed6d809701de8da5ac56d717f4f5688a9228e73d163a143568"
+  },
+  {
+    "scene": "V04",
+    "seed": 42,
+    "arm": "M",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-42-M.png",
+    "guide": "data/guides/V04-M.png",
+    "elapsed": 4.883920607157052,
+    "guideTime": 0.003389953635632992,
+    "scores": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "镜里红塔立在额外木块上，镜像高度不符"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "双塔投影分别朝右前，镜中红塔多出大木座"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "两塔影向右完整，镜中红塔下多了木块"
+      }
+    ],
+    "sha256": "931f7d312b8ce146d4a1bb124f6f666c936fe06aa0948ebeb8294ea3b0244427"
+  },
+  {
+    "scene": "V04",
+    "seed": 42,
+    "arm": "SM",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-42-SM.png",
+    "guide": "data/guides/V04-SM.png",
+    "elapsed": 4.862125279381871,
+    "guideTime": 0.0037040729075670242,
+    "scores": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "两塔影子朝右，镜里多出塔"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝塔有两层投影，镜中木塔重复"
+      },
+      {
+        "scores": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "note": "左上仅见镜面亮斑，镜中多出蓝塔"
+      }
+    ],
+    "sha256": "6d772353679661916ae5ff908584eeaff41aa20ff5b350c4055190b243ca6de4"
+  },
+  {
+    "scene": "V04",
+    "seed": 42,
+    "arm": "C",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-42-C.png",
+    "guide": "data/guides/V04-C.png",
+    "elapsed": 4.896037405356765,
+    "guideTime": 0.0038956226781010628,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "两投影向右渐淡，镜内出现四座塔"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "红塔投影边缘分层，镜内两组木塔"
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "note": "只见镜面亮斑，红塔影重叠且镜中多塔"
+      }
+    ],
+    "sha256": "5fcd990c59e81f1cd42b8613abb1534724f597a4b0affe19fbb864cd7c67fb9f"
+  },
+  {
+    "scene": "V04",
+    "seed": 42,
+    "arm": "GS",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-42-GS.png",
+    "guide": "data/guides/V04-GS.png",
+    "elapsed": 4.895875624381006,
+    "guideTime": 0.004442881792783737,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "两影向右，镜中多出蓝塔及木块"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝塔有重影，镜中多出蓝塔且红塔下多出木块"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝塔影重叠，镜中多蓝塔及垫块"
+      }
+    ],
+    "sha256": "a2ae1da410e84e155d87bb532a04e30925c12ab0b790faec664835bff16fc777"
+  },
+  {
+    "scene": "V04",
+    "seed": 137,
+    "arm": "B",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-137-B.png",
+    "guide": "data/guides/V04-B.png",
+    "elapsed": 4.7778679290786386,
+    "guideTime": 0.0025710454210639,
+    "scores": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "向右投影清楚，镜内两塔底部被挡"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝塔左右两道投影，镜内多一红塔且底被截断"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "note": "蓝塔两侧都有明显影子，镜底截断且左侧多红尖"
+      }
+    ],
+    "sha256": "f14a2185c4376c4f2b89f0de36dbac8f28bf981aaf38d8473ac5261d328b42d4"
+  },
+  {
+    "scene": "V04",
+    "seed": 137,
+    "arm": "S",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-137-S.png",
+    "guide": "data/guides/V04-S.png",
+    "elapsed": 4.900467694737017,
+    "guideTime": 0.0033105136826634407,
+    "scores": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "右投影完整，两塔的镜中底部均被框遮挡"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "双塔投影右向完整，镜内塔底被下框截掉"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "两影完整，镜中两木塔底部被框截断"
+      }
+    ],
+    "sha256": "450c0a11ffd8ee6520251c536ae8705b486b542cfef41e6347ac1958dd04b485"
+  },
+  {
+    "scene": "V04",
+    "seed": 137,
+    "arm": "M",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-137-M.png",
+    "guide": "data/guides/V04-M.png",
+    "elapsed": 4.839787329547107,
+    "guideTime": 0.003817962482571602,
+    "scores": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "镜内匹配，红塔投影呈两重"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "双塔镜像完整，红塔深浅两影，蓝塔左右都有影子"
+      },
+      {
+        "scores": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "红塔影长短两层，镜中两塔完整"
+      }
+    ],
+    "sha256": "0cda44610c07fbed1a7d5a7a2dcb087d2f79116b77ce8bf765b7ad04e88d1a6f"
+  },
+  {
+    "scene": "V04",
+    "seed": 137,
+    "arm": "SM",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-137-SM.png",
+    "guide": "data/guides/V04-SM.png",
+    "elapsed": 4.904217212460935,
+    "guideTime": 0.0036427732557058334,
+    "scores": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "两个木塔投影和倒影分别对应"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "左灯双塔，投影向右可见末端，镜中两塔完整"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "两塔直立，影子向右，镜像颜色数目完整"
+      }
+    ],
+    "sha256": "a15fee2ff4a99dca09ec8011964b528ccda03085717ad229f87d826841b23ec8"
+  },
+  {
+    "scene": "V04",
+    "seed": 137,
+    "arm": "C",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-137-C.png",
+    "guide": "data/guides/V04-C.png",
+    "elapsed": 4.851921916007996,
+    "guideTime": 0.003720092587172985,
+    "scores": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "两个木塔及其影子和倒影均完整"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "左上灯，双塔投影向右且末端可见，镜中对应完整"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "两塔向右投影完整且相互分离，镜像齐全"
+      }
+    ],
+    "sha256": "63f9fcb4a7f6539daceb47866de0d96760eb7e54ccc3828a0e1468008fdbfd43"
+  },
+  {
+    "scene": "V04",
+    "seed": 137,
+    "arm": "GS",
+    "prompt": "A photorealistic wide shot in a toy workshop, viewed from slightly above. On a broad, flat, matte light maple workbench stand exactly two objects: a wooden tower with a scarlet spire and a wooden tower with a blue spire. Set them upright, well separated and slightly staggered, with clear space around each base. Behind them is a large planar mirror angled slightly to the camera. The only light source is a tiny bright bulb visible high on the left side of the frame, above all the objects. Keep direct light off the mirror. Show each entire object, its contact with the surface, its complete distinct cast shadow and its full reflection in the mirror, all unobstructed. No text, labels or extra props.",
+    "image": "data/images/V04-137-GS.png",
+    "guide": "data/guides/V04-GS.png",
+    "elapsed": 4.796767171472311,
+    "guideTime": 0.0044867610558867455,
+    "scores": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "judges": [
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "投影向右且两塔倒影完整"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "两塔向右投影均可辨，镜内红蓝塔顶塔底齐全"
+      },
+      {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "左灯清晰，两塔投影朝右，镜里塔顶到底座齐全"
+      }
+    ],
+    "sha256": "4e81c0028a5bd6eca1e584487b94505c2db81a35a9b90cce5541fada7168402d"
+  }
+]
