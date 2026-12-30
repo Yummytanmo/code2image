@@ -38,12 +38,21 @@ const badge=a=>'<span class="tag">'+a+'</span>'+names[a];
 function flags(s,j){
  return '<div class="scores">'+s.map((x,k)=>'<span class="bit '+(x?'pass':'fail')+(j&&j.some(v=>v.scores[k]!==x)?' contested':'')+'">'+fields[k]+(x?' ✓':' ×')+'</span>').join('')+'</div>';
 }
+function preview(path) {
+  return location.protocol === 'file:' ? path : 'preview/'+path.replace(/\.png$/,'.webp');
+}
+document.addEventListener('error',event=>{
+  const target=event.target;
+  if(target instanceof HTMLImageElement && target.dataset.original && target.src.endsWith('.webp')){
+    target.src=target.dataset.original;
+  }
+},true);
 function card(r,n){
  const blind=mode==='blind', title=blind?'样例 '+(n+1):r.arm, s=rating(r,-1), j=r.quality.judges;
  function pic(k){
    const tag={image:'成图',guide:'引导',aux:'外观参考'}[k];
    const i=deck.push({src:r[k],title:[scenes[scene],seed,title,tag].join(' · '),r,k})-1;
-   return '<button data-i="'+i+'" class="media" aria-label="放大'+title+tag+'"><img src="'+r[k]+'" alt="'+title+tag+'"><span>'+tag+'</span></button>';
+   return '<button data-i="'+i+'" class="media" aria-label="放大'+title+tag+'"><img src="'+preview(r[k])+'" data-original="'+r[k]+'" alt="'+title+tag+'"><span>'+tag+'</span></button>';
  }
  const media=mode==='both'?pic('guide')+pic('image'):pic(mode==='guide'?'guide':'image');
  const aux=(!blind&&r.aux)?'<div class="aux">'+pic('aux')+'<span>第二张输入取自上轮纯文本成图</span></div>':'';

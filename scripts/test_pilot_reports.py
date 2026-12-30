@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     page.on('requestfailed',lambda r: errors.append(r.url) if r.failure!='net::ERR_ABORTED' else None)
     for n in [2,3]:
         folder=base/f'round{n}'
-        packaged={str(f.relative_to(folder)) for f in folder.rglob('*') if f.is_file() and f.name!='download.zip'}
+        packaged={str(f.relative_to(folder)) for f in folder.rglob('*') if f.is_file() and f.name!='download.zip' and f.suffix!='.webp'}
         with ZipFile(folder/'download.zip') as z:
             assert set(z.namelist())==packaged
             assert z.testzip() is None
@@ -38,6 +38,8 @@ with sync_playwright() as pw:
                         page.wait_for_function("Array.from(document.querySelectorAll('#gallery img')).every(i=>i.complete&&i.naturalWidth===1024)")
                         seen.update(page.locator('#gallery img').evaluate_all("a=>a.map(i=>i.getAttribute('src'))"))
         assert seen=={f for f in packaged if f.endswith('.png')},len(seen)
+        previews = {str(f.relative_to(folder/'preview').with_suffix('.png')) for f in (folder/'preview').rglob('*.webp')}
+        assert previews==seen, 'A preview is missing'
         page.locator('.media').first.click()
         title=page.inner_text('#current')
         page.keyboard.press('ArrowRight')
@@ -69,4 +71,22 @@ with sync_playwright() as pw:
         page.set_viewport_size(dict(width=1420,height=950))
         assert not errors,errors
         print(f'Round {n} passed: {len(seen)} images, links, archive, interactions, desktop and mobile.')
+    from functools import partial
+    from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+    from threading import Thread
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler, directory=base)) as server:
+        Thread(target=server.serve_forever,daemon=True).start()
+        try:
+            for n in [2,3]:
+                page.goto(f'http://127.0.0.1:{server.server_port}/round{n}/')
+                assert page.evaluate('''Array.from(document.querySelectorAll('#gallery img')).every(
+                   im=>im.naturalWidth===640 && im.src.endsWith('.webp'))''')
+                page.locator('.media').first.click()
+                page.wait_for_function("document.querySelector('dialog img').naturalWidth===1024")
+                assert page.locator('dialog img').first.get_attribute('src').endswith('.png')
+                page.keyboard.press('Escape')
+        finally:
+            server.shutdown()
+    assert not errors,errors
+    print("Verified lightweight web cards and unmodified full-size zoom images in both studies.")
     browser.close()

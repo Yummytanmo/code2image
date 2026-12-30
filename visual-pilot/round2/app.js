@@ -58,13 +58,22 @@ function grade(row) {
   if (row.detail) marks.unshift(row.detail);
   return marks.map(m => flags(m.scores,m.judges)).join('');
 }
+function preview(path) {
+  return location.protocol === 'file:' ? path : 'preview/'+path.replace(/\.png$/,'.webp');
+}
+document.addEventListener('error',event=>{
+  const target=event.target;
+  if(target instanceof HTMLImageElement && target.dataset.original && target.src.endsWith('.webp')){
+    target.src=target.dataset.original;
+  }
+},true);
 function card(row) {
   function picture(field) {
     if (!row[field]) return '';
     const caption = !row.seed ? '原始渲染' : field === 'image' ? '成图' : '引导图';
     const title = [titles[scene],row.seed || '共享',row.arm,caption].join(' · ');
     const i = deck.push({title,src:row[field],row,field})-1;
-    return '<button class="media" data-i="'+i+'" aria-label="放大 '+title+'"><img src="'+row[field]+
+    return '<button class="media" data-i="'+i+'" aria-label="放大 '+title+'"><img src="'+preview(row[field])+'" data-original="'+row[field]+
       '" alt="'+title+'" width="1024" height="1024"><span>'+caption+'</span></button>';
   }
   const media = !row.seed ? picture('image') : mode === 'both' ?

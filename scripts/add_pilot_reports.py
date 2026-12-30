@@ -76,6 +76,13 @@ def report(number, target):
         with Image.open(folder/name) as im:
             require(im.format == 'PNG' and im.size == (1024,1024) and im.mode == 'RGB' and not im.info, name)
             im.load()
+            # Only the web gallery uses thumbnails. Full-resolution PNGs stay in the viewer and ZIP.
+            preview = (target/'preview'/name).with_suffix('.webp')
+            preview.parent.mkdir(parents=True, exist_ok=True)
+            im.thumbnail((640,640), Image.Resampling.LANCZOS)
+            im.save(preview, format='WEBP',quality=90,method=4)
+            with Image.open(preview) as check:
+                require(check.size == (640,640) and check.format == 'WEBP', 'Bad thumbnail')
     files = STATIC | assets | {f'{name}.csv' for name in CSV[number]}
     with (folder/'votes.csv').open(encoding='utf-8-sig') as file:
         require(len(list(csv.DictReader(file))) == (504 if number==2 else 192), 'Incorrect vote count')
