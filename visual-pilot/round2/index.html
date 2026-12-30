@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blender 细节能传到镜子里吗？ · 第二轮实验 · Code2Image</title>
+<meta name="description" content="比较 112 张成图和 36 张引导图，查看基础与精细 Blender 建模对投影、镜像、照片感和局部细节的影响。附匿名逐票评分与配对结果。">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header id="top"><nav class="wrap" aria-label="实验导航">
+<a href="../index.html" class="brand"><img src="mark.svg" width="30" height="30" alt="">Code2Image</a>
+<div class="tools rounds"><a href="../index.html">第一轮</a><a href="#top" aria-current="page">第二轮</a><a href="../round3/index.html">第三轮</a></div>
+<a class="primary" href="download.zip" download="code2image-round2.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载离线包</a>
+</nav></header>
+<main class="wrap">
+<section class="intro row">
+<div><div class="kicker">EXPERIMENT 02　 /　 FLUX.2-klein-4B</div>
+<h1>Blender 细节能传到镜子里吗？</h1>
+<p>明确要求细节时，精细建模组的 8 张成图都在实物和倒影里保留了细节。<br>同时满足布局、阴影、完整镜像和照片感的，只有一张木塔图。</p></div>
+<div class="stats"><div><strong>112</strong>生成图像</div><div><strong>36</strong>引导图像</div><div class="focus"><strong>1<small> / 8</small></strong>DF 六项全过</div></div>
+</section>
+<div class="jump"><a href="#compare">成图对照</a><a href="#detail">追加题</a><a href="#df">DF 逐图评分</a><a href="#results">原题</a><a href="#paired">配对分析</a><a href="#method">实验与盲评</a><a href="#downloads">下载评分</a></div>
+<noscript>启用 JavaScript 即可查看全部图片和表格。也可直接下载页末的 CSV 评分表。</noscript>
+<section id="compare" aria-label="逐图对照">
+<div class="panel" id="controls">
+<div class="bar"><div id="scenes" class="pills" role="group" aria-label="场景"></div>
+<div class="tools"><span class="muted">随机种子</span><div id="seeds" class="pills" role="group" aria-label="随机种子"></div></div></div>
+<div class="bar"><div class="tools"><label for="conditions">对照条件</label><select id="conditions"></select></div>
+<div id="modes" class="pills" role="group" aria-label="图像模式"><button data-k="image">成图</button><button data-k="guide">引导图</button><button data-k="both">并排</button></div></div>
+</div>
+<p class="helper" id="help" aria-live="polite"></p>
+<div id="gallery" aria-live="polite"></div>
+<p class="note">点击图片放大，按左右键切换。1 表示通过，0 表示未通过，虚线框标出有分歧的项目。卡片分数均对应成图或直接渲染的原图。</p>
+</section>
+<section id="detail">
+<div class="kicker">FOLLOW-UP</div><h2>写进提示词的细节，镜中也能看见吗？</h2>
+<p>追加题给陶瓷圆锥加底环、给方尖碑加阶梯方座、给毡帽加凸褶、给木塔加出檐。每题的四组使用相同提示词。D 检查所有实物，DM 检查所有对应倒影，细节不清记 0。多出的残像会影响整面镜像 M，即使 DM 通过。</p>
+<div class="panel scroll" tabindex="0" aria-label="追加题及原题细节评分"><table>
+<thead><tr><th>条件</th><th>实物 D</th><th>倒影 DM</th><th>布局 L</th><th>阴影 S</th><th>镜像 M</th><th>照片感 P</th><th>四项 LSMP</th><th>六项全过</th></tr></thead><tbody id="dt"></tbody>
+</table></div>
+<p class="note">每格为通过数 / 8。点击条件名回看本场景。末两行是原题成图的细节复评，未要求这些细节，故不计六项。六项全过是追加的探索性指标。</p>
+<div class="columns">
+<article class="panel"><h3>提示词可以补出实物细节</h3>
+<p>纯文本组 7/8 张画对了实物，镜中却没有一张全部画对。基础 Blender 组只有两张圆锥图补出了底环。缺少目标部件的引导图可能限制模型按文字补画。纯文本组还常把镜子裁掉，取景差异也会影响结果。</p></article>
+<article class="panel"><h3>精细建模保住了对应关系</h3>
+<p>在<button class="link" data-example="V04-42">木塔 · 42</button>中，两座塔和镜里的屋檐都向外挑出。换到<button class="link" data-example="V02-42">方尖碑 · 42</button>，阶梯方座同样保留，镜面上沿却多出红色残像。原题 BF 没有指定部件，仍有 6/8 张两处细节都过，直接保留输入外观也能解释这一现象。</p></article>
+</div>
+</section>
+<section id="df">
+<div class="kicker">DF · ROUND 02</div><h2>精细建模加细节指令，为什么从 8 张降到 1 张？</h2>
+<p>保留第二轮追加题 DF 的原批次评分。D 和 DM 来自第 3 批，LSMP 来自第 5 批。下表按每项三票取多数，单列照片感的三张票。点击场景可查看成图及每份意见。</p>
+<div class="panel scroll" tabindex="0" aria-label="第二轮 DF 各图多数票与照片感分歧"><table>
+<thead><tr><th>场景 · 种子</th><th>实物 D</th><th>倒影 DM</th><th>布局 L</th><th>阴影 S</th><th>镜像 M</th><th>照片感 P</th><th>P 票 A / B / C</th><th>六项全过</th></tr></thead>
+<tbody id="df-rows"></tbody><tfoot id="df-total"></tfoot>
+</table></div>
+<div class="callout"><p><b>8 张细节齐全 → 5 张镜像完整 → 4 张布局和阴影也通过 → 1 张六项全过。</b></p>
+<p>三份评审对照片感的通过数分别为 1、5、1 张。固定细节两项的多数票，分别改用 A、B、C 的整套 LSMP 判断，六项通过数为 1、3、1 张。照片感仍需人评复核。与<a href="../round3/index.html">第三轮</a>对照时，请区分原批次与重新混排的评分，避免将评分波动当作模型变化。</p></div>
+</section>
+<section id="results">
+<div class="kicker">MAIN STUDY</div><h2>原题没有指定部件，基础与精细建模打平</h2>
+<p>四个场景均要求指定物体、单灯、完整投影和对应倒影。每项单独取多数票，四项平均分为 LSMP 等权均值，整图通过要求四项同时通过。最后两行是每场景只渲染一次的输入图。</p>
+<div class="panel scroll" tabindex="0" aria-label="原题及直接渲染结果"><table>
+<thead><tr><th>条件</th><th>布局</th><th>阴影</th><th>镜像</th><th>照片感</th><th>四项平均</th><th>整图通过</th><th>单图中位数</th></tr></thead><tbody id="summary"></tbody>
+</table></div>
+<p class="note">8 张直接渲染的阴影和镜像全部通过，照片感均未通过。分别以两个种子重绘后，16 张中有 12 张获得照片感，12 张同时保住阴影和镜像，8 张四项全过。两档建模在毡帽 42 上都多出帽尖，在木塔 137 上都被判有多余的影子。</p>
+</section>
+<section id="paired">
+<div class="kicker">PAIRED COMPARISONS</div><h2>同场景、同种子的 8 对比较</h2>
+<p>将平面精算 SM 换成基础渲染 BP，四项平均分提高 21.88 个百分点，阴影和镜像同时通过的图片由 1 张增至 6 张。这一步同时改变了光照、材质、遮挡和镜面呈现，无法分离光线追踪的贡献。继续改为精细渲染 BF，8 对图的四项多数票逐项相同。</p>
+<details class="panel fold"><summary>查看全部 13 组配对差分</summary>
+<p>左侧减右侧，胜平负按四项平均分判断。净增以张计。</p>
+<div class="scroll" tabindex="0" aria-label="原题配对差分"><table>
+<thead><tr><th>条件差</th><th>胜 / 平 / 负</th><th>平均分变化（百分点）</th><th>阴影净增</th><th>镜像净增</th><th>整图净增</th></tr></thead><tbody id="effects"></tbody>
+</table></div></details>
+<div class="columns">
+<article class="panel"><h3>二维精算的收益主要来自镜像</h3><p>在 C、SF、MF、SM 中固定前景，分别替换阴影和镜像。对另一因素取平均后，精算镜像使四项均分增加 12.50 个百分点，精算阴影使均分增加 3.13 个百分点。交互项为 +6.25 个百分点，仅两对非零。加强文字要求改善了部分投影，却增加了布局错误。</p></article>
+<article class="panel"><h3>细化的几何变化可以辨认</h3><p>一位 AI 评审看过基础和精细两张引导图，再从左右打乱的同种子成图里指出精细组。8 对全对。该任务允许参考输入，只能说明改动可以辨认。现有实验无法判断模型是否学会了三维推理。</p><a href="matching.csv" download>下载盲配判断与理由</a></article>
+</div>
+</section>
+<section id="method">
+<div class="kicker">METHOD</div><h2>实验设置、盲评与限制</h2>
+<div class="panel method">
+<article><h3>样本与生成</h3><p>四个手写场景共用模板，每题用种子 42 和 137。原题 80 张，追加题 32 张。36 张引导图中包含 8 张 Blender 渲染，供不同种子复用。固定 FLUX.2-klein-4B、BF16、1024 × 1024、4 步、guidance 1.0。每个条件只取首张。两颗种子不能视作独立场景。</p></article>
+<article><h3>匿名评分</h3><p>同一模型体系的三份 AI 判分逐项取多数，没有人评。LSMP 依次检查布局、完整且方向合理的阴影、完整且匹配的镜像和照片感。物理错误不直接扣照片感，背景语义未单列。主评审在技术检查中见过部分预览，画风也可能暴露条件。</p></article>
+<article><h3>五个批次</h3><p>每批独立匿名打乱。第 1、2 批评原题与直接渲染的 LSMP。看到盲配结果后追加细节题，第 3 批混排 BP、BF、DP、DF，第 4 批混排 TXT、D2，均只看指定细节和图片。第 5 批将全部 32 张追加题重新混排评 LSMP。不同批次的 A、B、C 只表示批内评分顺序。</p></article>
+<article><h3>评分稳定性</h3><p>原题成图 320 项中有 46 项未全票一致，其中 22 项是阴影。两批细节评分共 96 项，仅 1 项有分歧。追加题 LSMP 的 128 项有 17 项存在分歧。第一轮复用的 C、GS 共 16 张和重新生成的 SM 8 张均与原图像素一致，重新盲评后 24 张里仍有 5 张的多数票发生变化。</p></article>
+<article><h3>单图时间</h3><p>按每张重新准备引导图计，取准备与热推理之和的中位数，排除权重载入、传输、编程和评审。Blender Cycles 使用 10 个样本，固定相机、灯、材质和渲染参数，仅改变形体。追加题 TXT、D2、DP、DF 分别为 1.16、2.33、13.02、13.12 秒。两档渲染每场景各测一次，约 0.1 秒的差异不足以说明耗时稳定不同。</p></article>
+<article><h3>适用范围</h3><p>实验检验给定可执行建模程序后，生成模型能保留多少信息。没有测试自动写程序或训练规划器，也没有证明按题选择建模精度能在相同预算下提高整图成功率。</p></article>
+</div></section>
+<section id="downloads">
+<div class="kicker">DATA</div><h2>下载评分</h2>
+<p>逐票表含 504 条匿名评分和判定理由，按批次与匿名编号关联。空白表示该批未评这一项，种子 0 代表共享的原始渲染。盲配的 8 次选择另列。</p>
+<div class="jump"><a href="votes.csv" download>逐图逐票 CSV</a><a href="summary.csv" download>原题统计 CSV</a><a href="details.csv" download>细节统计 CSV</a><a href="effects.csv" download>配对差分 CSV</a><a href="matching.csv" download>盲配理由 CSV</a><a href="download.zip" download="code2image-round2.zip">离线包 ZIP</a></div>
+</section>
+<footer class="row"><a href="../index.html">← 第一轮 · 阴影与镜像</a><a href="#top">回到顶部 ↑</a><a href="../round3/index.html">第三轮 →</a></footer>
+</main>
+<dialog id="zoom" aria-labelledby="current"><div class="dialogbar"><strong id="current"></strong><div class="tools"><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button><button id="exit">关闭</button></div></div>
+<figure><img id="large" alt=""><figcaption id="links"></figcaption></figure></dialog>
+</body></html>

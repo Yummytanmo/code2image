@@ -246,3 +246,8 @@ dialog::backdrop{background:#0b162fcc;backdrop-filter:blur(4px)}
  .dropdown select{padding-left:8px;padding-right:25px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+.round-links{display:flex;justify-content:flex-start;gap:10px 24px;align-items:center;flex-wrap:wrap;margin:20px 0 -8px;color:#2655dd;font-size:14px;font-weight:600}
+.round-links span{color:var(--muted)}
+.round-links a:hover{text-decoration:underline}
+@media(max-width:680px){.round-links{font-size:12px;gap:6px 16px;margin:14px 0 0}}
