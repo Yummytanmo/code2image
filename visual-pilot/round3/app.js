@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const safe=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const scenes={V01:'陶瓷圆锥',V02:'方尖碑',V03:'尖顶毡帽',V04:'木塔'};
 const demands={V01:'蓝色高锥和赭色矮锥的底部都要有一圈凸环。',V02:'红、青、黄三座方尖碑都要有宽于柱身的阶梯方座。',V03:'紫、绿、橙三顶毡帽都要有帽檐上方的同色凸褶。',V04:'红、蓝两座木塔的彩色屋顶都要从柱身两侧挑出。'};
-const names={FULL:'完整渲染',GEO:'几何色块',PHY:'阴影与倒影',SEL:'实物与倒影',ROI:'三个区域',ADP:'指定部件',EDIT:'重绘指令',REF:'双图参考'};
+const names={FULL:'完整渲染',GEO:'几何色块',PHY:'阴影与倒影',SEL:'实物与倒影',ROI:'三区域引导',ADP:'指定部件',EDIT:'定向重绘',REF:'双图参考'};
 const descriptions={
  FULL:'完整的精细 Blender 渲染，包括灯、桌面和背景。重新生成第二轮 DF 的八张图并对照原始像素。',
  GEO:'按精细网格投影形成纯色轮廓。明确给出实物、倒影、阴影、镜框与灯位，省去材质和明暗。',
@@ -15,18 +15,38 @@ const descriptions={
  REF:'在 EDIT 的基础上再给一张同题同种子的纯文本成图，指定其只提供材质和氛围。使用第二轮 TXT 的首次输出，未挑图，耗时包含这张参考的生成。'
 };
 const arms=Object.keys(names),data=round3.trials;
+const captions={
+ FULL:'用整张 Blender 渲染图作引导',
+ GEO:'用色块标出物体、光影和镜框',
+ PHY:'只还原阴影和倒影的渲染像素',
+ SEL:'只还原实物和倒影的渲染像素',
+ ROI:'只保留实物、倒影和阴影的渲染',
+ ADP:'只还原指定部件和对应倒影',
+ EDIT:'与 FULL 同图，加材质重绘指令',
+ REF:'在 EDIT 上增加一张外观参考图'
+};
 const groups=[
  ['完整渲染与区域引导',['FULL','GEO','ROI']],
- ['逐步加入局部渲染',['GEO','PHY','SEL','ROI']],
- ['只传指定部件',['FULL','ADP','SEL']],
- ['改变指令与参考图',['FULL','EDIT','REF']],
- ['同提示词六组',arms.slice(0,6)],['全部八组',arms],['与完整渲染配对',[]],['完整渲染、区域引导与重绘',['FULL','ROI','EDIT']]
+ ['局部渲染对照',['GEO','PHY','SEL','ROI']],
+ ['指定部件与整体',['FULL','ADP','SEL']],
+ ['重绘与双图参考',['FULL','EDIT','REF']],
+ ['相同提示词的 6 种方法',arms.slice(0,6)],
+ ['全部 8 种方法',arms],
+ ['自选两种方法',null],
+ ['主对照 · 三种引导',['FULL','ROI','EDIT']]
 ];
 const fields=['布局','阴影','镜像','照片感','实物细节','镜中细节'];
 const url=new URLSearchParams(location.search);
 let scene=Object.hasOwn(scenes,url.get('scene'))?url.get('scene'):'V03';
-let seed=url.get('seed')==='42'?42:137, mode='image', group=7, compare='ROI', deck=[], index=0, vote=-1;
-if(arms.includes(url.get('arm'))){group=6;compare=url.get('arm');}
+let seed=url.get('seed')==='42'?42:137, mode='both', vote=-1;
+let group=groups.some((_,i)=>String(i)===url.get('group'))?Number(url.get('group')):7;
+let baseline='FULL', compare='ROI', rows=[], index=0, zoomMode='both';
+if(arms.includes(url.get('arm'))){
+ group=6;
+ if(arms.includes(url.get('base'))) baseline=url.get('base');
+ compare=url.get('arm');
+ if(compare===baseline)compare=baseline==='FULL'?'ROI':'FULL';
+}
 const record=(s,t,a)=>data.find(r=>r.scene===s&&r.seed===t&&r.arm===a);
 const rating=(r,i=vote)=>i===-1?r.quality.scores:r.quality.judges[i].scores;
 const quantity=(xs,p)=>xs.filter(p).length;
@@ -47,43 +67,99 @@ document.addEventListener('error',event=>{
     target.src=target.dataset.original;
   }
 },true);
+const tags={guide:'引导图',image:'生成图',aux:'外观参考'};
+const tested=arms.map(a=>data.filter(r=>r.arm===a));
+function resultSummary(r){
+ const s=rating(r,-1), first=rows[0], ref=rating(first,-1);
+ const changes=[];
+ for(const [v,cls,label] of [[1,'gain','新增通过'],[0,'loss','退步']]){
+   const delta=fields.filter((_,k)=>s[k]===v&&s[k]!==ref[k]);
+   if(delta.length)changes.push('<span class="'+cls+'">'+label+'　'+delta.join('、')+'</span>');
+ }
+ const note=r===first?'本图基准':('对比 '+first.arm);
+ const difference=r===first?(phys(s)?'物理三项通过':'物理未全过')+' · '+(s[3]?'照片感通过':'照片感未过'):
+   changes.join('')||'六项判定相同';
+ return '<div class="difference"><b>'+note+'</b><div>'+difference+'</div></div>';
+}
+function totals(arm){
+ const scores=tested[arms.indexOf(arm)].map(r=>rating(r,-1));
+ return '<div class="totals"><b>全组</b>物理 '+quantity(scores,phys)+'/8<span>照片感 '+quantity(scores,s=>s[3])+
+   '/8</span><span>六项全过 '+quantity(scores,good)+'/8</span></div>';
+}
 function card(r,n){
  const blind=mode==='blind', title=blind?'样例 '+(n+1):r.arm, s=rating(r,-1), j=r.quality.judges;
  function pic(k){
-   const tag={image:'成图',guide:'引导',aux:'外观参考'}[k];
-   const i=deck.push({src:r[k],title:[scenes[scene],seed,title,tag].join(' · '),r,k})-1;
-   return '<button data-i="'+i+'" class="media" aria-label="放大'+title+tag+'"><img src="'+preview(r[k])+'" data-original="'+r[k]+'" alt="'+title+tag+'"><span>'+tag+'</span></button>';
+   const alt=title+' · '+tags[k];
+   return '<button data-i="'+n+'" data-kind="'+k+'" class="media" aria-label="放大'+alt+'"><img src="'+preview(r[k])+
+     '" data-original="'+r[k]+'" alt="'+alt+'"><span>'+tags[k]+'</span></button>';
  }
+ const head='<div class="cardhead"><div>'+(blind?title:badge(r.arm))+'</div>'+
+   (blind?'':'<strong class="'+(good(s)?'perfect':'')+'">本图 '+s.reduce((x,y)=>x+y,0)+' / 6</strong>')+'</div>';
+ const caption=blind?'':'<p class="caption">'+captions[r.arm]+'</p>';
  const media=mode==='both'?pic('guide')+pic('image'):pic(mode==='guide'?'guide':'image');
- const aux=(!blind&&r.aux)?'<div class="aux">'+pic('aux')+'<span>第二张输入取自上轮纯文本成图</span></div>':'';
- const foot=blind?'':'<div class="cardfoot">'+flags(s,j)+aux+
-   '<div class="meta"><span>'+ (phys(s)?'物理三项通过':'物理有误')+' · '+(s[3]?'有照片感':'照片感未过')+'</span><span>'+r.total.toFixed(2)+' 秒</span></div>'+
-   '<details><summary>提示词、耗时与评审理由</summary><p>'+descriptions[r.arm]+'</p><p>准备 '+r.guideTime.toFixed(3)+' 秒 · 另备参考 '+r.auxiliaryTime.toFixed(3)+' 秒 · 推理 '+r.elapsed.toFixed(3)+' 秒</p><p lang="en">'+safe(r.prompt)+'</p>'+
+ const aux=(mode==='both'||mode==='guide')&&r.aux?'<div class="aux">'+pic('aux')+
+   '<span><b>第二张输入</b>同场景、同种子的外观参考图</span></div>':'';
+ const foot=blind?'':'<div class="cardfoot">'+flags(s,j)+resultSummary(r)+totals(r.arm)+aux+
+   '<details><summary>提示词与逐票理由<span>'+r.total.toFixed(2)+' 秒</span></summary><p>'+descriptions[r.arm]+'</p>'+
+   '<p>渲染像素占主引导图的 '+Number((100*r.fraction).toFixed(2))+'%。准备 '+r.guideTime.toFixed(3)+' 秒 · 另备参考 '+r.auxiliaryTime.toFixed(3)+' 秒 · 推理 '+r.elapsed.toFixed(3)+' 秒</p><p lang="en">'+safe(r.prompt)+'</p>'+
    j.map((v,i)=>'<div class="judge"><b>AI 评审 '+('ABC'[i])+'</b>'+flags(v.scores)+'<p>'+safe(v.note)+'</p></div>').join('')+'</details></div>';
- return '<article class="card" id="card-'+n+'"><div class="cardhead"><div>'+(blind?title:badge(r.arm))+'</div>'+(blind?'':'<strong>'+s.reduce((x,y)=>x+y,0)+' / 6</strong>')+'</div><div class="figures">'+media+'</div>'+foot+'</article>';
+ return '<article class="card" id="card-'+n+'">'+head+caption+'<div class="figures">'+media+'</div>'+foot+'</article>';
 }
+const modes=[['both','引导 + 生成'],['image','只看生成图'],['guide','只看引导图'],['blind','盲看']];
+$('conditions').innerHTML=[7,0,1,2,3,4,5,6].map(i=>'<option value="'+i+'">'+groups[i][0]+'</option>').join('');
+$('baseline').innerHTML=$('alternative').innerHTML=arms.map(a=>'<option value="'+a+'">'+a+' · '+names[a]+'</option>').join('');
 function render(){
  $('scenes').innerHTML=btns(Object.entries(scenes),scene);
  $('seeds').innerHTML=btns([[42,42],[137,137]],seed);
- $('conditions').innerHTML=groups.map(([n],i)=>'<option value="'+i+'">'+(i===6?'FULL 与 '+compare:n)+'</option>').join('');
  $('conditions').value=group;
- $('modes').innerHTML=btns([['image','成图'],['guide','引导图'],['both','并排'],['blind','盲看']],mode);
- const shown=group===6?['FULL',compare==='FULL'?'ROI':compare]:groups[group][1];
- deck=[];
- const rows=shown.map(a=>record(scene,seed,a));
- $('gallery').className=mode==='both'||rows.length===2?'pairs':rows.length%4===0?'four':'';
- $('help').textContent=demands[scene]+(mode==='both'?' 左侧为引导，右侧为成图。':'')+(mode==='blind'?' 仅隐藏标签，顺序与成图视图一致。':'');
+ $('shortcuts').innerHTML=btns([[7,'主对照'],[5,'全部 8 种'],[6,'自选两种']],group);
+ $('custom').hidden=group!==6;
+ $('baseline').value=baseline;
+ $('alternative').value=compare;
+ $('modes').innerHTML=btns(modes,mode);
+ rows=(groups[group][1]||[baseline,compare]).map(a=>record(scene,seed,a));
+ $('gallery').className=(rows.length===2?'pairs':rows.length%4===0?'four':'')+' '+mode;
+ $('controls').classList.toggle('blind',mode==='blind');
+ $('help').textContent=demands[scene];
+ $('legend').textContent=mode==='blind'?'隐藏方法和评分，保持原顺序。切换视图可核对方法。':
+   '✓ 通过　× 未通过　虚线表示评审有分歧。每组共 8 张生成图。';
  $('gallery').innerHTML=rows.map(card).join('');
 }
-function pick(a,s=scene,t=seed,m='image'){
- compare=a==='FULL'?'ROI':a;group=6;scene=s;seed=t;mode=m;
- render();$('compare').scrollIntoView({block:'start'});
+function update(){
+ render();
+ if(location.protocol==='file:')return;
+ const query=new URLSearchParams({scene,seed});
+ if(group===6){query.set('base',baseline);query.set('arm',compare)}
+ else if(group!==7)query.set('group',group);
+ history.replaceState(null,'','?'+query+'#compare');
 }
-function zoom(n){
- index=(n+deck.length)%deck.length;
- const v=deck[index];$('large').src=v.src;$('current').textContent=$('large').alt=v.title;
- $('links').innerHTML='<div class="row">'+(v.k==='image'&&mode!=='blind'?flags(rating(v.r,-1),v.r.quality.judges):'')+
-   (mode==='blind'?'':'<a href="'+v.src+'" target="_blank" rel="noopener">打开原图 ↗</a>')+'</div>';
+function pick(a,s=scene,t=seed){
+ baseline='FULL';compare=a==='FULL'?'ROI':a;group=6;scene=s;seed=t;mode='both';
+ update();$('compare').scrollIntoView({block:'start'});
+}
+function zoom(n,view=zoomMode){
+ // Keep the first method fixed when comparing outputs.
+ if(view==='compare'&&n===0&&zoomMode!=='compare')n=1;
+ const start=view==='compare'?1:0, count=rows.length-start;
+ index=start+(n-start+count)%count;
+ const r=rows[index], blind=mode==='blind';
+ zoomMode=blind?'image':view==='aux'&&!r.aux?'both':view;
+ const title=blind?'样例 '+(index+1):r.arm+' · '+names[r.arm];
+ $('current').textContent=[scenes[scene],seed,title].join(' · ');
+ $('prev').hidden=$('next').hidden=count===1;
+ const choices=[['both','引导 + 生成'],['compare','成图对比'],['guide','引导图'],['image','生成图']];
+ if(r.aux)choices.push(['aux','参考 + 生成']);
+ $('zoomModes').hidden=blind;
+ $('zoomModes').innerHTML=blind?'':btns(choices,zoomMode);
+ const items=zoomMode==='compare'?[[rows[0],'image'],[r,'image']]:
+   zoomMode==='both'?[[r,'guide'],[r,'image']]:zoomMode==='aux'?[[r,'aux'],[r,'image']]:[[r,zoomMode]];
+ $('large').className=items.length===2?'dual':'';
+ $('large').innerHTML=items.map(([trial,k])=>{
+   const label=zoomMode==='compare'?trial.arm+' · '+names[trial.arm]:tags[k];
+   const link=blind?'':'<a href="'+trial[k]+'" target="_blank" rel="noopener">打开原图 ↗</a>';
+   return '<figure><img src="'+trial[k]+'" alt="'+label+'"><figcaption>'+label+link+'</figcaption></figure>';
+ }).join('');
+ $('links').innerHTML=blind?'':zoomMode==='compare'?resultSummary(r):flags(rating(r,-1),r.quality.judges);
  if(!$('zoom').open)$('zoom').showModal();
 }
 $('prev').onclick=()=>zoom(index-1);$('next').onclick=()=>zoom(index+1);$('exit').onclick=()=>$('zoom').close();
@@ -91,24 +167,33 @@ $('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};
 document.addEventListener('keydown',e=>{
  if($('zoom').open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();zoom(index+(e.key==='ArrowLeft'?-1:1))}
 });
-$('conditions').onchange=e=>{group=Number(e.target.value);render()};
+$('conditions').onchange=e=>{group=Number(e.target.value);update()};
+$('baseline').onchange=e=>{
+ if(e.target.value===compare)compare=baseline;
+ baseline=e.target.value;update();
+};
+$('alternative').onchange=e=>{
+ if(e.target.value===baseline)baseline=compare;
+ compare=e.target.value;update();
+};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.i!==undefined){zoom(Number(b.dataset.i));return}
- if(b.dataset.arm){pick(b.dataset.arm,b.dataset.scene,Number(b.dataset.seed)||seed,b.dataset.mode);return}
+ if(b.dataset.i!==undefined){zoom(Number(b.dataset.i),b.dataset.kind==='aux'?'aux':mode);return}
+ if(b.dataset.arm){pick(b.dataset.arm,b.dataset.scene,Number(b.dataset.seed)||seed);return}
  const k=b.dataset.k;if(k===undefined)return;
  switch(b.parentNode.id){
   case 'seeds':seed=Number(k);break;
   case 'scenes':scene=k;break;
   case 'modes':mode=k;break;
+  case 'shortcuts':group=Number(k);break;
+  case 'zoomModes':zoom(index,k);return;
   case 'raters':vote=Number(k);stats();return;
  }
- render();
+ update();
 });
 const median=arr=>{const v=arr.slice().sort((a,b)=>a-b);return .5*(v[3]+v[4])};
 const titleButton=a=>'<th><button data-arm="'+a+'">'+badge(a)+'</button></th>';
 const rowcells=(counts,highlight)=>counts.map((x,i)=>'<td'+(i===highlight?' class="avg"':'')+'>'+x+'</td>').join('');
-const tested=arms.map(a=>data.filter(r=>r.arm===a));
 function stats(){
  $('raters').innerHTML=btns([[-1,'多数票'],[0,'评审 A'],[1,'评审 B'],[2,'评审 C']],vote);
  $('summary').innerHTML=tested.map((group,i)=>{
@@ -132,7 +217,7 @@ function stats(){
 }
 $('methods').innerHTML=arms.map((a,i)=>{
  const groups=tested[i],p=groups.reduce((sum,r)=>sum+r.fraction,0)*100/groups.length;
- return '<article><div><button class="link" data-mode="both" data-arm="'+a+'">'+a+' · '+names[a]+' ↗</button><small>渲染像素 '+Number(p.toFixed(2))+'%</small></div><p>'+descriptions[a]+'</p></article>';
+ return '<article><div><button class="link" data-arm="'+a+'">'+a+' · '+names[a]+' ↗</button><small>渲染像素 '+Number(p.toFixed(2))+'%</small></div><p>'+descriptions[a]+'</p></article>';
 }).join('');
 $('npass').innerHTML=quantity(data,r=>good(rating(r,-1)))+'<small> / 64</small>';
 render();stats();
